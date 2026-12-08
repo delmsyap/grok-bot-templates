@@ -143,18 +143,136 @@ function routineEntry(routine, id) {
   };
 }
 
-function agentDescription(template) {
+function agentDescription(template, nameOf) {
   const parts = [
     flatten(template.job),
     "Autonomy L1. Draft only. Ask before any send, post, payment, merge, publish, or production change.",
   ];
+  if (template.deliverable) parts.push(`Deliverable: ${flatten(template.deliverable)}`);
   const never = (template.approval_never ?? []).map(flatten);
   if (never.length) parts.push(`Never: ${never.join("; ")}.`);
   const ask = (template.approval_ask ?? []).map(flatten);
   if (ask.length) parts.push(`Ask first: ${ask.join("; ")}.`);
+  const style = (template.working_style ?? []).map(flatten);
+  if (style.length) parts.push(`How you work: ${style.join("; ")}.`);
+  const handoffs = (template.handoffs ?? []).map(
+    (handoff) => `${nameOf(handoff.to)} (bot ${flatten(handoff.to)}) when ${flatten(handoff.when)}`,
+  );
+  if (handoffs.length) parts.push(`Hand off: ${handoffs.join("; ")}.`);
   parts.push("Before the first task, read imported/INSTRUCTIONS.md in your workspace. It holds the full profile.");
   if (template.no_data) parts.push(`If data is missing: ${flatten(template.no_data)}`);
   return fit(parts, AGENT_DESCRIPTION_MAX);
+}
+
+// Every key a template.yaml can hold, and where the ZIP carries it. The build
+// fails when a template adds a key that is not in this table, so a new field
+// cannot silently stop at the repo.
+const CARRY = {
+  description: [
+    "job",
+    "deliverable",
+    "approval_never",
+    "approval_ask",
+    "working_style",
+    "handoffs",
+    "no_data",
+    "autonomy",
+  ],
+  profile: [
+    "id",
+    "name",
+    "job",
+    "soul",
+    "tagline",
+    "why",
+    "sources",
+    "working_style",
+    "deliverable",
+    "approval_never",
+    "approval_ask",
+    "first_task",
+    "never",
+    "handoffs",
+    "skills",
+    "routine",
+    "no_data",
+    "category",
+    "version",
+  ],
+  appendix: [
+    "id",
+    "name",
+    "title",
+    "category",
+    "version",
+    "status",
+    "featured",
+    "official_use_case",
+    "autonomy",
+    "team_role",
+    "tags",
+    "share_safe",
+    "plugins",
+    "skills",
+    "routine",
+    "docs",
+    "handoffs",
+  ],
+  example: ["example_first_run"],
+};
+const CARRIED_KEYS = new Set(Object.values(CARRY).flat());
+
+function yesNo(value) {
+  return value ? "yes" : "no";
+}
+
+function routineLine(routine) {
+  if (!routine) return "none";
+  return `\`${routine.id}\` (${routine.skill}) — ${flatten(routine.cadence)}`;
+}
+
+function metadataAppendix(template, nameOf) {
+  const skills = (template.skills ?? []).map((id) => `\`${id}\``).join(", ") || "none";
+  const rows = [
+    ["Bot id", `\`${template.id}\``],
+    ["Name", template.name],
+    ["Title", flatten(template.title)],
+    ["Category", template.category],
+    ["Version", template.version],
+    ["Status", template.status],
+    ["Autonomy", template.autonomy],
+    ["Team role", template.team_role],
+    ["Tags", (template.tags ?? []).join(", ")],
+    ["Featured", yesNo(template.featured)],
+    ["Official use case", yesNo(template.official_use_case)],
+    ["Share safe", yesNo(template.share_safe)],
+    ["Plugins", (template.plugins ?? []).join(", ") || "none"],
+    ["Skills", skills],
+    ["Routine", routineLine(template.routine)],
+    ["Docs", (template.docs ?? []).join("\n  ") || "none"],
+  ];
+  const handoffs = (template.handoffs ?? []).length
+    ? (template.handoffs ?? [])
+        .map((handoff) => `- **${nameOf(handoff.to)}** (\`${flatten(handoff.to)}\`) when: ${flatten(handoff.when)}`)
+        .join("\n")
+    : "- Stay on this job. Do not spawn extra Bots unless the owner asks.";
+  return [
+    "",
+    "## Template metadata",
+    "",
+    ...rows.map(([label, value]) => `- ${label}: ${value}`),
+    "",
+    "## Handoff ids",
+    "",
+    handoffs,
+    "",
+  ].join("\n");
+}
+
+function exampleAppendix(template) {
+  const example = String(template.example_first_run ?? "").trim();
+  if (!example) return "";
+  return ["", "## Example first run", "", example, ""].join("\n");
 }
 
 // --- ZIP writer: standard deflate entries, fixed 1980 timestamp, no extra fields.
@@ -258,6 +376,14 @@ const exportedAt = (() => {
 const templateFiles = walkYaml(path.join(ROOT, "templates"), "template.yaml").sort();
 const built = [];
 const skippedRoutines = [];
+const templatesById = new Map();
+for (const file of templateFiles) {
+  const template = readYaml(file);
+  const unknown = Object.keys(template).filter((key) => !CARRIED_KEYS.has(key));
+  if (unknown.length) throw new Error(`${template.id}: template.yaml fields the ZIP does not carry: ${unknown.join(", ")}`);
+  templatesById.set(template.id, template);
+}
+const nameOf = (id) => templatesById.get(id)?.name ?? id;
 
 const routineSources = new Map();
 for (const file of walkYaml(path.join(ROOT, "routines"), "routine.yaml")) {
@@ -294,7 +420,8 @@ function agentParts(template, dir) {
   if (!fs.existsSync(profileFile)) throw new Error(`${id}: missing PROFILE.md`);
   const profile = stripFrontmatter(fs.readFileSync(profileFile, "utf8"));
   if (!profile) throw new Error(`${id}: PROFILE.md has no body`);
-  files.set(`agents/${id}/files/INSTRUCTIONS.md`, Buffer.from(profile, "utf8"));
+  const instructions = `${profile}\n${metadataAppendix(template, nameOf)}${exampleAppendix(template)}`;
+  files.set(`agents/${id}/files/INSTRUCTIONS.md`, Buffer.from(instructions, "utf8"));
 
   const routines = [];
   if (template.routine) {
@@ -323,7 +450,7 @@ function agentParts(template, dir) {
       key: id,
       name: template.name,
       title: template.title ?? "",
-      description: agentDescription(template),
+      description: agentDescription(template, nameOf),
       avatar: null,
       skills,
       files: `agents/${id}/files`,
@@ -437,14 +564,18 @@ Full guide, with the desktop steps: \`docs/openbot-import.md\`.
 
 ## The agent works at once
 
-The agent description carries the job, the L1 boundary, the never list, and the
-ask-first list. OpenBot puts the description into every prompt, so the agent
-follows those rules right after import.
+The agent description carries the job, the L1 boundary, the deliverable, the never
+list, the ask-first list, the working style, and the handoffs. OpenBot puts the
+description into every prompt, so the agent follows those rules right after import.
 
-The long profile is at \`imported/INSTRUCTIONS.md\` in the agent workspace, and the
-description tells the agent to read it. To put the long profile in every prompt
-instead, paste its body into **Agent settings → Instructions**. That editor writes
-\`AGENTS.md\`, which is empty on a fresh import.
+The rest of \`template.yaml\` is at \`imported/INSTRUCTIONS.md\` in the agent
+workspace: the full profile, a metadata block (id, title, category, version, status,
+autonomy, team role, tags, plugins, skills, routine, docs), handoffs with names and
+bot ids, and the example first run. The description tells the agent to read it.
+
+To put the long profile in every prompt instead, paste its body into **Agent
+settings → Instructions**. That editor writes \`AGENTS.md\`, which is empty on a
+fresh import.
 
 ## Routines arrive disabled
 

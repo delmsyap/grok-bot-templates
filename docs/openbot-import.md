@@ -33,15 +33,41 @@ the manifest.
 | Plugins and connectors | no | connect them yourself |
 | Teams and channels | yes, as `teams/<id>.zip` | a channel with a lead and members |
 
-The agent already follows its rules after import. OpenBot puts the description into
-the prompt (evidence: `src/backend/agent/developer-instructions.ts` builds a
-profile block from `id`, `name`, `title`, `description`). The description carries
-the job, the L1 boundary, the never list, the ask-first list, a pointer to
-`imported/INSTRUCTIONS.md`, and the no-data rule.
+### Every `template.yaml` field, and where it lands
 
-What the description cannot do is carry the long profile. The Instructions editor
-reads `AGENTS.md` or `CLAUDE.md` in the workspace, and no file exists until you
-create one.
+All 30 fields of `template.yaml` reach the ZIP. The build fails when a template adds
+a field that no carrier covers, so a new field cannot silently stop at the repo.
+
+| `template.yaml` field | Carrier |
+| --- | --- |
+| `job` | `description`, `PROFILE.md` body |
+| `deliverable` | `description`, `PROFILE.md` body |
+| `approval_never` | `description` as `Never:`, body as `Never:` list |
+| `approval_ask` | `description` as `Ask first:`, body as `Ask first:` list |
+| `working_style` | `description` as `How you work:`, body as `## How you work` |
+| `handoffs` | `description` as `Hand off:` with name and bot id, body `## Handoffs`, appendix `## Handoff ids` |
+| `no_data` | `description` as `If data is missing:`, body `## No-data / stale-data` |
+| `soul`, `why`, `tagline`, `sources`, `first_task`, `never` | `PROFILE.md` body |
+| `skills` | one `SKILL.md` each, plus metadata |
+| `routine` | `routines[]` when a routine file exists, plus metadata |
+| `id`, `name`, `title`, `category`, `version`, `status`, `featured`, `official_use_case`, `autonomy`, `team_role`, `tags`, `share_safe`, `plugins`, `docs` | metadata block in `INSTRUCTIONS.md`, and `PROFILE.md` body where it renders |
+| `example_first_run` | `## Example first run` in `INSTRUCTIONS.md` |
+
+Only two of these carriers are read automatically:
+
+1. `description` goes into the prompt on every turn. This is why the rules the agent
+   needs before anything else are duplicated there: job, deliverable, never, ask
+   first, how it works, handoffs, no-data.
+2. `imported/INSTRUCTIONS.md` is a plain file. The agent reads it because the
+   description tells it to, not because OpenBot loads it.
+
+The metadata block and the example are not rules. They are context the agent can
+read when it needs to know which bot to hand off to, which plugin its profile
+expects, or what a good first run looks like.
+
+What the format cannot do is put a file at the workspace root. Imported files always
+land under `imported/`, so the Instructions editor stays empty until you paste or
+write `AGENTS.md` yourself.
 
 The two gaps that need manual work are the long profile and the missing routines.
 
@@ -73,8 +99,9 @@ Import.
 ## Step 2. Check the agent, then add the long profile
 
 After import the agent already has its short contract. Open the agent and check
-**Agent settings**. The description holds the job, the L1 boundary, the never list,
-and the ask-first list. That text reaches the model on every turn.
+**Agent settings**. The description holds the job, the deliverable, the never list,
+the ask-first list, the working style, the handoffs with bot ids, and the no-data
+rule. That text reaches the model on every turn.
 
 Now decide how to add the long profile.
 
@@ -108,6 +135,8 @@ Rules of thumb:
 - The file starts with `# <Agent name>` and a "You are ..." line. Keep that.
 - Keep the `## Approval boundary` and `## Never` sections. They are the reason the
   agent stays at L1.
+- Keep `## Template metadata` and `## Handoff ids`. They name the bot ids the agent
+  hands work to, and the plugin its profile expects.
 - The `## Sources` section names connectors. It does not connect them. See Step 4.
 - The workspace path is shown in **Agent settings**, under **Working directory**,
   if you want to open the file in your editor instead.
@@ -285,7 +314,7 @@ team ZIPs, and `README.md`. Nothing outside `imports/openbot/` is touched.
 | Reads | Writes into the ZIP |
 | --- | --- |
 | `templates/<category>/<id>/template.yaml` | `name`, `title`, `description`, routine schedule |
-| `templates/<category>/<id>/PROFILE.md` | `agents/<id>/files/INSTRUCTIONS.md` |
+| `templates/<category>/<id>/PROFILE.md` | `agents/<id>/files/INSTRUCTIONS.md`: profile body, metadata block, example first run |
 | `skills/<skill-id>/skill.yaml` | `agents/<id>/skills/<skill-id>/SKILL.md` |
 | `routines/<routine-id>/routine.yaml` | `routines[]` in the manifest |
 | `teams/<team-id>/team.yaml` | `teams/<id>.zip`: member agents plus one `channels[]` entry |
@@ -359,8 +388,8 @@ Never edit a ZIP by hand. Edit the YAML and rebuild.
 ## Known limits
 
 - An agent description is capped at 2000 characters. The generated descriptions run
-  from 615 to 921 characters, so no rule is cut today. A future template with a long
-  job or long lists could lose the no-data line, which is dropped first.
+  from 1155 to 1666 characters, so no rule is cut today. The no-data line is dropped
+  first when a template outgrows the cap.
 - The long profile is not in the prompt unless you paste it. The description points
   the agent at `imported/INSTRUCTIONS.md`, and that pointer is a nudge, not a
   guarantee.
