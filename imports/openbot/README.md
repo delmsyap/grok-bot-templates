@@ -48,6 +48,27 @@ so the ZIP carries no routine. 9 of 49 templates are in this state.
 `SKILL.md` carries the display name (`Review PR Risk`). OpenBot derives the slug
 (`review-pr-risk`) and installs the skill into the agent library.
 
+## Teams
+
+One ZIP per team is in `teams/`. A team ZIP carries every member agent plus one
+OpenBot channel with a lead, so it imports in one step.
+
+| ZIP | Team | Lead | Agents | Size |
+| --- | --- | --- | --- | --- |
+| `teams/eng.zip` | Eng | `pr-reviewer` | 3 | 10 KB |
+| `teams/loop.zip` | Loop | `evidence-packager` | 4 | 13 KB |
+| `teams/marketing.zip` | Marketing | `competitor-watch` | 3 | 11 KB |
+| `teams/meta.zip` | Meta | `installer` | 4 | 13 KB |
+| `teams/ops.zip` | Ops | `chief-of-staff` | 3 | 10 KB |
+| `teams/personal.zip` | Personal | `inbox-triage` | 3 | 10 KB |
+| `teams/product.zip` | Product | `product-performance` | 3 | 10 KB |
+| `teams/research.zip` | Research | `research-desk` | 3 | 10 KB |
+| `teams/sales.zip` | Sales | `sales-outbound` | 3 | 11 KB |
+| `teams/success.zip` | Success | `account-health` | 3 | 10 KB |
+
+Import either the team ZIP or the member ZIPs, not both. Import does not
+deduplicate agents by name, so doing both makes two copies of each agent.
+
 ## Catalog
 
 | ZIP | Agent | Category | Skills | Routine | Size |

@@ -1,9 +1,10 @@
 # Import a template into OpenBot
 
 `imports/openbot/` holds one ZIP per template in this catalog. Each ZIP turns one
-template into one OpenBot agent.
+template into one OpenBot agent. `imports/openbot/teams/` holds one ZIP per team,
+which imports several agents plus one channel.
 
-The ZIPs are built from `templates/`, `skills/`, and `routines/` by
+The ZIPs are built from `templates/`, `skills/`, `routines/`, and `teams/` by
 `npm run openbot-imports`. Do not edit a ZIP by hand.
 
 Each ZIP follows the import contract that OpenBot reads in
@@ -14,6 +15,9 @@ openbot-import.json                  manifest, format "openbot-agent-import", ve
 agents/<key>/skills/<slug>/SKILL.md  one skill folder, with YAML frontmatter
 agents/<key>/files/INSTRUCTIONS.md   the full PROFILE.md body
 ```
+
+A team ZIP holds the same files for each member agent, plus a `channels[]` entry in
+the manifest.
 
 ## What the format can carry, and what it cannot
 
@@ -27,7 +31,7 @@ agents/<key>/files/INSTRUCTIONS.md   the full PROFILE.md body
 | Instructions editor | no field exists | empty until you paste the profile body |
 | Avatar image | no | generated default avatar |
 | Plugins and connectors | no | connect them yourself |
-| Teams and channels | no | not built |
+| Teams and channels | yes, as `teams/<id>.zip` | a channel with a lead and members |
 
 The agent already follows its rules after import. OpenBot puts the description into
 the prompt (evidence: `src/backend/agent/developer-instructions.ts` builds a
@@ -205,13 +209,57 @@ rules from the description and, when it follows the pointer, from the file.
 
 ## Teams and channels
 
-This catalog has teams. The ZIPs do not include them. To get a team in OpenBot,
-create a channel by hand and add the imported agents as members. Channel creation
-is in the sidebar, next to agents.
+This catalog has 10 teams. Each one ships as its own ZIP in
+`imports/openbot/teams/`, and OpenBot imports it as a channel.
+
+| Team ZIP | Lead | Agents |
+| --- | --- | --- |
+| `teams/eng.zip` | `pr-reviewer` | 3 |
+| `teams/loop.zip` | `evidence-packager` | 4 |
+| `teams/marketing.zip` | `competitor-watch` | 3 |
+| `teams/meta.zip` | `installer` | 4 |
+| `teams/ops.zip` | `chief-of-staff` | 3 |
+| `teams/personal.zip` | `inbox-triage` | 3 |
+| `teams/product.zip` | `product-performance` | 3 |
+| `teams/research.zip` | `research-desk` | 3 |
+| `teams/sales.zip` | `sales-outbound` | 3 |
+| `teams/success.zip` | `account-health` | 3 |
+
+A team ZIP carries three things:
+
+- Every member agent, with its skill and `imported/INSTRUCTIONS.md`, same as a
+  single ZIP.
+- One `channels[]` entry. The channel name is the team name, the lead is
+  `team.lead`, and the members are `team.bots`.
+- The channel instruction, built from `group_kickoff`, an L1 line, and the plugin
+  list from `team.yaml`.
+
+The channel members must be agents inside the same archive. That is why a team is
+one ZIP with several agents and not a channel-only file.
+
+### Import one team
+
+1. **Server settings**, **Import**, **Choose export file**.
+2. Pick `teams/eng.zip`.
+3. The preview shows `3 agents`, `3 skills`, and `1 channel`. Check all three.
+4. Import. OpenBot makes the agents, then the channel with the lead set.
+
+### Do not import both
+
+Import either the team ZIP or the member ZIPs, not both. Import does not
+deduplicate agents by name, so doing both leaves two copies of each agent and a
+channel wired to only one set.
+
+If the agents already exist from single ZIPs, delete those copies first, or skip
+the team ZIP and create the channel by hand from the agents you already have.
+
+Channel routines are empty in every team ZIP. Add one in the channel settings when
+you want it, and only after the agents have run once.
 
 ## Build the ZIPs
 
-One command builds all 49 ZIPs from the YAML in this repo. No manual file editing.
+One command builds all 49 agent ZIPs and all 10 team ZIPs from the YAML in this
+repo. No manual file editing.
 
 ### Prerequisites
 
@@ -229,8 +277,8 @@ npm run openbot-imports
 ```
 
 That runs `scripts/build-openbot-imports.mjs`. It removes the old `.zip` files in
-`imports/openbot/`, then writes 49 new ones plus `README.md`. Nothing outside
-`imports/openbot/` is touched.
+`imports/openbot/` and `imports/openbot/teams/`, then writes the agent ZIPs, the
+team ZIPs, and `README.md`. Nothing outside `imports/openbot/` is touched.
 
 ### What it reads, and what it writes
 
@@ -240,6 +288,7 @@ That runs `scripts/build-openbot-imports.mjs`. It removes the old `.zip` files i
 | `templates/<category>/<id>/PROFILE.md` | `agents/<id>/files/INSTRUCTIONS.md` |
 | `skills/<skill-id>/skill.yaml` | `agents/<id>/skills/<skill-id>/SKILL.md` |
 | `routines/<routine-id>/routine.yaml` | `routines[]` in the manifest |
+| `teams/<team-id>/team.yaml` | `teams/<id>.zip`: member agents plus one `channels[]` entry |
 | nothing else | `openbot-import.json` |
 
 The ZIP `SKILL.md` is generated from `skill.yaml`, not copied from the repo's
@@ -261,6 +310,14 @@ the agent would get the old profile body while the manifest shows the new name.
 A skill change needs only `npm run openbot-imports`, because the ZIP reads
 `skill.yaml` directly.
 
+A team change needs only `npm run openbot-imports` too. The team ZIP reads
+`team.yaml` and rebuilds its member agents from the current YAML, so a team always
+carries the latest agent profiles.
+
+The manifest `exportedAt` comes from the last commit, not the clock, so a rebuild
+with no YAML change leaves every ZIP byte-identical. Set `SOURCE_DATE_EPOCH` to
+override it.
+
 ### Verify the output
 
 ```bash
@@ -277,7 +334,8 @@ OPENBOT_REPO=/path/to/openbot bun scripts/verify-openbot-imports.mjs
 The script runs every ZIP through OpenBot's own readers: `readArchiveEffect`,
 `decodeImportManifest`, `inspectArchive`, `readSkillEffect`. It fails on a bad
 manifest, a bad skill frontmatter, an unsafe path, a missing `INSTRUCTIONS.md`, or
-a skill whose slug does not match.
+a skill whose slug does not match. Team ZIPs get two extra checks: every channel
+member must be an agent in the same archive, and the lead must be a member.
 
 ### When the build stops with an error
 
@@ -288,6 +346,9 @@ a skill whose slug does not match.
 | `cannot convert cadence to an OpenBot schedule` | routine cadence is not `weekdays HH:MM` or `<Day> HH:MM` | fix `cadence` in `routine.yaml` |
 | `id is not an import key` | template `id` has a capital letter or a space | use lowercase letters, digits, hyphen |
 | `name is longer than 80` | agent name too long | shorten `name` in `template.yaml` |
+| `bots with no template` | `team.yaml` names an agent that has no `template.yaml` | fix the id, or add the template |
+| `lead ... is not in bots` | team lead is not in its own member list | add the lead to `bots` |
+| `more than max_bots` | `bots` is longer than `max_bots` | raise `max_bots`, or drop a member |
 
 A template that declares a routine with no matching `routine.yaml` does not stop
 the build. The script skips that routine, counts it, and lists it in the generated
@@ -304,5 +365,7 @@ Never edit a ZIP by hand. Edit the YAML and rebuild.
   the agent at `imported/INSTRUCTIONS.md`, and that pointer is a nudge, not a
   guarantee.
 - No field in the import format carries agent instructions.
-- Import does not deduplicate agents by name.
+- Import does not deduplicate agents by name. A team ZIP and the matching single
+  ZIPs both import, which makes duplicates.
+- Team ZIPs carry no channel routines and no plugin connections.
 - Routines import paused, with no timezone, so the server clock decides.

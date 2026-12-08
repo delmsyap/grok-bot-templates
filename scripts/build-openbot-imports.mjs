@@ -9,6 +9,7 @@
 //
 // Run: npm run openbot-imports
 
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -237,9 +238,22 @@ function zipFiles(files) {
 
 // --- Build
 
-const exportedAt = process.env.SOURCE_DATE_EPOCH
-  ? new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000).toISOString()
-  : new Date().toISOString();
+// A stable timestamp keeps rebuilds byte-identical, so a rebuild with no YAML
+// change leaves the ZIPs and their git status alone.
+function exportedTime() {
+  if (process.env.SOURCE_DATE_EPOCH) return new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000).toISOString();
+  const head = execFileSync("git", ["log", "-1", "--format=%cI"], { cwd: ROOT, encoding: "utf8" }).trim();
+  const parsed = Date.parse(head);
+  return Number.isNaN(parsed) ? null : new Date(parsed).toISOString();
+}
+
+const exportedAt = (() => {
+  try {
+    return exportedTime();
+  } catch {
+    return null;
+  }
+})();
 
 const templateFiles = walkYaml(path.join(ROOT, "templates"), "template.yaml").sort();
 const built = [];
@@ -259,16 +273,9 @@ const routineForAgent = (template) => {
   return null;
 };
 
-fs.mkdirSync(OUT, { recursive: true });
-for (const file of fs.readdirSync(OUT)) {
-  if (file.endsWith(".zip")) fs.rmSync(path.join(OUT, file));
-}
-
-for (const file of templateFiles) {
-  const template = readYaml(file);
+function agentParts(template, dir) {
   const id = template.id;
-  const dir = path.dirname(file);
-  if (!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/u.test(id)) throw new Error(`${file}: id is not an import key: ${id}`);
+  if (!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/u.test(id)) throw new Error(`${dir}: id is not an import key: ${id}`);
   if (template.name.length > AGENT_NAME_MAX) throw new Error(`${id}: name is longer than ${AGENT_NAME_MAX}`);
   if ((template.title ?? "").length > AGENT_TITLE_MAX) throw new Error(`${id}: title is longer than ${AGENT_TITLE_MAX}`);
 
@@ -302,36 +309,100 @@ for (const file of templateFiles) {
       });
   }
 
-  const manifest = {
-    format: EXPORT_FORMAT,
-    version: 1,
-    source: { app: EXPORT_APP, exportedAt },
-    agents: [
-      {
-        key: id,
-        name: template.name,
-        title: template.title ?? "",
-        description: agentDescription(template),
-        avatar: null,
-        skills,
-        files: `agents/${id}/files`,
-        routines,
-        memories: [],
-      },
-    ],
-    channels: [],
+  return {
+    files,
+    meta: {
+      id,
+      name: template.name,
+      category: path.basename(path.dirname(dir)),
+      skills: (template.skills ?? []).length,
+      routine: routines[0]?.schedule ?? null,
+      routineDeclared: Boolean(template.routine),
+    },
+    manifestAgent: {
+      key: id,
+      name: template.name,
+      title: template.title ?? "",
+      description: agentDescription(template),
+      avatar: null,
+      skills,
+      files: `agents/${id}/files`,
+      routines,
+      memories: [],
+    },
   };
-  files.set(MANIFEST_NAME, Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, "utf8"));
+}
 
-  const zip = zipFiles(files);
-  fs.writeFileSync(path.join(OUT, `${id}.zip`), zip);
-  built.push({
-    id,
-    name: template.name,
-    category: path.basename(path.dirname(dir)),
-    skills: (template.skills ?? []).length,
-    routine: routines[0]?.schedule ?? null,
-    routineDeclared: Boolean(template.routine),
+function withManifest(files, { agents, channels }) {
+  const out = new Map(files);
+  const manifest = { format: EXPORT_FORMAT, version: 1, source: { app: EXPORT_APP, exportedAt }, agents, channels };
+  out.set(MANIFEST_NAME, Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, "utf8"));
+  return out;
+}
+
+fs.mkdirSync(OUT, { recursive: true });
+for (const file of fs.readdirSync(OUT)) {
+  if (file.endsWith(".zip")) fs.rmSync(path.join(OUT, file));
+}
+
+const packaged = new Map();
+for (const file of templateFiles) {
+  const template = readYaml(file);
+  const parts = agentParts(template, path.dirname(file));
+  packaged.set(template.id, parts);
+  const zip = zipFiles(withManifest(parts.files, { agents: [parts.manifestAgent], channels: [] }));
+  fs.writeFileSync(path.join(OUT, `${template.id}.zip`), zip);
+  built.push({ ...parts.meta, bytes: zip.length });
+}
+
+const TEAMS_OUT = path.join(OUT, "teams");
+fs.mkdirSync(TEAMS_OUT, { recursive: true });
+for (const file of fs.readdirSync(TEAMS_OUT)) {
+  if (file.endsWith(".zip")) fs.rmSync(path.join(TEAMS_OUT, file));
+}
+
+const teamsBuilt = [];
+for (const file of walkYaml(path.join(ROOT, "teams"), "team.yaml").sort()) {
+  const team = readYaml(file);
+  const memberIds = team.bots ?? [];
+  const missing = memberIds.filter((id) => !packaged.has(id));
+  if (missing.length) throw new Error(`${team.id}: bots with no template: ${missing.join(", ")}`);
+  if (!team.lead) throw new Error(`${team.id}: no lead`);
+  if (!memberIds.includes(team.lead)) throw new Error(`${team.id}: lead ${team.lead} is not in bots`);
+  if (memberIds.length > (team.max_bots ?? memberIds.length))
+    throw new Error(`${team.id}: ${memberIds.length} bots is more than max_bots ${team.max_bots}`);
+
+  const members = memberIds.map((id) => packaged.get(id));
+  const files = new Map();
+  for (const parts of members) for (const [name, bytes] of parts.files) files.set(name, bytes);
+
+  const plugins = (team.plugins ?? []).map(flatten);
+  const channel = {
+    key: team.id,
+    name: team.name,
+    title: flatten(team.why).slice(0, AGENT_TITLE_MAX),
+    instructions: fit(
+      [
+        flatten(team.group_kickoff),
+        `Autonomy ${team.autonomy ?? "L1"}. Draft only. The lead reports; members do not send, post, pay, merge, or publish.`,
+        plugins.length ? `Connect first: ${plugins.join(", ")}. The ZIP carries no plugin connections.` : "",
+      ],
+      AGENT_DESCRIPTION_MAX,
+    ),
+    members: memberIds,
+    lead: team.lead,
+    routines: [],
+    memories: [],
+  };
+
+  const zip = zipFiles(withManifest(files, { agents: members.map((parts) => parts.manifestAgent), channels: [channel] }));
+  fs.writeFileSync(path.join(TEAMS_OUT, `${team.id}.zip`), zip);
+  teamsBuilt.push({
+    id: team.id,
+    name: team.name,
+    lead: team.lead,
+    members: memberIds.length,
+    plugins: plugins.length,
     bytes: zip.length,
   });
 }
@@ -398,6 +469,25 @@ ${manual.join("\n")}
 \`SKILL.md\` carries the display name (\`Review PR Risk\`). OpenBot derives the slug
 (\`review-pr-risk\`) and installs the skill into the agent library.
 
+## Teams
+
+One ZIP per team is in \`teams/\`. A team ZIP carries every member agent plus one
+OpenBot channel with a lead, so it imports in one step.
+
+| ZIP | Team | Lead | Agents | Size |
+| --- | --- | --- | --- | --- |
+${teamsBuilt
+  .map(
+    (team) =>
+      `| \`teams/${team.id}.zip\` | ${team.name} | \`${team.lead}\` | ${team.members} | ${Math.round(
+        team.bytes / 1024,
+      )} KB |`,
+  )
+  .join("\n")}
+
+Import either the team ZIP or the member ZIPs, not both. Import does not
+deduplicate agents by name, so doing both makes two copies of each agent.
+
 ## Catalog
 
 | ZIP | Agent | Category | Skills | Routine | Size |
@@ -406,6 +496,7 @@ ${rows.join("\n")}
 `;
 fs.writeFileSync(path.join(OUT, "README.md"), readme);
 
-console.log(`built ${built.length} ZIPs in imports/openbot/`);
+console.log(`built ${built.length} agent ZIPs in imports/openbot/`);
+console.log(`built ${teamsBuilt.length} team ZIPs in imports/openbot/teams/`);
 if (skippedRoutines.length)
   console.log(`${skippedRoutines.length} templates declare a routine with no routine.yaml, so no routine was added.`);
