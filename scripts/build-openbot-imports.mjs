@@ -489,9 +489,21 @@ for (const file of fs.readdirSync(TEAMS_OUT)) {
 }
 
 const teamsBuilt = [];
+
+// Same guard as template.yaml: every team.yaml key has a named carrier, so a new
+// key cannot silently stop at the repo.
+const TEAM_CARRY = {
+  channel: ["id", "name", "lead", "bots", "autonomy"],
+  title: ["why"],
+  instructions: ["group_kickoff", "why", "plugins", "max_bots", "autonomy"],
+};
+const TEAM_CARRIED_KEYS = new Set(Object.values(TEAM_CARRY).flat());
+
 for (const file of walkYaml(path.join(ROOT, "teams"), "team.yaml").sort()) {
   const team = readYaml(file);
   const memberIds = team.bots ?? [];
+  const unknown = Object.keys(team).filter((key) => !TEAM_CARRIED_KEYS.has(key));
+  if (unknown.length) throw new Error(`${team.id}: team.yaml fields the ZIP does not carry: ${unknown.join(", ")}`);
   const missing = memberIds.filter((id) => !packaged.has(id));
   if (missing.length) throw new Error(`${team.id}: bots with no template: ${missing.join(", ")}`);
   if (!team.lead) throw new Error(`${team.id}: no lead`);
@@ -504,6 +516,7 @@ for (const file of walkYaml(path.join(ROOT, "teams"), "team.yaml").sort()) {
   for (const parts of members) for (const [name, bytes] of parts.files) files.set(name, bytes);
 
   const plugins = (team.plugins ?? []).map(flatten);
+  const memberLine = memberIds.map((id) => `${nameOf(id)} (bot ${id})`).join("; ");
   const channel = {
     key: team.id,
     name: team.name,
@@ -512,7 +525,10 @@ for (const file of walkYaml(path.join(ROOT, "teams"), "team.yaml").sort()) {
       [
         flatten(team.group_kickoff),
         `Autonomy ${team.autonomy ?? "L1"}. Draft only. The lead reports; members do not send, post, pay, merge, or publish.`,
+        `Lead: ${nameOf(team.lead)} (bot ${team.lead}). Members: ${memberLine}.`,
+        `Why this team: ${flatten(team.why)}`,
         plugins.length ? `Connect first: ${plugins.join(", ")}. The ZIP carries no plugin connections.` : "",
+        `Size: ${memberIds.length} agents of ${team.max_bots ?? memberIds.length}. Do not add a bot beyond the cap without asking.`,
       ],
       AGENT_DESCRIPTION_MAX,
     ),

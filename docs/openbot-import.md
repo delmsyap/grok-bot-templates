@@ -260,8 +260,26 @@ A team ZIP carries three things:
   single ZIP.
 - One `channels[]` entry. The channel name is the team name, the lead is
   `team.lead`, and the members are `team.bots`.
-- The channel instruction, built from `group_kickoff`, an L1 line, and the plugin
-  list from `team.yaml`.
+- The channel instruction, built from `group_kickoff`, an L1 line, the lead and
+  members with bot ids, `why`, the plugin list, and `max_bots`.
+
+All 9 `team.yaml` fields reach the ZIP, and the build fails on a team field with no
+carrier, same as for templates:
+
+| `team.yaml` field | Carrier |
+| --- | --- |
+| `id` | channel key |
+| `name` | channel name |
+| `lead` | channel lead, plus `Lead: Name (bot id)` in the instruction |
+| `bots` | channel members, plus `Members: ...` in the instruction |
+| `group_kickoff` | first paragraph of the channel instruction |
+| `why` | channel title (capped at 120 chars) and the full text in the instruction |
+| `autonomy` | `Autonomy L1...` line in the instruction |
+| `plugins` | `Connect first: ...` in the instruction |
+| `max_bots` | `Size: 3 agents of 4` in the instruction |
+
+The channel instruction is capped at 2000 characters. The longest team is 862, so
+nothing is cut.
 
 The channel members must be agents inside the same archive. That is why a team is
 one ZIP with several agents and not a channel-only file.
@@ -317,8 +335,7 @@ team ZIPs, and `README.md`. Nothing outside `imports/openbot/` is touched.
 | `templates/<category>/<id>/PROFILE.md` | `agents/<id>/files/INSTRUCTIONS.md`: profile body, metadata block, example first run |
 | `skills/<skill-id>/skill.yaml` | `agents/<id>/skills/<skill-id>/SKILL.md` |
 | `routines/<routine-id>/routine.yaml` | `routines[]` in the manifest |
-| `teams/<team-id>/team.yaml` | `teams/<id>.zip`: member agents plus one `channels[]` entry |
-| nothing else | `openbot-import.json` |
+| `teams/<team-id>/team.yaml` | `teams/<id>.zip`: member agents plus one `channels[]` entry || nothing else | `openbot-import.json` |
 
 The ZIP `SKILL.md` is generated from `skill.yaml`, not copied from the repo's
 `skills/<id>/SKILL.md`. The repo file is prose for a Grok Bot user. The generated
@@ -376,6 +393,8 @@ member must be an agent in the same archive, and the lead must be a member.
 | `id is not an import key` | template `id` has a capital letter or a space | use lowercase letters, digits, hyphen |
 | `name is longer than 80` | agent name too long | shorten `name` in `template.yaml` |
 | `bots with no template` | `team.yaml` names an agent that has no `template.yaml` | fix the id, or add the template |
+| `team.yaml fields the ZIP does not carry` | a team field has no carrier in the build | add it to `TEAM_CARRY` and write it into the channel |
+| `template.yaml fields the ZIP does not carry` | a template field has no carrier in the build | add it to `CARRY` and write it into the description or the appendix |
 | `lead ... is not in bots` | team lead is not in its own member list | add the lead to `bots` |
 | `more than max_bots` | `bots` is longer than `max_bots` | raise `max_bots`, or drop a member |
 

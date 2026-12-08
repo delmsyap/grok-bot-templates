@@ -60,7 +60,7 @@ OpenBot channel with a lead, so it imports in one step.
 | ZIP | Team | Lead | Agents | Size |
 | --- | --- | --- | --- | --- |
 | `teams/eng.zip` | Eng | `pr-reviewer` | 3 | 12 KB |
-| `teams/loop.zip` | Loop | `evidence-packager` | 4 | 16 KB |
+| `teams/loop.zip` | Loop | `evidence-packager` | 4 | 17 KB |
 | `teams/marketing.zip` | Marketing | `competitor-watch` | 3 | 13 KB |
 | `teams/meta.zip` | Meta | `installer` | 4 | 16 KB |
 | `teams/ops.zip` | Ops | `chief-of-staff` | 3 | 13 KB |
