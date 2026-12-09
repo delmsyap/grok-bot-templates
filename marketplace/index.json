@@ -608,5 +608,15 @@
     "categories": [
       "from-grok-bot-team"
     ]
+  },
+  "overheard": {
+    "url": "https://grok.com/marketplace/bots/overheard",
+    "categories": [],
+    "featured": true
+  },
+  "tradbot-2": {
+    "url": "https://grok.com/marketplace/bots/tradbot-2",
+    "categories": [],
+    "featured": true
   }
 }

@@ -1,0 +1,57 @@
+# DRAFT captured from https://grok.com/marketplace/bots/overheard
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "overheard"
+name: "Overheard"
+title: "Watches Reddit, Hacker News, news sites, and X for third-party mentions of"
+category: "meta"
+version: "0.1.0"
+status: "draft"
+job: "Watches Reddit, Hacker News, news sites, and X for third-party mentions of your name, brand, and URLs, then sends a short weekday digest when something clears the bar. Stays quiet on dead days and never posts on your behalf."
+tagline: "Watches Reddit, Hacker News, news sites, and X for third-party mentions of your name, brand, and URLs, then sends a short weekday digest…"
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "X"
+  - "Slack"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "overheard"
+  - "overheard-setup"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "daily-mention-monitor"
+#     cadence: "weekday"  # guess
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/NIEguoGUjA648fUPle8F5"
+example_first_run: "TODO: author example_first_run"

@@ -14,11 +14,17 @@ marketplace/
   recruiting-people/<slug>/
   operations/<slug>/
   product/<slug>/
+  featured/<slug>/            bots in the featured row but in no category tab
   from-grok-bot-team/<slug>/  bots listed only under the team tab
 ```
 
 A bot listed in several tabs takes the first specific tab; the team tab is the
 fallback. `capture.json` records every tab under `marketplace_categories`.
+Featured-only bots have `categories: []` and `featured: true` in `index.json`.
+
+Coverage is checked against `ListPublicGrokBotMarketplaceListings`, which is
+public and returns every listing plus the featured row. The HTML tab walk alone
+misses featured-only bots, so the walker merges the two.
 
 Rules:
 
