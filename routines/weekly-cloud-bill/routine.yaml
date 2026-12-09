@@ -1,0 +1,25 @@
+id: weekly-cloud-bill
+name: Weekly Cloud Bill
+owner: cloud-spend
+cadence: Tuesdays 09:00 in the Bot timezone
+skill: cloud-bill-note
+input_source: >
+  This period's cloud invoice from mail or Drive, last period's bill
+  note in /workspace, and only the console access the owner authorized
+expected_result: >
+  Bill note: period total, movers versus last period, recommendations
+  with supporting numbers, owner questions, and an action log. No
+  account changes. No payment.
+approval_boundary: >
+  Do not change cloud accounts or IAM. Do not buy or cancel
+  reservations. Do not change budgets or alerts. Do not pay the invoice.
+missing_source: >
+  If this period's invoice is missing, ask for it and stop. If last
+  period's note is unavailable, say so and skip the diff rather than
+  inventing movers. Do not scrape a console the owner did not authorize.
+test_first: true
+prompt: >
+  Run cloud-bill-note on this period's invoice. Diff the total and the
+  largest movers against last period's note, and write recommendations
+  with supporting numbers. Do not change the account, budgets, or
+  reservations, and do not pay.

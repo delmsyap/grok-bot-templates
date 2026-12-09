@@ -1,0 +1,27 @@
+id: weekly-aeo-scan
+name: Weekly AEO Scan
+owner: aeo-watch
+cadence: Mondays 09:00 in the Bot timezone
+skill: watch-aeo
+input_source: >
+  The pinned query set for the named products and competitors, the last
+  AEO brief in /workspace, and the public answer engines and AI
+  overviews the browser can reach
+expected_result: >
+  AEO brief: queries rerun, where we are cited, where a competitor is
+  cited, verbatim snippets, gaps, an unsent writing brief for a human,
+  and an action log of engines and timestamps.
+approval_boundary: >
+  Do not publish or update any page, help center, or CMS entry. Do not
+  pay for placements. Do not contact an answer-engine vendor as the
+  brand.
+missing_source: >
+  If the query set is missing, ask for it and stop. If an engine is
+  unavailable, name it and continue with the rest. Do not fill gaps
+  from model memory dressed as an overview.
+test_first: true
+prompt: >
+  Run watch-aeo on the pinned query set. Rerun each query on public
+  answer engines, quote the snippets, note where we and each competitor
+  are cited, and diff against the last brief. Do not publish pages or
+  treat a one-off chatbot paste as the weekly result.

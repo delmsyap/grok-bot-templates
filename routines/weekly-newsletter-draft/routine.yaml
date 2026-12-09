@@ -1,0 +1,24 @@
+id: weekly-newsletter-draft
+name: Weekly Newsletter Draft
+owner: newsletter-desk
+cadence: Thursdays 10:00 in the Bot timezone
+skill: draft-newsletter
+input_source: >
+  The saved links and notes the owner already collected, house-voice
+  samples, and the previous issue when it exists
+expected_result: >
+  Unsent issue: working title, sections with cited items, what was
+  skipped and why, word count, Google Doc draft that is not shared
+  publicly, optional Gmail draft labeled DRAFT, and an action log.
+approval_boundary: >
+  Do not send the newsletter. Do not schedule a send. Do not publish the
+  Google Doc. Do not add subscribers or change the list.
+missing_source: >
+  If the saved pile is missing or empty, say so and stop. Do not browse
+  the open web to invent an issue. If a link is dead, drop the item and
+  list it under skipped.
+test_first: true
+prompt: >
+  Run draft-newsletter on the saved pile. Build the issue with a working
+  title and cited sections in house voice, and list what was skipped.
+  Leave it in DRAFT. Do not send, schedule, or publish.

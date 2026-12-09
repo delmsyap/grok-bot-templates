@@ -1,0 +1,25 @@
+id: weekday-media-realloc
+name: Weekday Media Realloc
+owner: paid-media
+cadence: weekdays 17:00 in the Bot timezone
+skill: recommend-media-realloc
+input_source: >
+  The budget spreadsheet, the target CAC, and the current spend and
+  performance export from each ad platform in play
+expected_result: >
+  Realloc memo: spend vs budget vs CAC by campaign, recommended shifts
+  with supporting numbers, campaigns to hold, a Slack draft labeled
+  DRAFT and unsent, and an action log. Budgets unchanged.
+approval_boundary: >
+  Do not change budgets, bids, or campaign status. Do not send the Slack
+  message. Do not create or pause ads. Do not spend or move money.
+missing_source: >
+  If the budget spreadsheet or target CAC is missing, ask for it and
+  stop. If an ad platform is unavailable, name it and do not substitute
+  last week's export silently.
+test_first: true
+prompt: >
+  Run recommend-media-realloc on current spend and performance. Compare
+  each campaign with budget and target CAC, and recommend shifts with
+  the supporting numbers. Draft the growth-team Slack update; do not
+  send it or change budgets.

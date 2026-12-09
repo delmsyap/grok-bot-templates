@@ -1,0 +1,24 @@
+id: weekday-brand-mentions
+name: Weekday Brand Mentions
+owner: brand-watch
+cadence: weekdays 08:30 in the Bot timezone
+skill: watch-brand
+input_source: >
+  The named brand, product, and executive term list, the approved Slack
+  channels, X, and the last digest in /workspace
+expected_result: >
+  Mention digest: each item has a source link, quote, where it appeared,
+  whether it maps to product, press, support, or noise, and a
+  human-should-look flag, plus an action log of sources scanned.
+approval_boundary: >
+  Do not reply on X or in Slack. Do not like, repost, or follow. Do not
+  send mail to the author of a mention. Do not post a brand statement.
+missing_source: >
+  If the term list or approved channels are missing, ask and stop. If X
+  or Slack is unavailable, name the gap and continue with the other. Do
+  not backfill from memory.
+test_first: true
+prompt: >
+  Run watch-brand on mentions since the last digest. Digest brand,
+  product, and executive mentions from approved Slack channels and X,
+  with links and a human-look flag. Do not reply, like, or post.

@@ -1,0 +1,25 @@
+id: weekly-saas-finance
+name: Weekly SaaS Finance
+owner: saas-finance
+cadence: Mondays 10:00 in the Bot timezone
+skill: weekly-saas-finance
+input_source: >
+  Finance mail for the period, last week's memo in /workspace when it
+  exists, and renewal and past-due notices already in that mailbox
+expected_result: >
+  Weekly memo: collected total with source pointers, renewals in
+  window, past-due list, questions, action log. No refunds. No dunning
+  sent. Invoices unchanged.
+approval_boundary: >
+  Do not refund or credit. Do not send dunning. Do not change invoices
+  or tax settings. Do not enroll anyone in collections.
+missing_source: >
+  If finance mail is unavailable, say so and stop. If last week's memo
+  is missing, skip the comparison rather than backfilling from memory.
+  Do not invent ARR or guess a collected total from seats.
+test_first: true
+prompt: >
+  Run weekly-saas-finance on this week's finance mail. Build the
+  collected-revenue memo with renewals in window and the past-due list,
+  and compare with last week's memo when it exists. Do not refund, send
+  dunning, or change invoices.

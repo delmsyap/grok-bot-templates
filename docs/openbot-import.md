@@ -27,7 +27,7 @@ the manifest.
 | Standing rules | yes, as `description`, up to 2000 chars | injected into every prompt as a profile block |
 | Skill | yes, full `SKILL.md` | installed in the agent library, assigned, enabled |
 | Profile body | yes, as `imported/INSTRUCTIONS.md` | a file in the agent workspace |
-| Routine | yes, for 7 templates, `active: false` | paused routine |
+| Routine | yes, for 16 templates, `active: false` | paused routine |
 | Instructions editor | no field exists | empty until you paste the profile body |
 | Avatar image | no | generated default avatar |
 | Plugins and connectors | no | connect them yourself |
@@ -151,9 +151,28 @@ Two facts to expect, so you do not think the import failed:
 Routines in a ZIP all arrive paused. Turn one on only after two report-only runs
 look right.
 
-Seven templates get their routine from the ZIP. The ZIP routine files live in
-`routines/`: `sales-outbound`, `ci-sweeper`, `chief-of-staff`, `inbox-triage`,
-`account-health`, `competitor-watch`, `expense-manager`. All arrive paused.
+Sixteen templates get their routine from the ZIP. All arrive paused.
+
+| Template | Routine file | When |
+| --- | --- | --- |
+| `account-health` | `weekly-account-health` | Mondays 08:30 |
+| `aeo-watch` | `weekly-aeo-scan` | Mondays 09:00 |
+| `brand-watch` | `weekday-brand-mentions` | weekdays 08:30 |
+| `chief-of-staff` | `weekday-cos-digest` | weekdays 08:00 |
+| `ci-sweeper` | `weekday-ci-sweep` | weekdays 09:00 |
+| `cloud-spend` | `weekly-cloud-bill` | Tuesdays 09:00 |
+| `competitor-watch` | `weekly-competitor-diff` | Mondays 09:00 |
+| `expense-manager` | `weekly-expenses` | Mondays 09:00 |
+| `inbox-triage` | `weekday-inbox` | weekdays 08:30 |
+| `meeting-prep` | `morning-meeting-prep` | weekdays 07:30 |
+| `newsletter-desk` | `weekly-newsletter-draft` | Thursdays 10:00 |
+| `paid-media` | `weekday-media-realloc` | weekdays 17:00 |
+| `product-performance` | `weekday-perf-health` | weekdays 09:00 |
+| `saas-finance` | `weekly-saas-finance` | Mondays 10:00 |
+| `sales-outbound` | `nightly-outbound-research` | weeknights 18:00 |
+| `vendor-inbox` | `weekly-vendor-inbox` | Mondays 09:30 |
+
+The other 33 templates declare no routine. They run when you ask them to.
 
 A routine file is not just a schedule. All 11 fields reach the routine instruction:
 
@@ -176,28 +195,7 @@ The longest routine instruction is 994 characters, under OpenBot's 100,000 limit
 One more routine file, `weekly-changelog`, is not used. The `changelog` template
 does not declare a routine.
 
-Nine templates name a routine in `template.yaml` but have no matching
-`routines/<id>/routine.yaml`. Their ZIP carries no routine. Build each one by
-hand:
-
-| Template | Routine | When | Skill |
-| --- | --- | --- | --- |
-| `saas-finance` | Weekly SaaS finance | Mondays 10:00 | `weekly-saas-finance` |
-| `aeo-watch` | Weekly AEO scan | Mondays 09:00 | `watch-aeo` |
-| `brand-watch` | Weekday brand mentions | weekdays 08:30 | `watch-brand` |
-| `newsletter-desk` | Weekly newsletter draft | Thursdays 10:00 | `draft-newsletter` |
-| `paid-media` | Weekday media realloc | weekdays 17:00 | `recommend-media-realloc` |
-| `cloud-spend` | Weekly cloud bill | Tuesdays 09:00 | `cloud-bill-note` |
-| `vendor-inbox` | Weekly vendor inbox | Mondays 09:30 | `vendor-renewals` |
-| `product-performance` | Weekday perf health | weekdays 09:00 | `investigate-perf` |
-| `meeting-prep` | Morning meeting prep | weekdays 07:30 | `prep-meeting` |
-
-Two templates disagree with their own routine file. `template.yaml` says weekdays
-for `competitor-watch` and `expense-manager`. Both routine files say Mondays
-09:00. The ZIP follows the routine file. Check the time on the routine card after
-import.
-
-To create one:
+To create a routine for any other template:
 
 1. Open the agent, then **Agent settings**.
 2. Open **Routines**, then **Create Routine**.

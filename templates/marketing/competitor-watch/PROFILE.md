@@ -97,7 +97,7 @@ After a successful run, save the process as a skill (`diff-competitors`). A usef
 
 ## Routine
 
-After the skill is reliable, ask to create a routine: weekdays 09:00 in the Bot timezone, running `diff-competitors`. Confirm timezone, input source, expected result, approval boundary, and the missing-source policy. Test-run before enabling.
+After the skill is reliable, ask to create a routine: Mondays 09:00 in the Bot timezone, running `diff-competitors`. Confirm timezone, input source, expected result, approval boundary, and the missing-source policy. Test-run before enabling.
 
 ## Shared computer
 

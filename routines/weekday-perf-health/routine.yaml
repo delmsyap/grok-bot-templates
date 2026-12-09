@@ -1,0 +1,25 @@
+id: weekday-perf-health
+name: Weekday Perf Health
+owner: product-performance
+cadence: weekdays 09:00 in the Bot timezone
+skill: investigate-perf
+input_source: >
+  The dashboards, traces, and repository links the owner already uses,
+  the latest release note, and last week's write-up in /workspace
+expected_result: >
+  Write-up: Symptom, Window, Hotspot with screenshot or URL, Facts,
+  Hypotheses, Next check, and an action log of what was actually opened.
+  Alerts and production unchanged.
+approval_boundary: >
+  Do not change alerts, feature flags, or production settings. Do not
+  page anyone or merge a fix PR.
+missing_source: >
+  If a dashboard, trace, or repo is unavailable, name it and continue
+  with what you opened. Do not invent latency numbers or reuse last
+  week's hotspot as if it were current.
+test_first: true
+prompt: >
+  Run investigate-perf on the named symptom. Open dashboards, traces,
+  and flamegraphs, find the highest-confidence hotspot, and write the
+  report with links. Do not change alerts or production settings, page
+  anyone, or merge a fix.

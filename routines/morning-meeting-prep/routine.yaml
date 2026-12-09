@@ -1,0 +1,27 @@
+id: morning-meeting-prep
+name: Morning Meeting Prep
+owner: meeting-prep
+cadence: weekdays 07:30 in the Bot timezone
+skill: prep-meeting
+input_source: >
+  Today's customer meetings from the calendar, the CRM record, the mail
+  thread, and the account channel in Slack
+expected_result: >
+  Internal pre-call brief: meeting, attendees and roles, last promise
+  with quote and date, open issues with source links, CRM snapshot, one
+  walk-in line, questions not to reopen, and an action log. Labeled
+  INTERNAL.
+approval_boundary: >
+  Do not send the brief or any pre-read to the customer. Do not change
+  the calendar event or create CRM records unless the owner names that
+  later.
+missing_source: >
+  If there is no upcoming customer meeting, say so and stop. If CRM,
+  mail, or Slack is unavailable, name the gap and continue with what you
+  have. Do not invent a last promise.
+test_first: true
+prompt: >
+  Run prep-meeting for today's customer meetings. Lead with the last
+  promise and who is in the room, then open issues with source links.
+  Return an internal brief. Do not send a pre-read or change the
+  calendar.

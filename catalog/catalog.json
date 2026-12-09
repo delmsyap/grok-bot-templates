@@ -10,7 +10,7 @@
     "templates": 49,
     "teams": 10,
     "skills": 47,
-    "routines": 8,
+    "routines": 17,
     "patterns": 12
   },
   "templates": [
@@ -1656,10 +1656,22 @@
   ],
   "routines": [
     {
+      "id": "morning-meeting-prep",
+      "name": "Morning Meeting Prep",
+      "owner": "meeting-prep",
+      "cadence": "weekdays 07:30 in the Bot timezone"
+    },
+    {
       "id": "nightly-outbound-research",
       "name": "Nightly Outbound Research",
       "owner": "sales-outbound",
       "cadence": "weeknights 18:00 in the Bot timezone"
+    },
+    {
+      "id": "weekday-brand-mentions",
+      "name": "Weekday Brand Mentions",
+      "owner": "brand-watch",
+      "cadence": "weekdays 08:30 in the Bot timezone"
     },
     {
       "id": "weekday-ci-sweep",
@@ -1680,16 +1692,40 @@
       "cadence": "weekdays 08:30 in the Bot timezone"
     },
     {
+      "id": "weekday-media-realloc",
+      "name": "Weekday Media Realloc",
+      "owner": "paid-media",
+      "cadence": "weekdays 17:00 in the Bot timezone"
+    },
+    {
+      "id": "weekday-perf-health",
+      "name": "Weekday Perf Health",
+      "owner": "product-performance",
+      "cadence": "weekdays 09:00 in the Bot timezone"
+    },
+    {
       "id": "weekly-account-health",
       "name": "Weekly Account Health",
       "owner": "account-health",
       "cadence": "Mondays 08:30 in the Bot timezone"
     },
     {
+      "id": "weekly-aeo-scan",
+      "name": "Weekly AEO Scan",
+      "owner": "aeo-watch",
+      "cadence": "Mondays 09:00 in the Bot timezone"
+    },
+    {
       "id": "weekly-changelog",
       "name": "Weekly Changelog",
       "owner": "changelog",
       "cadence": "Fridays 14:00 in the Bot timezone"
+    },
+    {
+      "id": "weekly-cloud-bill",
+      "name": "Weekly Cloud Bill",
+      "owner": "cloud-spend",
+      "cadence": "Tuesdays 09:00 in the Bot timezone"
     },
     {
       "id": "weekly-competitor-diff",
@@ -1702,6 +1738,24 @@
       "name": "Weekly Expenses",
       "owner": "expense-manager",
       "cadence": "Mondays 09:00 in the Bot timezone"
+    },
+    {
+      "id": "weekly-newsletter-draft",
+      "name": "Weekly Newsletter Draft",
+      "owner": "newsletter-desk",
+      "cadence": "Thursdays 10:00 in the Bot timezone"
+    },
+    {
+      "id": "weekly-saas-finance",
+      "name": "Weekly SaaS Finance",
+      "owner": "saas-finance",
+      "cadence": "Mondays 10:00 in the Bot timezone"
+    },
+    {
+      "id": "weekly-vendor-inbox",
+      "name": "Weekly Vendor Inbox",
+      "owner": "vendor-inbox",
+      "cadence": "Mondays 09:30 in the Bot timezone"
     }
   ],
   "patterns": [

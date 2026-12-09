@@ -36,7 +36,7 @@ When the output is reviewable on a second input, ask:
 
 Only after two good skill runs:
 
-> Every weekdays 09:00 in the Bot timezone, run the diff-competitors skill. Use Settings → Agent timezone. Post the result in this conversation. If the source is unavailable, report the failure instead of using old data. Do not take external actions.
+> Every Mondays 09:00 in the Bot timezone, run the diff-competitors skill. Use Settings → Agent timezone. Post the result in this conversation. If the source is unavailable, report the failure instead of using old data. Do not take external actions.
 
 Then **Test run**. A test run performs real work.
 

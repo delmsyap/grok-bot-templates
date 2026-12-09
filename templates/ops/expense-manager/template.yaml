@@ -62,7 +62,7 @@ never:
 skills:
   - reconcile-expenses
 routine:
-  id: weekly-expense-recon
+  id: weekly-expenses
   cadence: Mondays 09:00 in the Bot timezone
   skill: reconcile-expenses
   timezone_note: Confirm timezone in Settings → Agent before enabling. Week one stays L1.

@@ -32,20 +32,6 @@ fresh import.
 Every routine imports with `active: false`. Turn one on only after two report-only
 runs look right. Check the agent timezone first.
 
-## Declared routine, no source file
-
-These templates name a routine in `template.yaml` but have no `routines/<id>/routine.yaml`,
-so the ZIP carries no routine. 9 of 49 templates are in this state.
-
-- `saas-finance`: no `routines/weekly-saas-finance/routine.yaml`. Declared as `Mondays 10:00 in the Bot timezone` running `weekly-saas-finance`. Build the routine by hand.
-- `aeo-watch`: no `routines/weekly-aeo-scan/routine.yaml`. Declared as `Mondays 09:00 in the Bot timezone` running `watch-aeo`. Build the routine by hand.
-- `brand-watch`: no `routines/weekday-brand-mentions/routine.yaml`. Declared as `weekdays 08:30 in the Bot timezone` running `watch-brand`. Build the routine by hand.
-- `newsletter-desk`: no `routines/weekly-newsletter-draft/routine.yaml`. Declared as `Thursdays 10:00 in the Bot timezone` running `draft-newsletter`. Build the routine by hand.
-- `paid-media`: no `routines/weekday-media-realloc/routine.yaml`. Declared as `weekdays 17:00 in the Bot timezone` running `recommend-media-realloc`. Build the routine by hand.
-- `cloud-spend`: no `routines/weekly-cloud-bill/routine.yaml`. Declared as `Tuesdays 09:00 in the Bot timezone` running `cloud-bill-note`. Build the routine by hand.
-- `vendor-inbox`: no `routines/weekly-vendor-inbox/routine.yaml`. Declared as `Mondays 09:30 in the Bot timezone` running `vendor-renewals`. Build the routine by hand.
-- `product-performance`: no `routines/weekday-perf-health/routine.yaml`. Declared as `weekdays 09:00 in the Bot timezone` running `investigate-perf`. Build the routine by hand.
-- `meeting-prep`: no `routines/morning-meeting-prep/routine.yaml`. Declared as `weekdays 07:30 in the Bot timezone` running `prep-meeting`. Build the routine by hand.
 
 ## Skill names
 
@@ -65,7 +51,7 @@ OpenBot channel with a lead, so it imports in one step.
 | `teams/meta.zip` | Meta | `installer` | 4 | 16 KB |
 | `teams/ops.zip` | Ops | `chief-of-staff` | 3 | 13 KB |
 | `teams/personal.zip` | Personal | `inbox-triage` | 3 | 13 KB |
-| `teams/product.zip` | Product | `product-performance` | 3 | 12 KB |
+| `teams/product.zip` | Product | `product-performance` | 3 | 13 KB |
 | `teams/research.zip` | Research | `research-desk` | 3 | 12 KB |
 | `teams/sales.zip` | Sales | `sales-outbound` | 3 | 14 KB |
 | `teams/success.zip` | Success | `account-health` | 3 | 13 KB |
@@ -87,14 +73,14 @@ deduplicate agents by name, so doing both makes two copies of each agent.
 | `pr-reviewer.zip` | PR Reviewer | engineering | 1 | none | 4 KB |
 | `query-helper.zip` | Query Helper | engineering | 1 | none | 5 KB |
 | `repo-hardener.zip` | Repo Hardener | engineering | 1 | none | 4 KB |
-| `saas-finance.zip` | SaaS Finance | finance | 1 | manual | 4 KB |
+| `saas-finance.zip` | SaaS Finance | finance | 1 | monday 10:00 | 5 KB |
 | `security-questionnaire.zip` | Security Questionnaire | legal | 1 | none | 4 KB |
-| `aeo-watch.zip` | AEO Watch | marketing | 1 | manual | 5 KB |
-| `brand-watch.zip` | Brand Watch | marketing | 1 | manual | 5 KB |
+| `aeo-watch.zip` | AEO Watch | marketing | 1 | monday 09:00 | 5 KB |
+| `brand-watch.zip` | Brand Watch | marketing | 1 | weekdays 08:30 | 5 KB |
 | `competitor-watch.zip` | Competitor Watch | marketing | 1 | monday 09:00 | 5 KB |
 | `content-remix.zip` | Content Remix | marketing | 1 | none | 4 KB |
-| `newsletter-desk.zip` | Newsletter Desk | marketing | 1 | manual | 5 KB |
-| `paid-media.zip` | Paid Media | marketing | 1 | manual | 5 KB |
+| `newsletter-desk.zip` | Newsletter Desk | marketing | 1 | thursday 10:00 | 5 KB |
+| `paid-media.zip` | Paid Media | marketing | 1 | weekdays 17:00 | 5 KB |
 | `foundry.zip` | Foundry | meta | 1 | none | 5 KB |
 | `gardener.zip` | Memory Gardener | meta | 1 | none | 4 KB |
 | `installer.zip` | Setup | meta | 1 | none | 4 KB |
@@ -102,11 +88,11 @@ deduplicate agents by name, so doing both makes two copies of each agent.
 | `router.zip` | Fleet Router | meta | 1 | none | 4 KB |
 | `sanitizer.zip` | Share Sanitizer | meta | 1 | none | 4 KB |
 | `chief-of-staff.zip` | Chief of Staff | ops | 1 | weekdays 08:00 | 5 KB |
-| `cloud-spend.zip` | Cloud Spend | ops | 1 | manual | 5 KB |
+| `cloud-spend.zip` | Cloud Spend | ops | 1 | tuesday 09:00 | 5 KB |
 | `expense-manager.zip` | Expense Manager | ops | 1 | monday 09:00 | 5 KB |
 | `incident-desk.zip` | Incident Desk | ops | 1 | none | 5 KB |
 | `new-hire-ramp.zip` | New Hire Ramp | ops | 1 | none | 4 KB |
-| `vendor-inbox.zip` | Vendor Inbox | ops | 1 | manual | 5 KB |
+| `vendor-inbox.zip` | Vendor Inbox | ops | 1 | monday 09:30 | 5 KB |
 | `calendar-defender.zip` | Calendar Defender | personal | 1 | none | 4 KB |
 | `inbox-triage.zip` | Inbox Triage | personal | 1 | weekdays 08:30 | 5 KB |
 | `subscription-audit.zip` | Subscription Audit | personal | 1 | none | 4 KB |
@@ -114,12 +100,12 @@ deduplicate agents by name, so doing both makes two copies of each agent.
 | `evidence-packager.zip` | Evidence Packager | product | 1 | none | 4 KB |
 | `feature-ask-collator.zip` | Feature Ask Collator | product | 1 | none | 4 KB |
 | `launch-coordinator.zip` | Launch Coordinator | product | 1 | none | 4 KB |
-| `product-performance.zip` | Product Performance | product | 1 | manual | 5 KB |
+| `product-performance.zip` | Product Performance | product | 1 | weekdays 09:00 | 5 KB |
 | `cited-brief.zip` | Cited Brief | research | 1 | none | 4 KB |
 | `research-desk.zip` | Research Desk | research | 1 | none | 4 KB |
 | `source-interrogator.zip` | Source Interrogator | research | 1 | none | 5 KB |
 | `call-followup.zip` | Call Follow-up | sales | 2 | none | 5 KB |
-| `meeting-prep.zip` | Meeting Prep | sales | 1 | manual | 5 KB |
+| `meeting-prep.zip` | Meeting Prep | sales | 1 | weekdays 07:30 | 5 KB |
 | `sales-outbound.zip` | Outbound | sales | 1 | weekdays 18:00 | 5 KB |
 | `talent-scout.zip` | Talent Scout | sales | 1 | none | 5 KB |
 | `win-loss.zip` | Win Loss | sales | 1 | none | 5 KB |

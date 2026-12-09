@@ -1,0 +1,25 @@
+id: weekly-vendor-inbox
+name: Weekly Vendor Inbox
+owner: vendor-inbox
+cadence: Mondays 09:30 in the Bot timezone
+skill: vendor-renewals
+input_source: >
+  Finance mail and the Drive vendor folder, plus last week's work list
+  in /workspace when it exists
+expected_result: >
+  Work list grouped new, overdue, and upcoming: vendor, amount, due
+  date, source link, and one DRAFT follow-up per overdue or missing-info
+  row. Action log. Nothing sent. Nothing paid.
+approval_boundary: >
+  Do not send vendor chases. Do not pay invoices. Do not auto-renew or
+  sign terms. Do not mark invoices paid.
+missing_source: >
+  If mail or Drive is unavailable, name it and continue with the other.
+  Do not invent amounts. If last week's list is missing, say so and
+  start a new file rather than guessing what was already handled.
+test_first: true
+prompt: >
+  Run vendor-renewals on this week's finance mail and the Drive vendor
+  folder. Build the work list with vendor, amount, due date, and source,
+  and draft one follow-up per overdue or missing-info row. Do not send
+  chases or pay.

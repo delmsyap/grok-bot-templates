@@ -63,8 +63,8 @@ never:
 skills:
   - diff-competitors
 routine:
-  id: weekday-competitor-diff
-  cadence: weekdays 09:00 in the Bot timezone
+  id: weekly-competitor-diff
+  cadence: Mondays 09:00 in the Bot timezone
   skill: diff-competitors
   timezone_note: Use Settings → Agent timezone.
 handoffs:
