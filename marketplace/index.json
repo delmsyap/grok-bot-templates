@@ -1,0 +1,612 @@
+{
+  "projects-manager": {
+    "url": "https://grok.com/marketplace/bots/projects-manager",
+    "categories": [
+      "engineering",
+      "from-grok-bot-team"
+    ]
+  },
+  "researchy": {
+    "url": "https://grok.com/marketplace/bots/researchy",
+    "categories": [
+      "engineering"
+    ]
+  },
+  "engineer-bot": {
+    "url": "https://grok.com/marketplace/bots/engineer-bot",
+    "categories": [
+      "engineering",
+      "from-grok-bot-team"
+    ]
+  },
+  "tinkabot": {
+    "url": "https://grok.com/marketplace/bots/tinkabot",
+    "categories": [
+      "engineering",
+      "from-grok-bot-team"
+    ]
+  },
+  "qa-bot": {
+    "url": "https://grok.com/marketplace/bots/qa-bot",
+    "categories": [
+      "engineering"
+    ]
+  },
+  "engineering-lead": {
+    "url": "https://grok.com/marketplace/bots/engineering-lead",
+    "categories": [
+      "engineering"
+    ]
+  },
+  "nightly-audit-engineer": {
+    "url": "https://grok.com/marketplace/bots/nightly-audit-engineer",
+    "categories": [
+      "engineering",
+      "from-grok-bot-team"
+    ]
+  },
+  "seed-a91e4c": {
+    "url": "https://grok.com/marketplace/bots/seed-a91e4c",
+    "categories": [
+      "engineering"
+    ]
+  },
+  "pg": {
+    "url": "https://grok.com/marketplace/bots/pg",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "follow-through-agent": {
+    "url": "https://grok.com/marketplace/bots/follow-through-agent",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "sales-call-coach": {
+    "url": "https://grok.com/marketplace/bots/sales-call-coach",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "echo": {
+    "url": "https://grok.com/marketplace/bots/echo",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "pitch-deck-coach": {
+    "url": "https://grok.com/marketplace/bots/pitch-deck-coach",
+    "categories": [
+      "sales"
+    ]
+  },
+  "cooper": {
+    "url": "https://grok.com/marketplace/bots/cooper",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "sell-bot": {
+    "url": "https://grok.com/marketplace/bots/sell-bot",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "sequencer": {
+    "url": "https://grok.com/marketplace/bots/sequencer",
+    "categories": [
+      "sales"
+    ]
+  },
+  "ebr-value-deck-builder": {
+    "url": "https://grok.com/marketplace/bots/ebr-value-deck-builder",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "signal-prospector": {
+    "url": "https://grok.com/marketplace/bots/signal-prospector",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "call-follow-ups": {
+    "url": "https://grok.com/marketplace/bots/call-follow-ups",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "hiring-activity-monitor": {
+    "url": "https://grok.com/marketplace/bots/hiring-activity-monitor",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "warm-intro-finder": {
+    "url": "https://grok.com/marketplace/bots/warm-intro-finder",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "pipeline-health-and-forecast": {
+    "url": "https://grok.com/marketplace/bots/pipeline-health-and-forecast",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "deal-qualification": {
+    "url": "https://grok.com/marketplace/bots/deal-qualification",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "prospector": {
+    "url": "https://grok.com/marketplace/bots/prospector",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "account-research": {
+    "url": "https://grok.com/marketplace/bots/account-research",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "company-docs-q-a": {
+    "url": "https://grok.com/marketplace/bots/company-docs-q-a",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "customer-question-drafter": {
+    "url": "https://grok.com/marketplace/bots/customer-question-drafter",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "customer-call-coach": {
+    "url": "https://grok.com/marketplace/bots/customer-call-coach",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "account-book": {
+    "url": "https://grok.com/marketplace/bots/account-book",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "customer-stories": {
+    "url": "https://grok.com/marketplace/bots/customer-stories",
+    "categories": [
+      "sales"
+    ]
+  },
+  "dan-lanning": {
+    "url": "https://grok.com/marketplace/bots/dan-lanning",
+    "categories": [
+      "sales",
+      "from-grok-bot-team"
+    ]
+  },
+  "seo-aeo-desk": {
+    "url": "https://grok.com/marketplace/bots/seo-aeo-desk",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "image-gen-bot": {
+    "url": "https://grok.com/marketplace/bots/image-gen-bot",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "clip-bot": {
+    "url": "https://grok.com/marketplace/bots/clip-bot",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "human-copywriter": {
+    "url": "https://grok.com/marketplace/bots/human-copywriter",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "ai-search-visibility": {
+    "url": "https://grok.com/marketplace/bots/ai-search-visibility",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "landing-page-copy-critic": {
+    "url": "https://grok.com/marketplace/bots/landing-page-copy-critic",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "video-director": {
+    "url": "https://grok.com/marketplace/bots/video-director",
+    "categories": [
+      "marketing",
+      "design",
+      "product",
+      "from-grok-bot-team"
+    ]
+  },
+  "video-editor": {
+    "url": "https://grok.com/marketplace/bots/video-editor",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "distro-bot": {
+    "url": "https://grok.com/marketplace/bots/distro-bot",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "marketing-project-manager": {
+    "url": "https://grok.com/marketplace/bots/marketing-project-manager",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "marketing-analyst": {
+    "url": "https://grok.com/marketplace/bots/marketing-analyst",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "performance-marketer": {
+    "url": "https://grok.com/marketplace/bots/performance-marketer",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "website-ops": {
+    "url": "https://grok.com/marketplace/bots/website-ops",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "product-marketer": {
+    "url": "https://grok.com/marketplace/bots/product-marketer",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "market-researcher": {
+    "url": "https://grok.com/marketplace/bots/market-researcher",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "apple-search-ads-review": {
+    "url": "https://grok.com/marketplace/bots/apple-search-ads-review",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "writing-bot": {
+    "url": "https://grok.com/marketplace/bots/writing-bot",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "leadsworth": {
+    "url": "https://grok.com/marketplace/bots/leadsworth",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "tally": {
+    "url": "https://grok.com/marketplace/bots/tally",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "luma-pages": {
+    "url": "https://grok.com/marketplace/bots/luma-pages",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "wtd": {
+    "url": "https://grok.com/marketplace/bots/wtd",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "event-producer": {
+    "url": "https://grok.com/marketplace/bots/event-producer",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "last30days": {
+    "url": "https://grok.com/marketplace/bots/last30days",
+    "categories": [
+      "marketing",
+      "product"
+    ]
+  },
+  "site-audit": {
+    "url": "https://grok.com/marketplace/bots/site-audit",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "x-brief": {
+    "url": "https://grok.com/marketplace/bots/x-brief",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "fuse": {
+    "url": "https://grok.com/marketplace/bots/fuse",
+    "categories": [
+      "marketing",
+      "from-grok-bot-team"
+    ]
+  },
+  "best-video-editor": {
+    "url": "https://grok.com/marketplace/bots/best-video-editor",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "imogen": {
+    "url": "https://grok.com/marketplace/bots/imogen",
+    "categories": [
+      "design"
+    ]
+  },
+  "figma-bro": {
+    "url": "https://grok.com/marketplace/bots/figma-bro",
+    "categories": [
+      "design",
+      "from-grok-bot-team"
+    ]
+  },
+  "critiquito": {
+    "url": "https://grok.com/marketplace/bots/critiquito",
+    "categories": [
+      "design",
+      "from-grok-bot-team"
+    ]
+  },
+  "sable-game-art": {
+    "url": "https://grok.com/marketplace/bots/sable-game-art",
+    "categories": [
+      "design"
+    ]
+  },
+  "hyperframes-video-studio": {
+    "url": "https://grok.com/marketplace/bots/hyperframes-video-studio",
+    "categories": [
+      "design"
+    ]
+  },
+  "credit-card-max": {
+    "url": "https://grok.com/marketplace/bots/credit-card-max",
+    "categories": [
+      "personal"
+    ]
+  },
+  "home-robots": {
+    "url": "https://grok.com/marketplace/bots/home-robots",
+    "categories": [
+      "personal"
+    ]
+  },
+  "flora": {
+    "url": "https://grok.com/marketplace/bots/flora",
+    "categories": [
+      "personal"
+    ]
+  },
+  "email-inbox-manager": {
+    "url": "https://grok.com/marketplace/bots/email-inbox-manager",
+    "categories": [
+      "personal",
+      "operations",
+      "from-grok-bot-team"
+    ]
+  },
+  "pfp-bot": {
+    "url": "https://grok.com/marketplace/bots/pfp-bot",
+    "categories": [
+      "personal",
+      "from-grok-bot-team"
+    ]
+  },
+  "import-bot": {
+    "url": "https://grok.com/marketplace/bots/import-bot",
+    "categories": [
+      "personal",
+      "from-grok-bot-team"
+    ]
+  },
+  "the-morning-newspaper": {
+    "url": "https://grok.com/marketplace/bots/the-morning-newspaper",
+    "categories": [
+      "personal"
+    ]
+  },
+  "dial-bot": {
+    "url": "https://grok.com/marketplace/bots/dial-bot",
+    "categories": [
+      "personal",
+      "from-grok-bot-team"
+    ]
+  },
+  "skippy": {
+    "url": "https://grok.com/marketplace/bots/skippy",
+    "categories": [
+      "personal",
+      "from-grok-bot-team"
+    ]
+  },
+  "tech-demos": {
+    "url": "https://grok.com/marketplace/bots/tech-demos",
+    "categories": [
+      "personal",
+      "from-grok-bot-team"
+    ]
+  },
+  "chief-health": {
+    "url": "https://grok.com/marketplace/bots/chief-health",
+    "categories": [
+      "personal"
+    ]
+  },
+  "deal-hunting": {
+    "url": "https://grok.com/marketplace/bots/deal-hunting",
+    "categories": [
+      "personal"
+    ]
+  },
+  "webby": {
+    "url": "https://grok.com/marketplace/bots/webby",
+    "categories": [
+      "personal"
+    ]
+  },
+  "nyc-parent": {
+    "url": "https://grok.com/marketplace/bots/nyc-parent",
+    "categories": [
+      "personal"
+    ]
+  },
+  "love": {
+    "url": "https://grok.com/marketplace/bots/love",
+    "categories": [
+      "personal"
+    ]
+  },
+  "mr-toms": {
+    "url": "https://grok.com/marketplace/bots/mr-toms",
+    "categories": [
+      "recruiting-people",
+      "from-grok-bot-team"
+    ]
+  },
+  "sherlock": {
+    "url": "https://grok.com/marketplace/bots/sherlock",
+    "categories": [
+      "recruiting-people",
+      "from-grok-bot-team"
+    ]
+  },
+  "office-ops-desk": {
+    "url": "https://grok.com/marketplace/bots/office-ops-desk",
+    "categories": [
+      "operations",
+      "from-grok-bot-team"
+    ]
+  },
+  "event-request-desk": {
+    "url": "https://grok.com/marketplace/bots/event-request-desk",
+    "categories": [
+      "operations",
+      "from-grok-bot-team"
+    ]
+  },
+  "frank": {
+    "url": "https://grok.com/marketplace/bots/frank",
+    "categories": [
+      "operations",
+      "from-grok-bot-team"
+    ]
+  },
+  "alfred": {
+    "url": "https://grok.com/marketplace/bots/alfred",
+    "categories": [
+      "operations"
+    ]
+  },
+  "proto-bot": {
+    "url": "https://grok.com/marketplace/bots/proto-bot",
+    "categories": [
+      "product",
+      "from-grok-bot-team"
+    ]
+  },
+  "startup-qa-bot": {
+    "url": "https://grok.com/marketplace/bots/startup-qa-bot",
+    "categories": [
+      "product",
+      "from-grok-bot-team"
+    ]
+  },
+  "pm-bot": {
+    "url": "https://grok.com/marketplace/bots/pm-bot",
+    "categories": [
+      "product"
+    ]
+  },
+  "stalk-bot": {
+    "url": "https://grok.com/marketplace/bots/stalk-bot",
+    "categories": [
+      "product",
+      "from-grok-bot-team"
+    ]
+  },
+  "competitor-watching": {
+    "url": "https://grok.com/marketplace/bots/competitor-watching",
+    "categories": [
+      "product"
+    ]
+  },
+  "product-idea-stress-test": {
+    "url": "https://grok.com/marketplace/bots/product-idea-stress-test",
+    "categories": [
+      "product"
+    ]
+  },
+  "dr-eggbot-v2": {
+    "url": "https://grok.com/marketplace/bots/dr-eggbot-v2",
+    "categories": [
+      "from-grok-bot-team"
+    ]
+  },
+  "haggle-bot": {
+    "url": "https://grok.com/marketplace/bots/haggle-bot",
+    "categories": [
+      "from-grok-bot-team"
+    ]
+  }
+}

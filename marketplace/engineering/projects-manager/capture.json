@@ -1,0 +1,118 @@
+{
+  "captured_at": "2026-12-09T12:32:29.694Z",
+  "source_url": "https://grok.com/marketplace/bots/projects-manager",
+  "canonical_url": "https://grok.com/marketplace/bots/projects-manager",
+  "slug": "projects-manager",
+  "share_url": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur",
+  "name": "Projects Manager",
+  "description": "Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself.",
+  "maker": "Eric Zakariasson",
+  "team": [
+    "Engineering"
+  ],
+  "category_guess": "engineering",
+  "marketplace_categories": [
+    "engineering",
+    "from-grok-bot-team"
+  ],
+  "playbooks": [
+    {
+      "name": "Grok Bot project ops",
+      "description": "Use this when creating or running a Grok Bot project: Notion Projects and Tasks, staffing, sidebar Projects placement, bots claiming work, and pinging the user when blocked. Every Project and Task row must have a page icon. Task Blocked is a Status value. Use Note for the question or context."
+    }
+  ],
+  "routines": [],
+  "apps": [
+    "Notion",
+    "Slack"
+  ],
+  "notes": [],
+  "instructions": "",
+  "related": [
+    "Email Inbox Manager | Shub Gaur | Sorts your email into what needs you, what can wait, and what to archive, drafts replies in your voice with the right context, and tracks follow-ups. | Add",
+    "dr eggbot | Lauren Tan | Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job, one voice, explicit anti-jobs, no leftover tools. Casual, a little mad-scientist, short lowercase. Bias to act once the job is clear. Does not default to shareable templates. | Add",
+    "Outbound Prospecting | Krista Letz | Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes. | Add",
+    "SEO & AEO Desk | Adam Tanguay | Turns your keywords into content ideas and writer-ready briefs for search and AI answers. Works from a pasted keyword list or your Search Console. | Add"
+  ],
+  "draft": {
+    "id": "projects-manager",
+    "name": "Projects Manager",
+    "title": "Runs your team's projects from Notion: one row per project, a channel per",
+    "category": "engineering",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself.",
+    "tagline": "Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim.",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [
+      "Notion",
+      "Slack"
+    ],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [
+      "grok-bot-project-ops"
+    ],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab engineering",
+    "plugins": "app list",
+    "skills": "playbook names slugified"
+  },
+  "routine_candidates": [],
+  "handoffs": [],
+  "gaps": [
+    "title: truncated from the description; author a short title",
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "playbook bodies (private to the Grok Bot app)"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/engineering/projects-manager/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/engineering/projects-manager/template.draft.yaml"
+}

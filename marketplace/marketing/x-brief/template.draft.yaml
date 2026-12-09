@@ -1,0 +1,67 @@
+# DRAFT captured from https://grok.com/marketplace/bots/x-brief
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "x-brief"
+name: "X Brief"
+title: "Turns the accounts and topics you pick on X into one short daily brief"
+category: "marketing"
+version: "0.1.0"
+status: "draft"
+job: "Turns the accounts and topics you pick on X into one short daily brief. Reads your X connection or handles you paste, and never posts on your behalf."
+tagline: "Turns the accounts and topics you pick on X into one short daily brief."
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "X"
+  - "Slack"
+  - "Notion"
+  - "Linear"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "getting-started"
+  - "build-the-x-watch-list"
+  - "daily-x-brief"
+  - "weekly-x-recap"
+  - "read-a-thread-or-post"
+  - "draft-a-post-or-reply"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "daily-x-brief"
+#     cadence: ""  # missing
+#     skill: "daily-x-brief"  # matched playbook "Daily X brief" (2/2 words)
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "weekly-x-recap"
+#     cadence: "friday"  # guess
+#     skill: "weekly-x-recap"  # matched playbook "Weekly X recap" (2/2 words)
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/RO8GwQZFXL9O95i13epqF"
+example_first_run: "TODO: author example_first_run"

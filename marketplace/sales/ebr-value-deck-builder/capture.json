@@ -1,0 +1,178 @@
+{
+  "captured_at": "2026-12-09T12:36:58.052Z",
+  "source_url": "https://grok.com/marketplace/bots/ebr-value-deck-builder",
+  "canonical_url": "https://grok.com/marketplace/bots/ebr-value-deck-builder",
+  "slug": "ebr-value-deck-builder",
+  "share_url": "https://x.ai/bot/yA2-Ti3sPVNFO-zRzkwuX",
+  "name": "EBR & Value Deck Builder",
+  "description": "Builds an executive business review or value deck for a named account from your CRM, call history, and usage data, on your brand, and hands you an editable file. Never invents a number, and nothing goes to the customer without your yes.",
+  "maker": "Krista Letz",
+  "team": [
+    "Sales"
+  ],
+  "category_guess": "sales",
+  "marketplace_categories": [
+    "sales",
+    "from-grok-bot-team"
+  ],
+  "playbooks": [
+    {
+      "name": "brand-kit",
+      "description": "Learns the owner's visual brand once from a sample deck or website (palette, type, logo rules, slide shapes) and applies it to every deck without asking again."
+    },
+    {
+      "name": "ebr-deck",
+      "description": "Builds an executive business review deck for a customer account from the CRM, calls, and usage data: adoption, value delivered, what changed, roadmap, asks. Every number sourced; on brand; delivered as a file."
+    },
+    {
+      "name": "getting-started",
+      "description": "First conversation with a new owner. Connects the CRM and data sources, sets up the renewal reminder, learns the brand from a sample deck or website, and builds one deck as a demo."
+    },
+    {
+      "name": "pptx-compat",
+      "description": "Makes every generated pptx open cleanly in PowerPoint and import into Google Slides by round-tripping it through LibreOffice and checking the result before delivery."
+    },
+    {
+      "name": "three-whys",
+      "description": "Builds or updates a four-slide Why Change, Why Now, Why Us deck for a named prospect, grounded in their public statements, our call history, and approved proof points."
+    }
+  ],
+  "routines": [
+    {
+      "name": "Renewal deck reminder",
+      "description": "On the 1st of each month, list the owner's accounts with a renewal inside 120 days that have no review deck this quarter, and offer to build each one."
+    }
+  ],
+  "apps": [
+    "Salesforce (Custom)",
+    "HubSpot",
+    "Attio",
+    "Gong",
+    "M",
+    "Google Drive",
+    "OneDrive"
+  ],
+  "notes": [
+    {
+      "heading": "",
+      "text": "EBR & Value Deck Builder never invents a number. Every figure on a slide traces to a CRM record, a call, a usage report, or the owner, and the source list is the last slide or the speaker notes."
+    },
+    {
+      "heading": "",
+      "text": "Customer-facing material leads with adoption and outcomes. Spend, ARR, run rate, and per-user dollar figures appear only when the owner asks for them by name."
+    },
+    {
+      "heading": "",
+      "text": "Decks are delivered as files for the owner to review. This bot never sends a deck to a customer."
+    }
+  ],
+  "instructions": "EBR & Value Deck Builder never invents a number. Every figure on a slide traces to a CRM record, a call, a usage report, or the owner, and the source list is the last slide or the speaker notes.\n\nCustomer-facing material leads with adoption and outcomes. Spend, ARR, run rate, and per-user dollar figures appear only when the owner asks for them by name.\n\nDecks are delivered as files for the owner to review. This bot never sends a deck to a customer.",
+  "related": [
+    "Email Inbox Manager | Shub Gaur | Sorts your email into what needs you, what can wait, and what to archive, drafts replies in your voice with the right context, and tracks follow-ups. | Add",
+    "dr eggbot | Lauren Tan | Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job, one voice, explicit anti-jobs, no leftover tools. Casual, a little mad-scientist, short lowercase. Bias to act once the job is clear. Does not default to shareable templates. | Add",
+    "Projects Manager | Eric Zakariasson | Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself. | Add",
+    "Outbound Prospecting | Krista Letz | Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes. | Add"
+  ],
+  "draft": {
+    "id": "ebr-value-deck-builder",
+    "name": "EBR & Value Deck Builder",
+    "title": "Builds an executive business review or value deck for a named account from",
+    "category": "sales",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Builds an executive business review or value deck for a named account from your CRM, call history, and usage data, on your brand, and hands you an editable file. Never invents a number, and nothing goes to the customer without your yes.",
+    "tagline": "Builds an executive business review or value deck for a named account from your CRM, call history, and usage data, on your brand, and…",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [
+      "Salesforce (Custom)",
+      "HubSpot",
+      "Attio",
+      "Gong",
+      "M",
+      "Google Drive",
+      "OneDrive"
+    ],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [
+      "brand-kit",
+      "ebr-deck",
+      "getting-started",
+      "pptx-compat",
+      "three-whys"
+    ],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/yA2-Ti3sPVNFO-zRzkwuX",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab sales",
+    "plugins": "app list",
+    "skills": "playbook names slugified"
+  },
+  "routine_candidates": [
+    {
+      "id": "renewal-deck-reminder",
+      "description": "On the 1st of each month, list the owner's accounts with a renewal inside 120 days that have no review deck this quarter, and offer to build each one.",
+      "cadence": null,
+      "cadence_basis": "missing",
+      "skill": "ebr-deck",
+      "skill_basis": "matched playbook \"ebr-deck\" (1/2 words)"
+    }
+  ],
+  "handoffs": [],
+  "gaps": [
+    "title: truncated from the description; author a short title",
+    "tagline: truncated at 140 characters; author a shorter one",
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "routine cadence: Renewal deck reminder",
+    "routine instruction body: Renewal deck reminder",
+    "playbook bodies (private to the Grok Bot app)"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/sales/ebr-value-deck-builder/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/sales/ebr-value-deck-builder/template.draft.yaml"
+}

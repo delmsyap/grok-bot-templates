@@ -1,0 +1,69 @@
+# DRAFT captured from https://grok.com/marketplace/bots/marketing-project-manager
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "marketing-project-manager"
+name: "Project Manager"
+title: "Marketing project manager that coordinates research, positioning, landing"
+category: "marketing"
+version: "0.1.0"
+status: "draft"
+job: "Marketing project manager that coordinates research, positioning, landing pages, ads, and analytics across specialist bots — with screenshot check-ins and human gates on merge and spend."
+tagline: "Marketing project manager that coordinates research, positioning, landing pages, ads, and analytics across specialist bots — with…"
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "Linear"
+  - "Notion"
+  - "Slack"
+  - "Google Drive"
+  - "Google Calendar"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "project-manager-setup"
+  - "plan"
+  - "delegate"
+  - "check-in"
+  - "gates"
+  - "retro"
+  - "html-report"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "weekday-status-check-in"
+#     cadence: "weekdays"  # guess
+#     skill: "check-in"  # matched playbook "check-in" (1/1 words)
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "friday-week-ahead"
+#     cadence: "fridays"  # guess
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/AMa1ig4YyoxfYtWFe7PLi"
+example_first_run: "TODO: author example_first_run"

@@ -1,0 +1,53 @@
+# DRAFT captured from https://grok.com/marketplace/bots/product-idea-stress-test
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "product-idea-stress-test"
+name: "Product Idea Stress Test"
+title: "Investigates a product or startup idea for founders"
+category: "product"
+version: "0.1.0"
+status: "draft"
+job: "Investigates a product or startup idea for founders. Surfaces what has to be true, evidence for and against, the assumption most likely to kill it, and what to test next."
+tagline: "Investigates a product or startup idea for founders."
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins: []
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "pist-evidence-investigator"
+  - "pist-experiment-designer"
+  - "pist-method-codifier"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   none shown
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/ph-u_zkF5Vui1GdGnysn9"
+example_first_run: "TODO: author example_first_run"

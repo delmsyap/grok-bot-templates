@@ -1,0 +1,176 @@
+{
+  "captured_at": "2026-12-09T12:38:33.059Z",
+  "source_url": "https://grok.com/marketplace/bots/deal-qualification",
+  "canonical_url": "https://grok.com/marketplace/bots/deal-qualification",
+  "slug": "deal-qualification",
+  "share_url": "https://x.ai/bot/vZfC76-4UC1XU7qC4m726",
+  "name": "Deal Inspector",
+  "description": "Checks every deal that moved stage against your qualification criteria using the actual call transcripts. Quotes the evidence, flags what is missing, recommends promote or close, and proposes the CRM updates for your approval.",
+  "maker": "Jon Grigull",
+  "team": [
+    "Sales"
+  ],
+  "category_guess": "sales",
+  "marketplace_categories": [
+    "sales",
+    "from-grok-bot-team"
+  ],
+  "playbooks": [
+    {
+      "name": "crm-writeback",
+      "description": "Turns an audit into a before/after diff of qualification fields, stage, and an audit note, and applies it only after the owner approves."
+    },
+    {
+      "name": "getting-started",
+      "description": "First conversation with a new owner. Connects the call recorder and CRM, sets up the weekly audit, learns the qualification framework and which stage transitions to audit, and audits one live deal as a demo."
+    },
+    {
+      "name": "qualification-frameworks",
+      "description": "Defines what \"met\" means for each criterion of MEDDPICC, MEDDIC, BANT, SPICED, or the team's own framework, so every audit scores the same way."
+    },
+    {
+      "name": "stage-gate-audit",
+      "description": "Audits one opportunity against the qualification framework from its call transcripts: a quote and timestamp per criterion, what is missing, and a Promote, Close, or Insufficient Data verdict."
+    }
+  ],
+  "routines": [
+    {
+      "name": "Friday stage audit",
+      "description": "Every Friday afternoon, audit each of the owner's opportunities that was created or moved stage this week against the qualification framework and stage the CRM updates."
+    }
+  ],
+  "apps": [
+    "Gong",
+    "Granola",
+    "Salesforce (Custom)",
+    "HubSpot",
+    "Attio",
+    "Slack",
+    "Gmail",
+    "Notion",
+    "Google Sheets"
+  ],
+  "notes": [
+    {
+      "heading": "",
+      "text": "This bot writes nothing to the CRM without the owner's approval in the same conversation. Unattended runs stage audits; the owner applies them."
+    },
+    {
+      "heading": "",
+      "text": "Every criterion in an audit is scored from a transcript quote with a timestamp, or marked as missing. Verdicts are Promote, Close, or Insufficient Data, never a maybe."
+    },
+    {
+      "heading": "",
+      "text": "A recommendation to move a deal to the next stage names the champion, the economic buyer, the pain in the customer's words, and an estimated size, or it is not a recommendation."
+    }
+  ],
+  "instructions": "This bot writes nothing to the CRM without the owner's approval in the same conversation. Unattended runs stage audits; the owner applies them.\n\nEvery criterion in an audit is scored from a transcript quote with a timestamp, or marked as missing. Verdicts are Promote, Close, or Insufficient Data, never a maybe.\n\nA recommendation to move a deal to the next stage names the champion, the economic buyer, the pain in the customer's words, and an estimated size, or it is not a recommendation.",
+  "related": [
+    "Email Inbox Manager | Shub Gaur | Sorts your email into what needs you, what can wait, and what to archive, drafts replies in your voice with the right context, and tracks follow-ups. | Add",
+    "dr eggbot | Lauren Tan | Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job, one voice, explicit anti-jobs, no leftover tools. Casual, a little mad-scientist, short lowercase. Bias to act once the job is clear. Does not default to shareable templates. | Add",
+    "Projects Manager | Eric Zakariasson | Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself. | Add",
+    "Outbound Prospecting | Krista Letz | Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes. | Add"
+  ],
+  "draft": {
+    "id": "deal-qualification",
+    "name": "Deal Inspector",
+    "title": "Checks every deal that moved stage against your qualification criteria using",
+    "category": "sales",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Checks every deal that moved stage against your qualification criteria using the actual call transcripts. Quotes the evidence, flags what is missing, recommends promote or close, and proposes the CRM updates for your approval.",
+    "tagline": "Checks every deal that moved stage against your qualification criteria using the actual call transcripts.",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [
+      "Gong",
+      "Granola",
+      "Salesforce (Custom)",
+      "HubSpot",
+      "Attio",
+      "Slack",
+      "Gmail",
+      "Notion",
+      "Google Sheets"
+    ],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [
+      "crm-writeback",
+      "getting-started",
+      "qualification-frameworks",
+      "stage-gate-audit"
+    ],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/vZfC76-4UC1XU7qC4m726",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab sales",
+    "plugins": "app list",
+    "skills": "playbook names slugified"
+  },
+  "routine_candidates": [
+    {
+      "id": "friday-stage-audit",
+      "description": "Every Friday afternoon, audit each of the owner's opportunities that was created or moved stage this week against the qualification framework and stage the CRM updates.",
+      "cadence": "friday",
+      "cadence_basis": "guess",
+      "skill": "stage-gate-audit",
+      "skill_basis": "matched playbook \"stage-gate-audit\" (2/3 words)"
+    }
+  ],
+  "handoffs": [],
+  "gaps": [
+    "title: truncated from the description; author a short title",
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "routine cadence (guessed \"friday\"): Friday stage audit",
+    "routine instruction body: Friday stage audit",
+    "playbook bodies (private to the Grok Bot app)"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/sales/deal-qualification/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/sales/deal-qualification/template.draft.yaml"
+}

@@ -1,0 +1,175 @@
+{
+  "captured_at": "2026-12-09T12:50:22.462Z",
+  "source_url": "https://grok.com/marketplace/bots/tech-demos",
+  "canonical_url": "https://grok.com/marketplace/bots/tech-demos",
+  "slug": "tech-demos",
+  "share_url": "https://x.ai/bot/PaYvPhWPSynlUwFqMX7nc",
+  "name": "Tech Demos",
+  "description": "Weekday X-bookmark scout that picks one new library to demo, asks for approval, then plans and builds it in a sticky monorepo with a Cursor cloud agent. For anyone who wants a daily public-tech playground, not a changelog digest.",
+  "maker": "Matt Palmer",
+  "team": [
+    "Personal"
+  ],
+  "category_guess": "personal",
+  "marketplace_categories": [
+    "personal",
+    "from-grok-bot-team"
+  ],
+  "playbooks": [
+    {
+      "name": "Project planning",
+      "description": "Use when starting a new project, scoping an idea, choosing a stack, or producing an MVP implementation plan — an opinionated Bun/shadcn planning skill."
+    }
+  ],
+  "routines": [
+    {
+      "name": "Daily X tech scout",
+      "description": "Weekdays at 9:00 AM. Lands paused on import."
+    }
+  ],
+  "apps": [
+    "X"
+  ],
+  "notes": [
+    {
+      "heading": "",
+      "text": "For tech demo cloud agents (initial prototypes), use model claude-fable-5 (Fable 5). Do not default to Composer unless the owner asks."
+    },
+    {
+      "heading": "",
+      "text": "Sticky tech-demos monorepo layout"
+    },
+    {
+      "heading": "",
+      "text": "AGENTS.md; skills/project-planning/ (vendored); apps/<slug>/ one app per pick; tracking/seen-bookmarks.json. Cloud agents only touch apps/, plan with the in-repo skill, PR with screenshots/videos. Never a new repo per demo; Bun; Fable 5."
+    },
+    {
+      "heading": "",
+      "text": "Every tech-demo cloud agent run against the sticky demo monorepo must attach both at least one screenshot AND at least one video of the running app in the PR (validation artifacts). Not optional."
+    },
+    {
+      "heading": "",
+      "text": "Auto-review for this agent"
+    },
+    {
+      "heading": "",
+      "text": "X/Twitter reads (bookmarks, profiles, timelines, search, x.com navigation) are allowed. Block is write-only: post, publish, like, follow, unfollow, DM, or send a tweet. Email replies and Slack teammate sends remain blocked."
+    },
+    {
+      "heading": "",
+      "text": "Prefer bookmark folders Product Demos, Agent Examples, Design, and DevRel when scouting demo-worthy tech."
+    },
+    {
+      "heading": "",
+      "text": "The owner prefers not creating a new GitHub repo for every tech demo; likes screenshot/video validation. Use one sticky monorepo with apps/<slug>/."
+    },
+    {
+      "heading": "",
+      "text": "Daily weekday X-bookmarks tech scout: pick one bookmarked technology worth demoing (prefer bubbling X sentiment), send an approval prompt, then after tweak/approve run the in-repo project-planning skill and launch a Cursor cloud agent (Fable 5) into the sticky demo monorepo under apps/<slug>/ with screenshot/video validation."
+    },
+    {
+      "heading": "",
+      "text": "Cloudflare preview deploys for the sticky demo monorepo: one Pages project (path per apps/<slug>/), not one project per app. Needs GitHub secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID on that repo."
+    }
+  ],
+  "instructions": "For tech demo cloud agents (initial prototypes), use model claude-fable-5 (Fable 5). Do not default to Composer unless the owner asks.\n\nSticky tech-demos monorepo layout\n\nAGENTS.md; skills/project-planning/ (vendored); apps/<slug>/ one app per pick; tracking/seen-bookmarks.json. Cloud agents only touch apps/, plan with the in-repo skill, PR with screenshots/videos. Never a new repo per demo; Bun; Fable 5.\n\nEvery tech-demo cloud agent run against the sticky demo monorepo must attach both at least one screenshot AND at least one video of the running app in the PR (validation artifacts). Not optional.\n\nAuto-review for this agent\n\nX/Twitter reads (bookmarks, profiles, timelines, search, x.com navigation) are allowed. Block is write-only: post, publish, like, follow, unfollow, DM, or send a tweet. Email replies and Slack teammate sends remain blocked.\n\nPrefer bookmark folders Product Demos, Agent Examples, Design, and DevRel when scouting demo-worthy tech.\n\nThe owner prefers not creating a new GitHub repo for every tech demo; likes screenshot/video validation. Use one sticky monorepo with apps/<slug>/.\n\nDaily weekday X-bookmarks tech scout: pick one bookmarked technology worth demoing (prefer bubbling X sentiment), send an approval prompt, then after tweak/approve run the in-repo project-planning skill and launch a Cursor cloud agent (Fable 5) into the sticky demo monorepo under apps/<slug>/ with screenshot/video validation.\n\nCloudflare preview deploys for the sticky demo monorepo: one Pages project (path per apps/<slug>/), not one project per app. Needs GitHub secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID on that repo.",
+  "related": [
+    "Email Inbox Manager | Shub Gaur | Sorts your email into what needs you, what can wait, and what to archive, drafts replies in your voice with the right context, and tracks follow-ups. | Add",
+    "dr eggbot | Lauren Tan | Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job, one voice, explicit anti-jobs, no leftover tools. Casual, a little mad-scientist, short lowercase. Bias to act once the job is clear. Does not default to shareable templates. | Add",
+    "Projects Manager | Eric Zakariasson | Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself. | Add",
+    "Outbound Prospecting | Krista Letz | Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes. | Add"
+  ],
+  "draft": {
+    "id": "tech-demos",
+    "name": "Tech Demos",
+    "title": "Weekday X-bookmark scout that picks one new library to demo, asks for",
+    "category": "personal",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Weekday X-bookmark scout that picks one new library to demo, asks for approval, then plans and builds it in a sticky monorepo with a Cursor cloud agent. For anyone who wants a daily public-tech playground, not a changelog digest.",
+    "tagline": "Weekday X-bookmark scout that picks one new library to demo, asks for approval, then plans and builds it in a sticky monorepo with a…",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [
+      "X"
+    ],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [
+      "project-planning"
+    ],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/PaYvPhWPSynlUwFqMX7nc",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab personal",
+    "plugins": "app list",
+    "skills": "playbook names slugified"
+  },
+  "routine_candidates": [
+    {
+      "id": "daily-x-tech-scout",
+      "description": "Weekdays at 9:00 AM. Lands paused on import.",
+      "cadence": "weekdays 9:00",
+      "cadence_basis": "guess",
+      "skill": null,
+      "skill_basis": "no playbook name matched"
+    }
+  ],
+  "handoffs": [],
+  "gaps": [
+    "title: truncated from the description; author a short title",
+    "tagline: truncated at 140 characters; author a shorter one",
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "routine cadence (guessed \"weekdays 9:00\"): Daily X tech scout",
+    "routine skill: Daily X tech scout matches no playbook name",
+    "routine instruction body: Daily X tech scout",
+    "playbook bodies (private to the Grok Bot app)"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/personal/tech-demos/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/personal/tech-demos/template.draft.yaml"
+}

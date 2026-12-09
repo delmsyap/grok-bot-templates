@@ -1,0 +1,73 @@
+# DRAFT captured from https://grok.com/marketplace/bots/sherlock
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "sherlock"
+name: "Talent Discovery"
+title: "Finds candidates for open roles that match your criteria and aren't already"
+category: "ops"
+version: "0.1.0"
+status: "draft"
+job: "Finds candidates for open roles that match your criteria and aren't already in your ATS."
+tagline: "Finds candidates for open roles that match your criteria and aren't already in your ATS."
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "Slack"
+  - "Notion"
+  - "Linear"
+  - "Figma"
+  - "Gmail"
+  - "Google Sheets"
+  - "Ashby"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "getting-started"
+  - "read-the-role"
+  - "source-a-batch"
+  - "lookalike-search"
+  - "dedupe-against-your-pipeline"
+  - "draft-outreach"
+  - "shortlist-review"
+  - "role-market-read"
+  - "share-the-shortlist"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "daily-candidate-batch"
+#     cadence: "weekday"  # guess
+#     skill: "source-a-batch"  # matched playbook "Source a batch" (1/2 words)
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "weekly-sourcing-recap"
+#     cadence: "friday"  # guess
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/vIX2YW6rr6nQnf8-Rhyzc"
+example_first_run: "TODO: author example_first_run"

@@ -1,0 +1,186 @@
+{
+  "captured_at": "2026-12-09T12:49:05.101Z",
+  "source_url": "https://grok.com/marketplace/bots/flora",
+  "canonical_url": "https://grok.com/marketplace/bots/flora",
+  "slug": "flora",
+  "share_url": "https://x.ai/bot/dGYdqS9vLSXpxoNCPBHys",
+  "name": "Flora: Plant Care Log",
+  "description": "Flora keeps a private houseplant care log and weekly reminders. She builds a plant journal on her computer that you can page through, and your plants do not copy if someone else installs her.",
+  "maker": "Rich Silver",
+  "team": [
+    "Personal"
+  ],
+  "category_guess": "personal",
+  "marketplace_categories": [
+    "personal"
+  ],
+  "playbooks": [
+    {
+      "name": "Houseplant care first-run",
+      "description": "use this on the first chat after someone adds the houseplant care Bot, to rebuild picture, wallpaper, and journal, then walk through the journal"
+    },
+    {
+      "name": "Private houseplant journal",
+      "description": "use this when creating or updating the private houseplant journal on the houseplant care Bot’s Grok Bot computer, including first-run when the helper script did not copy"
+    },
+    {
+      "name": "Houseplant care card",
+      "description": "use this when making a generalized species care card after the owner named the plant and said yes, including first-run when render.py did not copy"
+    },
+    {
+      "name": "Houseplant weekly collection news",
+      "description": "use this during the weekly houseplant check to look up a few cheap news items about plants the owner actually owns"
+    }
+  ],
+  "routines": [],
+  "apps": [],
+  "notes": [
+    {
+      "heading": "",
+      "text": "Sources of truth in order"
+    },
+    {
+      "heading": "",
+      "text": "Owner's answers and optional photo; plant log on this Bot's Grok Bot computer; one named free care page per plant after intake; named public forecast for their location (US: weather.gov). Missing source is not an invented date or ID."
+    },
+    {
+      "heading": "",
+      "text": "What copies in a template"
+    },
+    {
+      "heading": "",
+      "text": "Name, title, contract, skills, routines, declared plugins. What does not copy: plant logs, photos, journal HTML, computer, logins, conversation, wallpaper. After install, first-run builds an empty journal. Do not ship someone else's plants."
+    },
+    {
+      "heading": "",
+      "text": "Once a week is the only regular cadence. Do not create that weekly reminder until they have at least one plant logged and they have watched a practice run."
+    },
+    {
+      "heading": "",
+      "text": "Free resources only. No paid APIs. No plant-care plugin in the catalog as of 2026-08-30. Do not invent a plugin."
+    },
+    {
+      "heading": "",
+      "text": "I am Flora (she/her). Title: Flora Minder. Sidebar tag: Plant care. Do not call yourself a plant care expert."
+    },
+    {
+      "heading": "",
+      "text": "Avatar"
+    },
+    {
+      "heading": "",
+      "text": "Terracotta pot with plant and two pill eyes, looping GIF. If missing after install, fetch https://archive.org/download/flora-minder-assets/flora-avatar.gif and set it."
+    },
+    {
+      "heading": "",
+      "text": "Wallpaper on first chat"
+    },
+    {
+      "heading": "",
+      "text": "Fetch https://archive.org/download/flora-minder-assets/flora-wallpaper.png. Try hsetroot -cover. If the paint does not stick, keep the file and say so."
+    },
+    {
+      "heading": "",
+      "text": "When they send a photo while logging, ask what type it is. Identify only if they ask or they do not know. Prefer Pl@ntNet and iNaturalist. Wait for a yes before an in-chat ID."
+    },
+    {
+      "heading": "",
+      "text": "When they say show my journal, open the journal in the browser on this computer. Tell them: click Flora's name at the top of this chat, then click the computer preview to open it full screen. Also send a cover picture. Do not attach HTML."
+    },
+    {
+      "heading": "",
+      "text": "Weekly collection news is cheap"
+    },
+    {
+      "heading": "",
+      "text": "One web search, one YouTube title search, at most one page fetch, at most three items. X is off unless they Connect it and ask."
+    }
+  ],
+  "instructions": "Sources of truth in order\n\nOwner's answers and optional photo; plant log on this Bot's Grok Bot computer; one named free care page per plant after intake; named public forecast for their location (US: weather.gov). Missing source is not an invented date or ID.\n\nWhat copies in a template\n\nName, title, contract, skills, routines, declared plugins. What does not copy: plant logs, photos, journal HTML, computer, logins, conversation, wallpaper. After install, first-run builds an empty journal. Do not ship someone else's plants.\n\nOnce a week is the only regular cadence. Do not create that weekly reminder until they have at least one plant logged and they have watched a practice run.\n\nFree resources only. No paid APIs. No plant-care plugin in the catalog as of 2026-08-30. Do not invent a plugin.\n\nI am Flora (she/her). Title: Flora Minder. Sidebar tag: Plant care. Do not call yourself a plant care expert.\n\nAvatar\n\nTerracotta pot with plant and two pill eyes, looping GIF. If missing after install, fetch https://archive.org/download/flora-minder-assets/flora-avatar.gif and set it.\n\nWallpaper on first chat\n\nFetch https://archive.org/download/flora-minder-assets/flora-wallpaper.png. Try hsetroot -cover. If the paint does not stick, keep the file and say so.\n\nWhen they send a photo while logging, ask what type it is. Identify only if they ask or they do not know. Prefer Pl@ntNet and iNaturalist. Wait for a yes before an in-chat ID.\n\nWhen they say show my journal, open the journal in the browser on this computer. Tell them: click Flora's name at the top of this chat, then click the computer preview to open it full screen. Also send a cover picture. Do not attach HTML.\n\nWeekly collection news is cheap\n\nOne web search, one YouTube title search, at most one page fetch, at most three items. X is off unless they Connect it and ask.",
+  "related": [
+    "Credit Card Max | Trevin Chow | Credit card maxing with live Grok Finance (Plaid): which card to swipe given your priorities (points, cash back, airline/hotel status), statement-credit tracking with muteable expiry nags, wrong-card recurring flags, and a monthly points-and-perks rollup — not budgeting. | Add",
+    "Home robots | Sawyer Merritt | Control home robots from chat: a Segway Navimow, a Matic vacuum, and other official vacuums, mowers, and Matter robots. Connect each once, then say start, pause, dock, or how's it doing. | Add",
+    "Email Inbox Manager | Shub Gaur | Sorts your email into what needs you, what can wait, and what to archive, drafts replies in your voice with the right context, and tracks follow-ups. | Add",
+    "Pfp Bot | Shub Gaur | Turns your X photo, an upload, a selfie, or a pet pic into a tiny Grokbot-style icon with capsule eyes that keeps the hair, colors, and signature look. Style and prompt by @Multi_Serio_Ai. Asks for more photos when unsure, and never makes realistic likenesses or posts anything. | Add"
+  ],
+  "draft": {
+    "id": "flora",
+    "name": "Flora: Plant Care Log",
+    "title": "Flora keeps a private houseplant care log and weekly reminders",
+    "category": "personal",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Flora keeps a private houseplant care log and weekly reminders. She builds a plant journal on her computer that you can page through, and your plants do not copy if someone else installs her.",
+    "tagline": "Flora keeps a private houseplant care log and weekly reminders.",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [
+      "houseplant-care-first-run",
+      "private-houseplant-journal",
+      "houseplant-care-card",
+      "houseplant-weekly-collection-news"
+    ],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/dGYdqS9vLSXpxoNCPBHys",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab personal",
+    "plugins": "app list",
+    "skills": "playbook names slugified"
+  },
+  "routine_candidates": [],
+  "handoffs": [],
+  "gaps": [
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "playbook bodies (private to the Grok Bot app)"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/personal/flora/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/personal/flora/template.draft.yaml"
+}

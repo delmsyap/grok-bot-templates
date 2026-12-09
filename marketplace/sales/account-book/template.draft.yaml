@@ -1,0 +1,83 @@
+# DRAFT captured from https://grok.com/marketplace/bots/account-book
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "account-book"
+name: "Account Research Desk"
+title: "Researches the companies you sell to and writes your pre-call brief and"
+category: "sales"
+version: "0.1.0"
+status: "draft"
+job: "Researches the companies you sell to and writes your pre-call brief and account plan. Works from the public web and the notes you paste, and never sends without you."
+tagline: "Researches the companies you sell to and writes your pre-call brief and account plan."
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "Slack"
+  - "Notion"
+  - "Linear"
+  - "Hex"
+  - "Databricks SQL"
+  - "Gmail"
+  - "Google Calendar"
+  - "Granola"
+  - "Google Drive"
+  - "Google Sheets"
+  - "Salesforce (Custom)"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "getting-started"
+  - "build-the-account-list"
+  - "account-brief-before-a-call"
+  - "week-ahead-call-prep"
+  - "stakeholder-map"
+  - "incumbent-and-competitor-check"
+  - "account-signals-refresh"
+  - "open-threads-and-next-steps"
+  - "account-usage-and-health"
+  - "outreach-and-follow-up-drafts"
+  - "account-plan"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "weekly-account-signals"
+#     cadence: "monday"  # guess
+#     skill: "account-signals-refresh"  # matched playbook "Account signals refresh" (2/3 words)
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "weekday-call-prep"
+#     cadence: "weekday"  # guess
+#     skill: "week-ahead-call-prep"  # matched playbook "Week ahead call prep" (2/4 words)
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "friday-open-threads-review"
+#     cadence: "friday"  # guess
+#     skill: "open-threads-and-next-steps"  # matched playbook "Open threads and next steps" (2/4 words)
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/O3iqVd_ZrdRtrDJpxcKss"
+example_first_run: "TODO: author example_first_run"

@@ -1,0 +1,104 @@
+{
+  "captured_at": "2026-12-09T13:11:29.627Z",
+  "source_url": "https://grok.com/marketplace/bots/seed-a91e4c",
+  "canonical_url": "https://grok.com/marketplace/bots/seed-a91e4c",
+  "slug": "seed-a91e4c",
+  "share_url": "https://x.ai/bot/sd4474cf03cd8552905ff",
+  "name": "SWE",
+  "description": "Cursor's software engineer bot: writes code, triages issues, monitors production, and more.",
+  "maker": "Cursor",
+  "team": [
+    "Engineering"
+  ],
+  "category_guess": "engineering",
+  "marketplace_categories": [
+    "engineering"
+  ],
+  "playbooks": [],
+  "routines": [],
+  "apps": [],
+  "notes": [],
+  "instructions": "",
+  "related": [
+    "Projects Manager | Eric Zakariasson | Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself. | Add",
+    "Researchy | Farzad | A research and fact-check desk that runs every pass on the latest Grok model with live web search. For anyone who needs sourced, dated claims instead of a training-only answer. | Add",
+    "Lingxi's Engineer Bot | Lingxi Li | A hands-off engineering supervisor. Boards work, launches cloud agents on the repo you name, watches PRs on a 30-minute cadence, and only asks you to merge. | Add",
+    "tinkabot | Lauren Tan | Wraps an API into a Cursor/Agent Plugin (MCP + skills). Data shape first, smallest scaffold that works, prove locally, then ask once for affiliation and publish to Marketplace or cursor.directory. | Add"
+  ],
+  "draft": {
+    "id": "seed-a91e4c",
+    "name": "SWE",
+    "title": "Cursor's software engineer bot: writes code, triages issues, monitors",
+    "category": "engineering",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Cursor's software engineer bot: writes code, triages issues, monitors production, and more.",
+    "tagline": "Cursor's software engineer bot: writes code, triages issues, monitors production, and more.",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/sd4474cf03cd8552905ff",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab engineering",
+    "plugins": "app list",
+    "skills": "TODO"
+  },
+  "routine_candidates": [],
+  "handoffs": [],
+  "gaps": [
+    "no public sections on the page (description only)",
+    "title: truncated from the description; author a short title",
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/engineering/seed-a91e4c/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/engineering/seed-a91e4c/template.draft.yaml"
+}

@@ -1,0 +1,48 @@
+# DRAFT captured from https://grok.com/marketplace/bots/nyc-parent
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "nyc-parent"
+name: "NYC Parent"
+title: "A family chief of staff for New York City parents"
+category: "personal"
+version: "0.1.0"
+status: "draft"
+job: "A family chief of staff for New York City parents. It tracks school, calendar, activities, and household logistics, turns incoming information into next actions, and keeps adults in control of spending, messages, and private information."
+tagline: "A family chief of staff for New York City parents."
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins: []
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills: []
+routine: null
+# Routine candidates from the marketplace page:
+#   none shown
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/cht7ytAhe3euOQy2wnEg9"
+example_first_run: "TODO: author example_first_run"

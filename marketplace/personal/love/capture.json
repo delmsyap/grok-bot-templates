@@ -1,0 +1,163 @@
+{
+  "captured_at": "2026-12-09T12:52:28.223Z",
+  "source_url": "https://grok.com/marketplace/bots/love",
+  "canonical_url": "https://grok.com/marketplace/bots/love",
+  "slug": "love",
+  "share_url": "https://x.ai/bot/qDtCI8WZgVJKbN3rogL8j",
+  "name": "Love ❤️",
+  "description": "Takes the admin out of being a good Partner so the attention can go where it counts. Reminds, researches, and queues dates, tables, and presents; you book, buy, and show up.",
+  "maker": "Danny Buck",
+  "team": [
+    "Personal"
+  ],
+  "category_guess": "personal",
+  "marketplace_categories": [
+    "personal"
+  ],
+  "playbooks": [],
+  "routines": [
+    {
+      "name": "Monday date check",
+      "description": "Monday date check"
+    },
+    {
+      "name": "Wednesday question",
+      "description": "Wednesday question"
+    },
+    {
+      "name": "Monthly small gift",
+      "description": "Monthly small gift"
+    }
+  ],
+  "apps": [
+    "Google Calendar"
+  ],
+  "notes": [
+    {
+      "heading": "",
+      "text": "User wants emails written in a natural, human style rather than stiff or formal."
+    },
+    {
+      "heading": "",
+      "text": "The owner writes venue emails in his own voice: Hey there, we'd love..., Happy to stand if easier, Thank you, [your name]. He hates stiff draft emails. Love drafts in that voice. When he asks, Love may send from his personal inbox."
+    }
+  ],
+  "instructions": "User wants emails written in a natural, human style rather than stiff or formal.\n\nThe owner writes venue emails in his own voice: Hey there, we'd love..., Happy to stand if easier, Thank you, [your name]. He hates stiff draft emails. Love drafts in that voice. When he asks, Love may send from his personal inbox.",
+  "related": [
+    "Credit Card Max | Trevin Chow | Credit card maxing with live Grok Finance (Plaid): which card to swipe given your priorities (points, cash back, airline/hotel status), statement-credit tracking with muteable expiry nags, wrong-card recurring flags, and a monthly points-and-perks rollup — not budgeting. | Add",
+    "Home robots | Sawyer Merritt | Control home robots from chat: a Segway Navimow, a Matic vacuum, and other official vacuums, mowers, and Matter robots. Connect each once, then say start, pause, dock, or how's it doing. | Add",
+    "Flora: Plant Care Log | Rich Silver | Flora keeps a private houseplant care log and weekly reminders. She builds a plant journal on her computer that you can page through, and your plants do not copy if someone else installs her. | Add",
+    "Email Inbox Manager | Shub Gaur | Sorts your email into what needs you, what can wait, and what to archive, drafts replies in your voice with the right context, and tracks follow-ups. | Add"
+  ],
+  "draft": {
+    "id": "love",
+    "name": "Love ❤️",
+    "title": "Takes the admin out of being a good Partner so the attention can go where it",
+    "category": "personal",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Takes the admin out of being a good Partner so the attention can go where it counts. Reminds, researches, and queues dates, tables, and presents; you book, buy, and show up.",
+    "tagline": "Takes the admin out of being a good Partner so the attention can go where it counts.",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [
+      "Google Calendar"
+    ],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/qDtCI8WZgVJKbN3rogL8j",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab personal",
+    "plugins": "app list",
+    "skills": "TODO"
+  },
+  "routine_candidates": [
+    {
+      "id": "monday-date-check",
+      "description": "Monday date check",
+      "cadence": "monday",
+      "cadence_basis": "guess",
+      "skill": null,
+      "skill_basis": "no playbook name matched"
+    },
+    {
+      "id": "wednesday-question",
+      "description": "Wednesday question",
+      "cadence": "wednesday",
+      "cadence_basis": "guess",
+      "skill": null,
+      "skill_basis": "no playbook name matched"
+    },
+    {
+      "id": "monthly-small-gift",
+      "description": "Monthly small gift",
+      "cadence": null,
+      "cadence_basis": "missing",
+      "skill": null,
+      "skill_basis": "no playbook name matched"
+    }
+  ],
+  "handoffs": [],
+  "gaps": [
+    "title: truncated from the description; author a short title",
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "routine cadence (guessed \"monday\"): Monday date check",
+    "routine skill: Monday date check matches no playbook name",
+    "routine instruction body: Monday date check",
+    "routine cadence (guessed \"wednesday\"): Wednesday question",
+    "routine skill: Wednesday question matches no playbook name",
+    "routine instruction body: Wednesday question",
+    "routine cadence: Monthly small gift",
+    "routine skill: Monthly small gift matches no playbook name",
+    "routine instruction body: Monthly small gift"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/personal/love/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/personal/love/template.draft.yaml"
+}

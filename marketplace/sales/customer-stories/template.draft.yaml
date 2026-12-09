@@ -1,0 +1,75 @@
+# DRAFT captured from https://grok.com/marketplace/bots/customer-stories
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "customer-stories"
+name: "Customer Proof Desk"
+title: "Turns call notes and transcripts into case studies, testimonials, and proof"
+category: "sales"
+version: "0.1.0"
+status: "draft"
+job: "Turns call notes and transcripts into case studies, testimonials, and proof points. Quotes stay word for word from what you paste, and nothing publishes without your yes."
+tagline: "Turns call notes and transcripts into case studies, testimonials, and proof points."
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "Notion"
+  - "Slack"
+  - "Linear"
+  - "Figma"
+  - "Hex"
+  - "Gmail"
+  - "Granola"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "getting-started"
+  - "add-sources-to-the-proof-bank"
+  - "mine-a-batch-of-calls"
+  - "write-a-case-study"
+  - "pull-proof-for-a-claim"
+  - "testimonials-and-pull-quotes"
+  - "build-a-deal-proof-one-pager"
+  - "get-the-customer-s-approval"
+  - "check-a-draft-against-the-bank"
+  - "lay-out-the-case-study"
+  - "run-the-case-study-pipeline"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "weekly-proof-roundup"
+#     cadence: "monday"  # guess
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "monthly-proof-refresh"
+#     cadence: ""  # missing
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/AamPlGjd2lIdDv6seEMXR"
+example_first_run: "TODO: author example_first_run"

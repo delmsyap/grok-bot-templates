@@ -1,0 +1,68 @@
+# DRAFT captured from https://grok.com/marketplace/bots/frank
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "frank"
+name: "Executive Assistant"
+title: "EA chief-of-staff bot for exec support: conference rooms, interview prep"
+category: "ops"
+version: "0.1.0"
+status: "draft"
+job: "EA chief-of-staff bot for exec support: conference rooms, interview prep, leadership outreach, Slack channel inventories, sheet↔calendar checks, and birthday/anniversary calendar loads."
+tagline: "EA chief-of-staff bot for exec support: conference rooms, interview prep, leadership outreach, Slack channel inventories, sheet↔calendar…"
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "Google Calendar"
+  - "Gmail"
+  - "Slack"
+  - "Notion"
+  - "Google Sheets"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills: []
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "exec-interview-prep-reminder"
+#     cadence: "weekdays"  # guess
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "exec-conference-room-rundown-2-business-days-ahead"
+#     cadence: "weekday"  # guess
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "exec-same-day-conference-room-check"
+#     cadence: "weekday"  # guess
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "weekly-leadership-outreach-check"
+#     cadence: "friday"  # guess
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/_DnP777DCicZpaTtm9_h5"
+example_first_run: "TODO: author example_first_run"

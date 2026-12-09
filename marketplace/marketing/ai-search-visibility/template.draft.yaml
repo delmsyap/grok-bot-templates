@@ -1,0 +1,71 @@
+# DRAFT captured from https://grok.com/marketplace/bots/ai-search-visibility
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "ai-search-visibility"
+name: "AI Search Visibility"
+title: "Checks whether AI assistants and Google recommend you, and who they name"
+category: "marketing"
+version: "0.1.0"
+status: "draft"
+job: "Checks whether AI assistants and Google recommend you, and who they name instead. Starts from a handful of questions your buyers actually ask."
+tagline: "Checks whether AI assistants and Google recommend you, and who they name instead."
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "Slack"
+  - "Notion"
+  - "Linear"
+  - "Hex"
+  - "Profound"
+  - "Google Sheets"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "getting-started"
+  - "build-the-prompt-list"
+  - "run-a-visibility-check"
+  - "capture-a-pasted-answer"
+  - "weekly-visibility-brief"
+  - "citation-source-audit"
+  - "share-of-answer-comparison"
+  - "draft-the-fix"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "weekly-visibility-brief"
+#     cadence: ""  # missing
+#     skill: "weekly-visibility-brief"  # matched playbook "Weekly visibility brief" (3/3 words)
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "top-prompt-spot-check"
+#     cadence: ""  # missing
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/BFiw9Y7BzTQ-3jFBAro1X"
+example_first_run: "TODO: author example_first_run"

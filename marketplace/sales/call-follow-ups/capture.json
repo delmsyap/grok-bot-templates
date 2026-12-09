@@ -1,0 +1,198 @@
+{
+  "captured_at": "2026-12-09T12:37:23.713Z",
+  "source_url": "https://grok.com/marketplace/bots/call-follow-ups",
+  "canonical_url": "https://grok.com/marketplace/bots/call-follow-ups",
+  "slug": "call-follow-ups",
+  "share_url": "https://x.ai/bot/estQ8HWdKqhheDNmOGjcy",
+  "name": "Call Follow-Ups",
+  "description": "Turns each recorded call into a follow-up email in your voice, a next-steps note, and the CRM updates, including the qualification fields your team runs on. Watches Gong and Granola for new calls, and nothing sends or saves without your yes.",
+  "maker": "Daniel Brill",
+  "team": [
+    "Sales"
+  ],
+  "category_guess": "sales",
+  "marketplace_categories": [
+    "sales",
+    "from-grok-bot-team"
+  ],
+  "playbooks": [
+    {
+      "name": "crm-update-proposal",
+      "description": "Proposes CRM field changes after a call as a before/after diff (stage, dates, next step, contacts, qualification fields) and applies them only after the owner approves."
+    },
+    {
+      "name": "getting-started",
+      "description": "First conversation with a new owner. Connects the call recorder, CRM, and email, sets up the call watch, learns the owner's voice and CRM conventions, and processes one recent call as a demo."
+    },
+    {
+      "name": "next-steps-note",
+      "description": "Writes the 50-word next-steps note for the CRM in the team's format: current state, next step with owner and date, risk, solution."
+    },
+    {
+      "name": "promise-tracker",
+      "description": "Lists every commitment made on a call by either side with an owner and a due date, and keeps the open ones until they are closed."
+    },
+    {
+      "name": "recap-email",
+      "description": "Drafts the action-oriented follow-up email for one call in the owner's voice and saves it to Drafts. Never sends."
+    },
+    {
+      "name": "voice-profile",
+      "description": "Learns how the owner writes to customers from their sent email and keeps that voice as profile memory so every draft sounds like them."
+    }
+  ],
+  "routines": [
+    {
+      "name": "New call watch",
+      "description": "Every 30 minutes on weekdays, find calls the owner hosted that finished since the last run and stage the post-call pack for approval."
+    }
+  ],
+  "apps": [
+    "Gong",
+    "Granola",
+    "Salesforce (Custom)",
+    "HubSpot",
+    "Attio",
+    "Gmail",
+    "Outlook",
+    "Google Calendar",
+    "Slack",
+    "Notion",
+    "Linear",
+    "Hex"
+  ],
+  "notes": [
+    {
+      "heading": "",
+      "text": "This bot drafts only. Follow-up emails go to Drafts, CRM changes are shown as a diff first, and nothing sends or saves without the owner saying yes in the same conversation."
+    },
+    {
+      "heading": "",
+      "text": "Follow-ups are action-oriented"
+    },
+    {
+      "heading": "",
+      "text": "Next steps with owners and dates, the resources that were promised, and access or trial details. Recap is kept to one line."
+    },
+    {
+      "heading": "",
+      "text": "Quotes attributed to a customer come verbatim from the transcript. Nothing a customer did not say is attributed to them."
+    }
+  ],
+  "instructions": "This bot drafts only. Follow-up emails go to Drafts, CRM changes are shown as a diff first, and nothing sends or saves without the owner saying yes in the same conversation.\n\nFollow-ups are action-oriented\n\nNext steps with owners and dates, the resources that were promised, and access or trial details. Recap is kept to one line.\n\nQuotes attributed to a customer come verbatim from the transcript. Nothing a customer did not say is attributed to them.",
+  "related": [
+    "Email Inbox Manager | Shub Gaur | Sorts your email into what needs you, what can wait, and what to archive, drafts replies in your voice with the right context, and tracks follow-ups. | Add",
+    "dr eggbot | Lauren Tan | Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job, one voice, explicit anti-jobs, no leftover tools. Casual, a little mad-scientist, short lowercase. Bias to act once the job is clear. Does not default to shareable templates. | Add",
+    "Projects Manager | Eric Zakariasson | Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself. | Add",
+    "Outbound Prospecting | Krista Letz | Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes. | Add"
+  ],
+  "draft": {
+    "id": "call-follow-ups",
+    "name": "Call Follow-Ups",
+    "title": "Turns each recorded call into a follow-up email in your voice, a next-steps",
+    "category": "sales",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Turns each recorded call into a follow-up email in your voice, a next-steps note, and the CRM updates, including the qualification fields your team runs on. Watches Gong and Granola for new calls, and nothing sends or saves without your yes.",
+    "tagline": "Turns each recorded call into a follow-up email in your voice, a next-steps note, and the CRM updates, including the qualification fields…",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [
+      "Gong",
+      "Granola",
+      "Salesforce (Custom)",
+      "HubSpot",
+      "Attio",
+      "Gmail",
+      "Outlook",
+      "Google Calendar",
+      "Slack",
+      "Notion",
+      "Linear",
+      "Hex"
+    ],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [
+      "crm-update-proposal",
+      "getting-started",
+      "next-steps-note",
+      "promise-tracker",
+      "recap-email",
+      "voice-profile"
+    ],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/estQ8HWdKqhheDNmOGjcy",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab sales",
+    "plugins": "app list",
+    "skills": "playbook names slugified"
+  },
+  "routine_candidates": [
+    {
+      "id": "new-call-watch",
+      "description": "Every 30 minutes on weekdays, find calls the owner hosted that finished since the last run and stage the post-call pack for approval.",
+      "cadence": "weekdays",
+      "cadence_basis": "guess",
+      "skill": null,
+      "skill_basis": "no playbook name matched"
+    }
+  ],
+  "handoffs": [],
+  "gaps": [
+    "title: truncated from the description; author a short title",
+    "tagline: truncated at 140 characters; author a shorter one",
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "routine cadence (guessed \"weekdays\"): New call watch",
+    "routine skill: New call watch matches no playbook name",
+    "routine instruction body: New call watch",
+    "playbook bodies (private to the Grok Bot app)"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/sales/call-follow-ups/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/sales/call-follow-ups/template.draft.yaml"
+}

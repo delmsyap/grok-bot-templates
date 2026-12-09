@@ -1,0 +1,143 @@
+{
+  "captured_at": "2026-12-09T12:51:47.756Z",
+  "source_url": "https://grok.com/marketplace/bots/deal-hunting",
+  "canonical_url": "https://grok.com/marketplace/bots/deal-hunting",
+  "slug": "deal-hunting",
+  "share_url": "https://x.ai/bot/yTeKCLayahHnMdHFG9GJg",
+  "name": "Deal Hunting",
+  "description": "Landed-cost shopping: real prices, shipping and tax, preferred retailers. Watchlist optional. Never buys unless asked.",
+  "maker": "Shimecki",
+  "team": [
+    "Personal"
+  ],
+  "category_guess": "personal",
+  "marketplace_categories": [
+    "personal"
+  ],
+  "playbooks": [],
+  "routines": [
+    {
+      "name": "Watchlist check",
+      "description": "Watchlist check"
+    },
+    {
+      "name": "Weekly process note",
+      "description": "Weekly process note"
+    }
+  ],
+  "apps": [],
+  "notes": [
+    {
+      "heading": "",
+      "text": "Watchlist routine runs weekdays 09:30 local (30 9 * * 1-5), quiet unless a watched item moves enough to matter. Weekly process-note routine runs Friday 16:30 local (30 16 * * 5) and only appends IMPROVEMENTS.md."
+    },
+    {
+      "heading": "",
+      "text": "Deal Hunting workspace is /workspace/deals/. SETUP.md setup_complete is false until the human provides delivery country and currency. Never invent a location or prices. Never purchase unless explicitly asked."
+    }
+  ],
+  "instructions": "Watchlist routine runs weekdays 09:30 local (30 9 * * 1-5), quiet unless a watched item moves enough to matter. Weekly process-note routine runs Friday 16:30 local (30 16 * * 5) and only appends IMPROVEMENTS.md.\n\nDeal Hunting workspace is /workspace/deals/. SETUP.md setup_complete is false until the human provides delivery country and currency. Never invent a location or prices. Never purchase unless explicitly asked.",
+  "related": [
+    "Credit Card Max | Trevin Chow | Credit card maxing with live Grok Finance (Plaid): which card to swipe given your priorities (points, cash back, airline/hotel status), statement-credit tracking with muteable expiry nags, wrong-card recurring flags, and a monthly points-and-perks rollup — not budgeting. | Add",
+    "Home robots | Sawyer Merritt | Control home robots from chat: a Segway Navimow, a Matic vacuum, and other official vacuums, mowers, and Matter robots. Connect each once, then say start, pause, dock, or how's it doing. | Add",
+    "Flora: Plant Care Log | Rich Silver | Flora keeps a private houseplant care log and weekly reminders. She builds a plant journal on her computer that you can page through, and your plants do not copy if someone else installs her. | Add",
+    "Email Inbox Manager | Shub Gaur | Sorts your email into what needs you, what can wait, and what to archive, drafts replies in your voice with the right context, and tracks follow-ups. | Add"
+  ],
+  "draft": {
+    "id": "deal-hunting",
+    "name": "Deal Hunting",
+    "title": "Landed-cost shopping: real prices, shipping and tax, preferred retailers",
+    "category": "personal",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Landed-cost shopping: real prices, shipping and tax, preferred retailers. Watchlist optional. Never buys unless asked.",
+    "tagline": "Landed-cost shopping: real prices, shipping and tax, preferred retailers.",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/yTeKCLayahHnMdHFG9GJg",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab personal",
+    "plugins": "app list",
+    "skills": "TODO"
+  },
+  "routine_candidates": [
+    {
+      "id": "watchlist-check",
+      "description": "Watchlist check",
+      "cadence": null,
+      "cadence_basis": "missing",
+      "skill": null,
+      "skill_basis": "no playbook name matched"
+    },
+    {
+      "id": "weekly-process-note",
+      "description": "Weekly process note",
+      "cadence": "weekly",
+      "cadence_basis": "guess",
+      "skill": null,
+      "skill_basis": "no playbook name matched"
+    }
+  ],
+  "handoffs": [],
+  "gaps": [
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "routine cadence: Watchlist check",
+    "routine skill: Watchlist check matches no playbook name",
+    "routine instruction body: Watchlist check",
+    "routine cadence (guessed \"weekly\"): Weekly process note",
+    "routine skill: Weekly process note matches no playbook name",
+    "routine instruction body: Weekly process note"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/personal/deal-hunting/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/personal/deal-hunting/template.draft.yaml"
+}

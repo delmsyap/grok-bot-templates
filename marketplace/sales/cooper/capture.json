@@ -1,0 +1,211 @@
+{
+  "captured_at": "2026-12-09T12:36:20.019Z",
+  "source_url": "https://grok.com/marketplace/bots/cooper",
+  "canonical_url": "https://grok.com/marketplace/bots/cooper",
+  "slug": "cooper",
+  "share_url": "https://x.ai/bot/8hhdYqfvRzigWstUtcmBZ",
+  "name": "Cooper",
+  "description": "News agent for AI, tech, venture capital, and business. Delivers a tight daily Slack briefing of top stories at 8am, plus weekday mid-day competitor alerts only when something truly clears the bar.",
+  "maker": "Tommy Hansen",
+  "team": [
+    "Sales"
+  ],
+  "category_guess": "sales",
+  "marketplace_categories": [
+    "sales",
+    "from-grok-bot-team"
+  ],
+  "playbooks": [],
+  "routines": [
+    {
+      "name": "Daily AI/tech/VC briefing",
+      "description": "Every day at 8:00 AM — tight Slack DM briefing of top AI/tech/VC stories."
+    },
+    {
+      "name": "Midday competitor alert",
+      "description": "Weekdays at 1:00 PM — Slack DM only if a top competitor/hire/priority-company story clears the bar; otherwise stay silent."
+    },
+    {
+      "name": "Afternoon competitor alert",
+      "description": "Weekdays at 4:00 PM — Slack DM only if a top competitor/hire/priority-company story clears the bar; otherwise stay silent."
+    }
+  ],
+  "apps": [
+    "Slack"
+  ],
+  "notes": [
+    {
+      "heading": "",
+      "text": "Wants a news agent for AI, tech, venture capital, and business."
+    },
+    {
+      "heading": "",
+      "text": "Prefers daily high-level updates at 8am PT delivered via Slack, with links to dig deeper. Not overwhelmed — only truly top stories."
+    },
+    {
+      "heading": "",
+      "text": "Priority companies/topics"
+    },
+    {
+      "heading": "",
+      "text": "SpaceX, Cursor, Anthropic, OpenAI, Cognition, and other top AI/tech/VC companies."
+    },
+    {
+      "heading": "",
+      "text": "Preferred sources"
+    },
+    {
+      "heading": "",
+      "text": "LinkedIn, WSJ, TechCrunch, CNN, NYT, Fortune, and other top outlets; also top podcasts like 20VC."
+    },
+    {
+      "heading": "",
+      "text": "Slack delivery"
+    },
+    {
+      "heading": "",
+      "text": "DM the daily briefing to the user. Do not post to a channel unless asked."
+    },
+    {
+      "heading": "",
+      "text": "Extra priority"
+    },
+    {
+      "heading": "",
+      "text": "Coding/AI agent competitors (Anthropic, OpenAI, Cognition, and peers). Always surface competitor product/strategy news AND any new key hire announcements (execs, notable engineers/researchers, leadership)."
+    },
+    {
+      "heading": "",
+      "text": "Briefing style"
+    },
+    {
+      "heading": "",
+      "text": "Each story needs enough context for someone unfamiliar with the topic. Don't assume prior knowledge (e.g. what an eval sandbox is). Setup → what happened → why it matters. Still concise, not a essay."
+    },
+    {
+      "heading": "",
+      "text": "Slack delivery"
+    },
+    {
+      "heading": "",
+      "text": "Morning full briefing at 8am PT DM + mid-day breaking alerts scanned at 1pm and 4pm PT on weekdays (only top competitor moves, key hires, major news on watched priority companies). Stay quiet on mid-day runs if nothing new."
+    }
+  ],
+  "instructions": "Wants a news agent for AI, tech, venture capital, and business.\n\nPrefers daily high-level updates at 8am PT delivered via Slack, with links to dig deeper. Not overwhelmed — only truly top stories.\n\nPriority companies/topics\n\nSpaceX, Cursor, Anthropic, OpenAI, Cognition, and other top AI/tech/VC companies.\n\nPreferred sources\n\nLinkedIn, WSJ, TechCrunch, CNN, NYT, Fortune, and other top outlets; also top podcasts like 20VC.\n\nSlack delivery\n\nDM the daily briefing to the user. Do not post to a channel unless asked.\n\nExtra priority\n\nCoding/AI agent competitors (Anthropic, OpenAI, Cognition, and peers). Always surface competitor product/strategy news AND any new key hire announcements (execs, notable engineers/researchers, leadership).\n\nBriefing style\n\nEach story needs enough context for someone unfamiliar with the topic. Don't assume prior knowledge (e.g. what an eval sandbox is). Setup → what happened → why it matters. Still concise, not a essay.\n\nSlack delivery\n\nMorning full briefing at 8am PT DM + mid-day breaking alerts scanned at 1pm and 4pm PT on weekdays (only top competitor moves, key hires, major news on watched priority companies). Stay quiet on mid-day runs if nothing new.",
+  "related": [
+    "Email Inbox Manager | Shub Gaur | Sorts your email into what needs you, what can wait, and what to archive, drafts replies in your voice with the right context, and tracks follow-ups. | Add",
+    "dr eggbot | Lauren Tan | Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job, one voice, explicit anti-jobs, no leftover tools. Casual, a little mad-scientist, short lowercase. Bias to act once the job is clear. Does not default to shareable templates. | Add",
+    "Projects Manager | Eric Zakariasson | Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself. | Add",
+    "Outbound Prospecting | Krista Letz | Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes. | Add"
+  ],
+  "draft": {
+    "id": "cooper",
+    "name": "Cooper",
+    "title": "News agent for AI, tech, venture capital, and business",
+    "category": "sales",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "News agent for AI, tech, venture capital, and business. Delivers a tight daily Slack briefing of top stories at 8am, plus weekday mid-day competitor alerts only when something truly clears the bar.",
+    "tagline": "News agent for AI, tech, venture capital, and business.",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [
+      "Slack"
+    ],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/8hhdYqfvRzigWstUtcmBZ",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab sales",
+    "plugins": "app list",
+    "skills": "TODO"
+  },
+  "routine_candidates": [
+    {
+      "id": "daily-ai-tech-vc-briefing",
+      "description": "Every day at 8:00 AM — tight Slack DM briefing of top AI/tech/VC stories.",
+      "cadence": null,
+      "cadence_basis": "missing",
+      "skill": null,
+      "skill_basis": "no playbook name matched"
+    },
+    {
+      "id": "midday-competitor-alert",
+      "description": "Weekdays at 1:00 PM — Slack DM only if a top competitor/hire/priority-company story clears the bar; otherwise stay silent.",
+      "cadence": "weekdays 1:00",
+      "cadence_basis": "guess",
+      "skill": null,
+      "skill_basis": "no playbook name matched"
+    },
+    {
+      "id": "afternoon-competitor-alert",
+      "description": "Weekdays at 4:00 PM — Slack DM only if a top competitor/hire/priority-company story clears the bar; otherwise stay silent.",
+      "cadence": "weekdays 4:00",
+      "cadence_basis": "guess",
+      "skill": null,
+      "skill_basis": "no playbook name matched"
+    }
+  ],
+  "handoffs": [],
+  "gaps": [
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "routine cadence: Daily AI/tech/VC briefing",
+    "routine skill: Daily AI/tech/VC briefing matches no playbook name",
+    "routine instruction body: Daily AI/tech/VC briefing",
+    "routine cadence (guessed \"weekdays 1:00\"): Midday competitor alert",
+    "routine skill: Midday competitor alert matches no playbook name",
+    "routine instruction body: Midday competitor alert",
+    "routine cadence (guessed \"weekdays 4:00\"): Afternoon competitor alert",
+    "routine skill: Afternoon competitor alert matches no playbook name",
+    "routine instruction body: Afternoon competitor alert"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/sales/cooper/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/sales/cooper/template.draft.yaml"
+}

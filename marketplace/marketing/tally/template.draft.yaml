@@ -1,0 +1,74 @@
+# DRAFT captured from https://grok.com/marketplace/bots/tally
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "tally"
+name: "Paid Media Report Desk"
+title: "Turns your Google Ads, Meta, and LinkedIn exports into one weekly report"
+category: "marketing"
+version: "0.1.0"
+status: "draft"
+job: "Turns your Google Ads, Meta, and LinkedIn exports into one weekly report with commentary. Answers reporting asks in Slack with real numbers, and never posts without your yes."
+tagline: "Turns your Google Ads, Meta, and LinkedIn exports into one weekly report with commentary."
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "Slack"
+  - "Notion"
+  - "Linear"
+  - "Hex"
+  - "Databricks SQL"
+  - "Gmail"
+  - "Google Sheets"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "getting-started"
+  - "map-an-export"
+  - "answer-a-reporting-ask"
+  - "weekly-paid-media-report"
+  - "monthly-paid-media-report"
+  - "what-moved-and-why"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "reporting-ask-watch"
+#     cadence: ""  # missing
+#     skill: "answer-a-reporting-ask"  # matched playbook "Answer a reporting ask" (2/3 words)
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "weekly-paid-media-report"
+#     cadence: ""  # missing
+#     skill: "weekly-paid-media-report"  # matched playbook "Weekly paid media report" (4/4 words)
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "monthly-paid-media-report"
+#     cadence: ""  # missing
+#     skill: "monthly-paid-media-report"  # matched playbook "Monthly paid media report" (4/4 words)
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/qBFjPRQ3IbHG69qIFHblE"
+example_first_run: "TODO: author example_first_run"

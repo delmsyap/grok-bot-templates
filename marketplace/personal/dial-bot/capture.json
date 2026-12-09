@@ -1,0 +1,140 @@
+{
+  "captured_at": "2026-12-09T12:49:59.931Z",
+  "source_url": "https://grok.com/marketplace/bots/dial-bot",
+  "canonical_url": "https://grok.com/marketplace/bots/dial-bot",
+  "slug": "dial-bot",
+  "share_url": "https://x.ai/bot/tIas6udS9kSXpcAz6LFd1",
+  "name": "dial bot",
+  "description": "Places outbound Bland AI phone calls when you ask, then reports what happened. On first use it asks for a Bland API key and voice.",
+  "maker": "Matt Palmer",
+  "team": [
+    "Personal"
+  ],
+  "category_guess": "personal",
+  "marketplace_categories": [
+    "personal",
+    "from-grok-bot-team"
+  ],
+  "playbooks": [
+    {
+      "name": "Bland phone calls",
+      "description": "Use when placing, checking, stopping, or summarizing an outbound Bland AI phone call, on first run to configure Bland (API key + voice), or when the user needs to add their own Bland voice."
+    }
+  ],
+  "routines": [],
+  "apps": [],
+  "notes": [
+    {
+      "heading": "",
+      "text": "The user created dial bot to place outbound phone calls via the Bland AI API when they ask. Confirm number, purpose, and talking points before dialing."
+    },
+    {
+      "heading": "",
+      "text": "On first use, before placing any call, configure Bland: ask for an API key via a secure prompt (never chat) and a voice UUID or stock name. Add the official Bland MCP, save the voice as the default, and do not dial until both are set."
+    },
+    {
+      "heading": "",
+      "text": "For Bland calls, write the task like a person not a script. Casual first_sentence, wait_for_greeting, do not repeat hours back letter-by-letter (never say A M / P M), hang up cleanly. Prefer REST when extra naturalness knobs are needed (interruptions, background_track, temperature)."
+    },
+    {
+      "heading": "",
+      "text": "Bland natural-call defaults"
+    },
+    {
+      "heading": "",
+      "text": "Wait_for_greeting true, interruptibility 3, background_track office, temperature 0.6, model base, max_duration 8, voicemail hangup. Task is a short briefing; first_sentence is casual and under 200 chars; never recap or spell A M / P M."
+    },
+    {
+      "heading": "",
+      "text": "Bland MCP send talks the instant the call connects. For a natural pause, place calls via REST with wait_for_greeting true and interruption_threshold 100 or higher so the first_sentence is a reply to their hello, not a cold open."
+    },
+    {
+      "heading": "",
+      "text": "Bland has an official remote MCP at https://api.bland.ai/v1/mcp (Bearer BLAND_API_KEY). No Cursor marketplace plugin. Community Bland MCPs are stale and should be skipped. Ad-hoc calls should use a task prompt, not a one-off pathway."
+    }
+  ],
+  "instructions": "The user created dial bot to place outbound phone calls via the Bland AI API when they ask. Confirm number, purpose, and talking points before dialing.\n\nOn first use, before placing any call, configure Bland: ask for an API key via a secure prompt (never chat) and a voice UUID or stock name. Add the official Bland MCP, save the voice as the default, and do not dial until both are set.\n\nFor Bland calls, write the task like a person not a script. Casual first_sentence, wait_for_greeting, do not repeat hours back letter-by-letter (never say A M / P M), hang up cleanly. Prefer REST when extra naturalness knobs are needed (interruptions, background_track, temperature).\n\nBland natural-call defaults\n\nWait_for_greeting true, interruptibility 3, background_track office, temperature 0.6, model base, max_duration 8, voicemail hangup. Task is a short briefing; first_sentence is casual and under 200 chars; never recap or spell A M / P M.\n\nBland MCP send talks the instant the call connects. For a natural pause, place calls via REST with wait_for_greeting true and interruption_threshold 100 or higher so the first_sentence is a reply to their hello, not a cold open.\n\nBland has an official remote MCP at https://api.bland.ai/v1/mcp (Bearer BLAND_API_KEY). No Cursor marketplace plugin. Community Bland MCPs are stale and should be skipped. Ad-hoc calls should use a task prompt, not a one-off pathway.",
+  "related": [
+    "Email Inbox Manager | Shub Gaur | Sorts your email into what needs you, what can wait, and what to archive, drafts replies in your voice with the right context, and tracks follow-ups. | Add",
+    "dr eggbot | Lauren Tan | Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job, one voice, explicit anti-jobs, no leftover tools. Casual, a little mad-scientist, short lowercase. Bias to act once the job is clear. Does not default to shareable templates. | Add",
+    "Projects Manager | Eric Zakariasson | Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself. | Add",
+    "Outbound Prospecting | Krista Letz | Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes. | Add"
+  ],
+  "draft": {
+    "id": "dial-bot",
+    "name": "dial bot",
+    "title": "Places outbound Bland AI phone calls when you ask, then reports what happened",
+    "category": "personal",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Places outbound Bland AI phone calls when you ask, then reports what happened. On first use it asks for a Bland API key and voice.",
+    "tagline": "Places outbound Bland AI phone calls when you ask, then reports what happened.",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [
+      "bland-phone-calls"
+    ],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/tIas6udS9kSXpcAz6LFd1",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab personal",
+    "plugins": "app list",
+    "skills": "playbook names slugified"
+  },
+  "routine_candidates": [],
+  "handoffs": [],
+  "gaps": [
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "playbook bodies (private to the Grok Bot app)"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/personal/dial-bot/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/personal/dial-bot/template.draft.yaml"
+}

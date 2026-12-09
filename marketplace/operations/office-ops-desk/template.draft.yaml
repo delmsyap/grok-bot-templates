@@ -1,0 +1,74 @@
+# DRAFT captured from https://grok.com/marketplace/bots/office-ops-desk
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "office-ops-desk"
+name: "Office Ops Desk"
+title: "Tracks office shipments, facilities issues, and team birthdays, then writes"
+category: "ops"
+version: "0.1.0"
+status: "draft"
+job: "Tracks office shipments, facilities issues, and team birthdays, then writes the digests. Works from a pasted list or a spreadsheet, and never sends without you."
+tagline: "Tracks office shipments, facilities issues, and team birthdays, then writes the digests."
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "Slack"
+  - "Notion"
+  - "Linear"
+  - "Gmail"
+  - "Google Calendar"
+  - "Google Sheets"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "getting-started"
+  - "build-the-office-ops-ledger"
+  - "weekly-facilities-digest"
+  - "late-shipment-follow-up"
+  - "team-celebrations-list"
+  - "new-hire-setup"
+  - "sync-to-notion-linear-and-slack"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "daily-shipment-status"
+#     cadence: "weekday"  # guess
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "weekly-facilities-digest"
+#     cadence: "monday"  # guess
+#     skill: "weekly-facilities-digest"  # matched playbook "Weekly facilities digest" (3/3 words)
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "team-celebrations-reminder"
+#     cadence: "friday"  # guess
+#     skill: "team-celebrations-list"  # matched playbook "Team celebrations list" (2/3 words)
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/afZj-XnYkThA4MB7GfZK6"
+example_first_run: "TODO: author example_first_run"

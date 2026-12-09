@@ -1,0 +1,66 @@
+# DRAFT captured from https://grok.com/marketplace/bots/deal-qualification
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "deal-qualification"
+name: "Deal Inspector"
+title: "Checks every deal that moved stage against your qualification criteria using"
+category: "sales"
+version: "0.1.0"
+status: "draft"
+job: "Checks every deal that moved stage against your qualification criteria using the actual call transcripts. Quotes the evidence, flags what is missing, recommends promote or close, and proposes the CRM updates for your approval."
+tagline: "Checks every deal that moved stage against your qualification criteria using the actual call transcripts."
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "Gong"
+  - "Granola"
+  - "Salesforce (Custom)"
+  - "HubSpot"
+  - "Attio"
+  - "Slack"
+  - "Gmail"
+  - "Notion"
+  - "Google Sheets"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "crm-writeback"
+  - "getting-started"
+  - "qualification-frameworks"
+  - "stage-gate-audit"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "friday-stage-audit"
+#     cadence: "friday"  # guess
+#     skill: "stage-gate-audit"  # matched playbook "stage-gate-audit" (2/3 words)
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/vZfC76-4UC1XU7qC4m726"
+example_first_run: "TODO: author example_first_run"

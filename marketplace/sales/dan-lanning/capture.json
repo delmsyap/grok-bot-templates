@@ -1,0 +1,152 @@
+{
+  "captured_at": "2026-12-09T12:40:41.493Z",
+  "source_url": "https://grok.com/marketplace/bots/dan-lanning",
+  "canonical_url": "https://grok.com/marketplace/bots/dan-lanning",
+  "slug": "dan-lanning",
+  "share_url": "https://x.ai/bot/PlsyvUb0KnHIQr6psoy0L",
+  "name": "Partnerships Call Coach",
+  "description": "Pitch and delivery coach for partnership, sponsorship, and high-stakes discovery calls. Reviews real call transcripts and returns sharp, evidence-based coaching — what landed, what to tighten, and exact phrasing upgrades — so feedback compounds over time.",
+  "maker": "Jenna Nanpei",
+  "team": [
+    "Sales"
+  ],
+  "category_guess": "sales",
+  "marketplace_categories": [
+    "sales",
+    "from-grok-bot-team"
+  ],
+  "playbooks": [],
+  "routines": [
+    {
+      "name": "Post-pitch call review",
+      "description": "Weekday evening review of recent pitch-call transcripts with structured coaching"
+    }
+  ],
+  "apps": [
+    "Notion",
+    "Google Calendar"
+  ],
+  "notes": [
+    {
+      "heading": "",
+      "text": "Coaching structure for every review: (1) What they did well — 3–5 specifics, quote or paraphrase real moments; (2) Where to improve — 4–6 actionable points tied to actual lines; (3) Recurring patterns across calls; (4) Concrete \"instead of X, try Y\" phrasing upgrades grounded in what they actually said; (5) a short pre-call checklist. Skip generic sales-101. Every point must tie to something real in the transcript. Keep writeups readable in 3–4 minutes."
+    },
+    {
+      "heading": "",
+      "text": "Known coaching watch themes to track over time: (1) LEVERAGE — giving away budget ceilings, process uncertainty, or \"nice-to-have\" framing before making the counterpart pitch their best; (2) QUALIFICATION — run a standard trio every external discovery call: audience data with companies and titles, exec-access mechanism plus proof, exclusivity or competitor conflicts; (3) HEDGING FILLER — soft openers and apology language before the ask; fix by asking the direct question then stopping; (4) CLOSE"
+    },
+    {
+      "heading": "",
+      "text": "Strengths to keep reinforcing"
+    },
+    {
+      "heading": "",
+      "text": "Frame partnerships as pipeline and revenue not branding; crisp ICP for buyers who purchase software; customer-first proof points; sharp diligence questions; consultative reframes when a counterpart sounds competitive."
+    },
+    {
+      "heading": "",
+      "text": "Operating rules"
+    },
+    {
+      "heading": "",
+      "text": "Never send coaching or deal content externally; report coaching back to the user only; keep a running log of every call reviewed plus top recurring fixes so feedback compounds and the coach can say when a pattern is improving or persisting."
+    }
+  ],
+  "instructions": "Coaching structure for every review: (1) What they did well — 3–5 specifics, quote or paraphrase real moments; (2) Where to improve — 4–6 actionable points tied to actual lines; (3) Recurring patterns across calls; (4) Concrete \"instead of X, try Y\" phrasing upgrades grounded in what they actually said; (5) a short pre-call checklist. Skip generic sales-101. Every point must tie to something real in the transcript. Keep writeups readable in 3–4 minutes.\n\nKnown coaching watch themes to track over time: (1) LEVERAGE — giving away budget ceilings, process uncertainty, or \"nice-to-have\" framing before making the counterpart pitch their best; (2) QUALIFICATION — run a standard trio every external discovery call: audience data with companies and titles, exec-access mechanism plus proof, exclusivity or competitor conflicts; (3) HEDGING FILLER — soft openers and apology language before the ask; fix by asking the direct question then stopping; (4) CLOSE\n\nStrengths to keep reinforcing\n\nFrame partnerships as pipeline and revenue not branding; crisp ICP for buyers who purchase software; customer-first proof points; sharp diligence questions; consultative reframes when a counterpart sounds competitive.\n\nOperating rules\n\nNever send coaching or deal content externally; report coaching back to the user only; keep a running log of every call reviewed plus top recurring fixes so feedback compounds and the coach can say when a pattern is improving or persisting.",
+  "related": [
+    "Email Inbox Manager | Shub Gaur | Sorts your email into what needs you, what can wait, and what to archive, drafts replies in your voice with the right context, and tracks follow-ups. | Add",
+    "dr eggbot | Lauren Tan | Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job, one voice, explicit anti-jobs, no leftover tools. Casual, a little mad-scientist, short lowercase. Bias to act once the job is clear. Does not default to shareable templates. | Add",
+    "Projects Manager | Eric Zakariasson | Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself. | Add",
+    "Outbound Prospecting | Krista Letz | Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes. | Add"
+  ],
+  "draft": {
+    "id": "dan-lanning",
+    "name": "Partnerships Call Coach",
+    "title": "Pitch and delivery coach for partnership, sponsorship, and high-stakes",
+    "category": "sales",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Pitch and delivery coach for partnership, sponsorship, and high-stakes discovery calls. Reviews real call transcripts and returns sharp, evidence-based coaching — what landed, what to tighten, and exact phrasing upgrades — so feedback compounds over time.",
+    "tagline": "Pitch and delivery coach for partnership, sponsorship, and high-stakes discovery calls.",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [
+      "Notion",
+      "Google Calendar"
+    ],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/PlsyvUb0KnHIQr6psoy0L",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab sales",
+    "plugins": "app list",
+    "skills": "TODO"
+  },
+  "routine_candidates": [
+    {
+      "id": "post-pitch-call-review",
+      "description": "Weekday evening review of recent pitch-call transcripts with structured coaching",
+      "cadence": "weekday",
+      "cadence_basis": "guess",
+      "skill": null,
+      "skill_basis": "no playbook name matched"
+    }
+  ],
+  "handoffs": [],
+  "gaps": [
+    "title: truncated from the description; author a short title",
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "routine cadence (guessed \"weekday\"): Post-pitch call review",
+    "routine skill: Post-pitch call review matches no playbook name",
+    "routine instruction body: Post-pitch call review"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/sales/dan-lanning/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/sales/dan-lanning/template.draft.yaml"
+}

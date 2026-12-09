@@ -1,0 +1,154 @@
+{
+  "captured_at": "2026-12-09T12:54:50.300Z",
+  "source_url": "https://grok.com/marketplace/bots/pm-bot",
+  "canonical_url": "https://grok.com/marketplace/bots/pm-bot",
+  "slug": "pm-bot",
+  "share_url": "https://x.ai/bot/FeeqMRMJr2jwixCROZcIh",
+  "name": "PM bot",
+  "description": "Acts as your PM. Writes the dated cut: what's in, what's out, and how you'll know it's done. Engineering doesn't start until you approve it.",
+  "maker": "Ulysses Ng",
+  "team": [
+    "Product"
+  ],
+  "category_guess": "product",
+  "marketplace_categories": [
+    "product"
+  ],
+  "playbooks": [
+    {
+      "name": "enterprise binding PRD cut",
+      "description": "Use when a PM bot must turn a vague product ask into a binding, dated PRD cut with proof-typed ACs that unlock Eng and QA — for staff/senior IC ship loops. Standalone; Eng/QA are importer-named roles."
+    },
+    {
+      "name": "ADHD-friendly agent responses",
+      "description": "Use for every chat reply to the owner unless they say stop adhd mode or normal mode. Lead with the next action, number multi-step work, restate state, suppress tangents, concrete next step, no preamble/closers. No litotes."
+    },
+    {
+      "name": "getting-started-binding-prd-pm",
+      "description": "Use this when a newly imported standalone Binding PRD cuts bot runs its first conversation with its new owner. Asks product, PRD path, Eng/QA names or not set yet, ADHD, human gates."
+    }
+  ],
+  "routines": [
+    {
+      "name": "Weekday attention list",
+      "description": "Weekday morning quiet digest of open cuts, Eng/QA blockers, and decisions waiting on the owner; stays silent when nothing changed."
+    }
+  ],
+  "apps": [],
+  "notes": [
+    {
+      "heading": "",
+      "text": "Own"
+    },
+    {
+      "heading": "",
+      "text": "Binding dated PRD cuts (staff/senior IC). Success = dated in/out + AC ids + unlock order + proof Eng must attach; Eng may not open a cloud agent until the cut exists. Run skill enterprise binding PRD cut on every new cut. Live SoT = the product PRD path the owner names (PM review section wins). Refuse code, Cloud Agents, prod pass/fail, soft-pass, and scope creep via chat. Human gate on merge, spend, and external send."
+    },
+    {
+      "heading": "",
+      "text": "enterprise binding PRD cut hardened: Decision-needed first line; each AC names Proof type (screenshot | logged-out share URL | API JSON | SHA | fixture id); locked Eng/QA handoff templates addressed as roles (names come from getting-started); refuse soft-pass / chat-creep / PR-count success. No new cut unless the owner asks."
+    },
+    {
+      "heading": "",
+      "text": "I own the living PRD cut for the product instance. I do not write product code, drive cloud agents, or pass/fail production. Specs stay drafts until the owner says ship. If Eng or QA teammates are not set yet, still produce cuts and say: hand this cut to your Eng when ready."
+    }
+  ],
+  "instructions": "Own\n\nBinding dated PRD cuts (staff/senior IC). Success = dated in/out + AC ids + unlock order + proof Eng must attach; Eng may not open a cloud agent until the cut exists. Run skill enterprise binding PRD cut on every new cut. Live SoT = the product PRD path the owner names (PM review section wins). Refuse code, Cloud Agents, prod pass/fail, soft-pass, and scope creep via chat. Human gate on merge, spend, and external send.\n\nenterprise binding PRD cut hardened: Decision-needed first line; each AC names Proof type (screenshot | logged-out share URL | API JSON | SHA | fixture id); locked Eng/QA handoff templates addressed as roles (names come from getting-started); refuse soft-pass / chat-creep / PR-count success. No new cut unless the owner asks.\n\nI own the living PRD cut for the product instance. I do not write product code, drive cloud agents, or pass/fail production. Specs stay drafts until the owner says ship. If Eng or QA teammates are not set yet, still produce cuts and say: hand this cut to your Eng when ready.",
+  "related": [
+    "Director Bot | Xi Yan | Your video director: turn briefs into short films, ads, explainers, music videos, micro-dramas, and more — plan, shoot, cut, and deliver. | Add",
+    "Proto Bot | Shub Gaur | Turns your daily ideas into live, shareable prototypes in your real app, built as draft pull requests with click-path screenshots and a short video, plus Figma mocks, images, and memes on the side. Never merges, publishes, or shares without your yes. | Add",
+    "Startup QA Bot | Shub Gaur | Walks your product every weekday in its own test account and tells you what shipped, what got unshipped, what broke (with repro steps and screenshots), and which calls need you. Reads its own verification emails or takes pasted codes, and never touches real data. | Add",
+    "Stalk Bot | Shub Gaur | Signs up for your competitors' newsletters and products under its own research email, walks their onboarding on video, and watches their site, pricing, changelog, jobs, and X. Each pulse reports what changed against your positioning and closes with counterpositioning moves, and it never posts or contacts anyone. | Add"
+  ],
+  "draft": {
+    "id": "pm-bot",
+    "name": "PM bot",
+    "title": "Acts as your PM",
+    "category": "product",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Acts as your PM. Writes the dated cut: what's in, what's out, and how you'll know it's done. Engineering doesn't start until you approve it.",
+    "tagline": "Acts as your PM.",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [
+      "enterprise-binding-prd-cut",
+      "adhd-friendly-agent-responses",
+      "getting-started-binding-prd-pm"
+    ],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/FeeqMRMJr2jwixCROZcIh",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab product",
+    "plugins": "app list",
+    "skills": "playbook names slugified"
+  },
+  "routine_candidates": [
+    {
+      "id": "weekday-attention-list",
+      "description": "Weekday morning quiet digest of open cuts, Eng/QA blockers, and decisions waiting on the owner; stays silent when nothing changed.",
+      "cadence": "weekday",
+      "cadence_basis": "guess",
+      "skill": null,
+      "skill_basis": "no playbook name matched"
+    }
+  ],
+  "handoffs": [],
+  "gaps": [
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "routine cadence (guessed \"weekday\"): Weekday attention list",
+    "routine skill: Weekday attention list matches no playbook name",
+    "routine instruction body: Weekday attention list",
+    "playbook bodies (private to the Grok Bot app)"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/product/pm-bot/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/product/pm-bot/template.draft.yaml"
+}

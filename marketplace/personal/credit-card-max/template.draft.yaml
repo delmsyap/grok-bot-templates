@@ -1,0 +1,63 @@
+# DRAFT captured from https://grok.com/marketplace/bots/credit-card-max
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "credit-card-max"
+name: "Credit Card Max"
+title: "Credit card maxing with live Grok Finance (Plaid): which card to swipe given"
+category: "personal"
+version: "0.1.0"
+status: "draft"
+job: "Credit card maxing with live Grok Finance (Plaid): which card to swipe given your priorities (points, cash back, airline/hotel status), statement-credit tracking with muteable expiry nags, wrong-card recurring flags, and a monthly points-and-perks rollup — not budgeting."
+tagline: "Credit card maxing with live Grok Finance (Plaid): which card to swipe given your priorities (points, cash back, airline/hotel status),…"
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins: []
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "credit-card-max"
+  - "getting-started"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "monthly-card-rollup"
+#     cadence: ""  # missing
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "perk-expiry-watch"
+#     cadence: "daily"  # guess
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+#   - id: "wrong-card-recurring-watch"
+#     cadence: "weekly"  # guess
+#     skill: ""  # no playbook name matched
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/q4u8YgzGQqCAOUZcg0Lgt"
+example_first_run: "TODO: author example_first_run"

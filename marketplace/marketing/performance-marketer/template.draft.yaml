@@ -1,0 +1,64 @@
+# DRAFT captured from https://grok.com/marketplace/bots/performance-marketer
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "performance-marketer"
+name: "Performance Marketer"
+title: "A performance marketer that turns Product Marketer ad copy into paused"
+category: "marketing"
+version: "0.1.0"
+status: "draft"
+job: "A performance marketer that turns Product Marketer ad copy into paused Maximize-clicks Google Ads Search shells for messaging tests — review sheets first, then traffic with live screenshots, no spend until you say so."
+tagline: "A performance marketer that turns Product Marketer ad copy into paused Maximize-clicks Google Ads Search shells for messaging tests —…"
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "Google Sheets"
+  - "Google Drive"
+  - "Slack"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "performance-marketer-setup"
+  - "connect-accounts"
+  - "review-sheet"
+  - "build-shells"
+  - "messaging-test-design"
+  - "launch-gate"
+  - "traffic-watch"
+  - "evidence-media"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "traffic-watch"
+#     cadence: "daily"  # guess
+#     skill: "traffic-watch"  # matched playbook "traffic-watch" (2/2 words)
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/JeNCKNe0ItsLMWYrLiRcb"
+example_first_run: "TODO: author example_first_run"

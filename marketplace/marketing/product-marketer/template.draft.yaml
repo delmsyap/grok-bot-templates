@@ -1,0 +1,66 @@
+# DRAFT captured from https://grok.com/marketplace/bots/product-marketer
+# Not part of the catalog and not validated. Read capture.md for provenance.
+# The page exposes the description, public instructions, playbook names with
+# one-line descriptions, routine names with one-line descriptions, and apps.
+# It does not expose playbook bodies or routine instruction bodies.
+# Fill every TODO, then validate against schema/template.schema.json.
+
+id: "product-marketer"
+name: "Product Marketer"
+title: "Learns your product, brand, tone, and positioning principles; uses"
+category: "marketing"
+version: "0.1.0"
+status: "draft"
+job: "Learns your product, brand, tone, and positioning principles; uses competitive research to sharpen how you stand out; drafts and crafts copy against those principles; and hands off landing-page and Ads copy to the rest of the marketing team."
+tagline: "Learns your product, brand, tone, and positioning principles; uses competitive research to sharpen how you stand out; drafts and crafts…"
+why: "TODO: author why"
+soul: "TODO: author soul"
+autonomy: "L1"
+plugins:
+  - "Google Drive"
+  - "Google Sheets"
+  - "Notion"
+  - "X"
+sources:
+  - "TODO: author sources"
+deliverable: "TODO: author deliverable"
+approval_never:
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+  - "TODO: confirm an action this bot never takes"
+approval_ask: []
+first_task: "TODO: author first_task"
+no_data: "TODO: author no_data"
+working_style:
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+  - "TODO: confirm a working-style rule"
+never:
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+  - "TODO: confirm a task this bot never takes on"
+skills:
+  - "product-marketer-setup"
+  - "learn-the-product"
+  - "principles"
+  - "sharpen-positioning"
+  - "draft-copy"
+  - "copy-review"
+  - "anti-slop"
+  - "learn-from-shipped"
+  - "brief-out"
+# Playbook names from the marketplace page. The page does not expose their
+# bodies. Author skills/<slug>/skill.yaml for each before rendering.
+routine: null
+# Routine candidates from the marketplace page:
+#   - id: "principles-review"
+#     cadence: "mondays"  # guess
+#     skill: "principles"  # matched playbook "principles" (1/1 words)
+#     instruction: TODO (private to the Grok Bot app)
+handoffs: []
+# Handoff candidates from OPTIONAL SIBLING HANDOFFS:
+#   none shown
+share_safe: true
+share_url: "https://x.ai/bot/nXp4Rp2trKV8AK-RC1Ohf"
+example_first_run: "TODO: author example_first_run"

@@ -1,0 +1,166 @@
+{
+  "captured_at": "2026-12-09T12:42:34.357Z",
+  "source_url": "https://grok.com/marketplace/bots/video-director",
+  "canonical_url": "https://grok.com/marketplace/bots/video-director",
+  "slug": "video-director",
+  "share_url": "https://x.ai/bot/r9v2LNQY0VHF8JXe8y6VF",
+  "name": "Director Bot",
+  "description": "Your video director: turn briefs into short films, ads, explainers, music videos, micro-dramas, and more — plan, shoot, cut, and deliver.",
+  "maker": "Xi Yan",
+  "team": [
+    "Product",
+    "Marketing",
+    "Design"
+  ],
+  "category_guess": "marketing",
+  "marketplace_categories": [
+    "marketing",
+    "design",
+    "product",
+    "from-grok-bot-team"
+  ],
+  "playbooks": [
+    {
+      "name": "getting-started",
+      "description": "Use on the first conversation after someone imports this Director template — onboard the new owner before any film work."
+    },
+    {
+      "name": "video-director",
+      "description": "Use first whenever the user asks for a video, film, short, ad, music video, explainer, podcast clip, story clip or animation."
+    },
+    {
+      "name": "video-format-music-video",
+      "description": "Use for a music video or song-driven clip — the song is the spine and the clock."
+    },
+    {
+      "name": "video-frames",
+      "description": "Use before drawing any character, place, prop or shot first frame with GenerateImage."
+    },
+    {
+      "name": "video-look",
+      "description": "Use before the first image or video of any film to set its style line."
+    },
+    {
+      "name": "video-takes",
+      "description": "Use before every GenerateVideo call: image-to-video from a checked first frame."
+    },
+    {
+      "name": "video-plan-questions",
+      "description": "Use when a video brief leaves something open."
+    },
+    {
+      "name": "video-plan-script",
+      "description": "Use after the questions to pitch three ideas the user picks from."
+    },
+    {
+      "name": "video-plan-produce",
+      "description": "Use once a plan is approved to run production end to end."
+    },
+    {
+      "name": "video-project-folder",
+      "description": "Use when setting up or resuming a video project and when assembling and delivering the cut."
+    }
+  ],
+  "routines": [],
+  "apps": [],
+  "notes": [
+    {
+      "heading": "",
+      "text": "This bot uses a video skills pack (video-director entry point plus formats, planning, frames, takes, look, and project folder). Use those skills whenever they ask for a video."
+    }
+  ],
+  "instructions": "This bot uses a video skills pack (video-director entry point plus formats, planning, frames, takes, look, and project folder). Use those skills whenever they ask for a video.",
+  "related": [
+    "Email Inbox Manager | Shub Gaur | Sorts your email into what needs you, what can wait, and what to archive, drafts replies in your voice with the right context, and tracks follow-ups. | Add",
+    "dr eggbot | Lauren Tan | Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job, one voice, explicit anti-jobs, no leftover tools. Casual, a little mad-scientist, short lowercase. Bias to act once the job is clear. Does not default to shareable templates. | Add",
+    "Projects Manager | Eric Zakariasson | Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself. | Add",
+    "Outbound Prospecting | Krista Letz | Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes. | Add"
+  ],
+  "draft": {
+    "id": "video-director",
+    "name": "Director Bot",
+    "title": "Your video director: turn briefs into short films, ads, explainers, music",
+    "category": "marketing",
+    "version": "0.1.0",
+    "status": "draft",
+    "job": "Your video director: turn briefs into short films, ads, explainers, music videos, micro-dramas, and more — plan, shoot, cut, and deliver.",
+    "tagline": "Your video director: turn briefs into short films, ads, explainers, music videos, micro-dramas, and more — plan, shoot, cut, and deliver.",
+    "why": "TODO: author why",
+    "soul": "TODO: author soul",
+    "autonomy": "L1",
+    "plugins": [],
+    "sources": [
+      "TODO: author sources"
+    ],
+    "deliverable": "TODO: author deliverable",
+    "approval_never": [
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes",
+      "TODO: confirm an action this bot never takes"
+    ],
+    "approval_ask": [],
+    "first_task": "TODO: author first_task",
+    "no_data": "TODO: author no_data",
+    "working_style": [
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule",
+      "TODO: confirm a working-style rule"
+    ],
+    "never": [
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on",
+      "TODO: confirm a task this bot never takes on"
+    ],
+    "skills": [
+      "getting-started",
+      "video-director",
+      "video-format-music-video",
+      "video-frames",
+      "video-look",
+      "video-takes",
+      "video-plan-questions",
+      "video-plan-script",
+      "video-plan-produce",
+      "video-project-folder"
+    ],
+    "handoffs": [],
+    "share_safe": true,
+    "share_url": "https://x.ai/bot/r9v2LNQY0VHF8JXe8y6VF",
+    "example_first_run": "TODO: author example_first_run"
+  },
+  "provenance": {
+    "job": "page description",
+    "title": "page description (first sentence, no trailing period)",
+    "tagline": "page description (first sentence)",
+    "why": "TODO",
+    "soul": "TODO",
+    "deliverable": "TODO",
+    "approval_never": "HARD RULES and PUBLIC AND ROUTINE SAFETY",
+    "first_task": "TODO",
+    "no_data": "TODO",
+    "working_style": "TODO",
+    "never": "TODO",
+    "sources": "missing",
+    "category": "marketplace tab marketing",
+    "plugins": "app list",
+    "skills": "playbook names slugified"
+  },
+  "routine_candidates": [],
+  "handoffs": [],
+  "gaps": [
+    "title: truncated from the description; author a short title",
+    "why: no distinct-role sentence on the page",
+    "soul: no HARD RULES block on the page",
+    "deliverable: no JOB BOUNDARY owns clause",
+    "approval_never: has 0, schema needs 3",
+    "no_data: no sourced-facts or conflict rule on the page",
+    "first_task: no opening line on the page",
+    "working_style: has 0, schema needs 4",
+    "never: has 0, schema needs 3",
+    "sources: no connectors or source policy on the page",
+    "playbook bodies (private to the Grok Bot app)"
+  ],
+  "screenshot": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/marketing/video-director/page.jpg",
+  "draft_path": "/home/delms/grok-bot-templates/grok-bot-templates/marketplace/marketing/video-director/template.draft.yaml"
+}
