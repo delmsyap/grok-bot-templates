@@ -30,6 +30,11 @@ Rules:
   app. The draft marks them as gaps. Do not invent them from the one-line
   marketplace description.
 - Public data only. No login, consent, or verification bypass.
+- The recipe body is entitlement-gated, not just login-gated. A signed-in free
+  account gets `[unauthenticated] Grok Bot requires an Ultra subscription or a
+  Premium self-serve team seat`. Metadata stays available through
+  `GetPublicGrokBotTemplate`. See the `grok-marketplace-capture` skill for the
+  probe results and `scripts/fetch-recipe.ts`.
 
 ## Rebuild the index
 
