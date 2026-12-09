@@ -35,6 +35,12 @@ Rules:
 - Playbook bodies and routine instruction bodies are private to the Grok Bot
   app. The draft marks them as gaps. Do not invent them from the one-line
   marketplace description.
+- There is no public path to those bodies. The `GrokBotTemplate` proto carries
+  no skill or routine fields, the web page's flight payload equals its DOM,
+  the marketplace has no data API, and `x.ai/bot/<shareId>` is dead. The
+  recipe blob is reachable only through entitlement-gated methods. Authoring
+  from the bot's own public notes (already captured in `capture.json`) is the
+  designed path — that is what "Promote a draft" below asks for.
 - Public data only. No login, consent, or verification bypass.
 - The recipe body is entitlement-gated, not just login-gated. A signed-in free
   account gets `[unauthenticated] Grok Bot requires an Ultra subscription or a
