@@ -74,6 +74,9 @@ async function verify(zipPath, label, { team }) {
       if (!channel.lead) fail(label, "channel has no lead");
       else if (!channel.members.includes(channel.lead)) fail(label, "channel lead is not a member");
       if (!channel.instructions.trim()) fail(label, "channel has no instructions");
+      if (manifest.agents.some((agent) => agent.description.includes("Never:")))
+        if (!channel.instructions.includes("Member boundaries:"))
+          fail(label, "channel instruction does not carry the member boundaries");
     }
   } else if (manifest.agents.length !== 1) {
     fail(label, `expected 1 agent, found ${manifest.agents.length}`);
@@ -81,6 +84,9 @@ async function verify(zipPath, label, { team }) {
 
   for (const agent of manifest.agents) {
     if (!team && agent.key !== expected) fail(label, `agent key ${agent.key} does not match the file name`);
+    if (agent.memories.length === 0) fail(label, "agent has no memories");
+    for (const memory of agent.memories)
+      if (memory.length > 500) fail(label, `memory is ${memory.length} characters, over the 500 cap`);
     for (const skillPath of agent.skills) {
       const prefix = `${skillPath}/`;
       const skillEntries = Object.fromEntries(

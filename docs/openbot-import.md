@@ -31,6 +31,8 @@ the manifest.
 | Instructions editor | no field exists | empty until you paste the profile body |
 | Avatar image | no image in these ZIPs (the format accepts an `avatar` path) | generated default avatar |
 | Plugins and connectors | no | connect them yourself |
+| Memories | yes, from `soul` and `sources` | two agent memories, marked essential |
+| Team member boundaries | yes, in the channel instruction | lead sees each member's never list |
 | Teams and channels | yes, as `teams/<id>.zip` | a channel with a lead and members |
 
 ### Every `template.yaml` field, and where it lands
@@ -47,18 +49,22 @@ a field that no carrier covers, so a new field cannot silently stop at the repo.
 | `working_style` | `description` as `How you work:`, body as `## How you work` |
 | `handoffs` | `description` as `Hand off:` with name and bot id, body `## Handoffs`, appendix `## Handoff ids` |
 | `no_data` | `description` as `If data is missing:`, body `## No-data / stale-data` |
-| `soul`, `why`, `tagline`, `sources`, `first_task`, `never` | `PROFILE.md` body |
+| `soul` | `PROFILE.md` body, and a `Standing identity:` agent memory |
+| `sources` | `PROFILE.md` body, and an `Inputs and sources:` agent memory |
+| `why`, `tagline`, `first_task`, `never` | `PROFILE.md` body |
 | `skills` | one `SKILL.md` each, plus metadata |
 | `routine` | `routines[]` when a routine file exists, plus metadata |
 | `id`, `name`, `title`, `category`, `version`, `status`, `featured`, `official_use_case`, `autonomy`, `team_role`, `tags`, `share_safe`, `plugins`, `docs` | metadata block in `INSTRUCTIONS.md`, and `PROFILE.md` body where it renders |
 | `example_first_run` | `## Example first run` in `INSTRUCTIONS.md` |
 
-Only two of these carriers are read automatically:
+Three of these carriers are read automatically:
 
 1. `description` goes into the prompt on every turn. This is why the rules the agent
    needs before anything else are duplicated there: job, deliverable, never, ask
    first, how it works, handoffs, no-data.
-2. `imported/INSTRUCTIONS.md` is a plain file. The agent reads it because the
+2. `memories` go into the prompt as essential context. Two per agent: its standing
+   identity from `soul`, and where its inputs live from `sources`.
+3. `imported/INSTRUCTIONS.md` is a plain file. The agent reads it because the
    description tells it to, not because OpenBot loads it.
 
 The metadata block and the example are not rules. They are context the agent can
@@ -397,8 +403,10 @@ OPENBOT_REPO=/path/to/openbot bun scripts/verify-openbot-imports.mjs
 The script runs every ZIP through OpenBot's own readers: `readArchiveEffect`,
 `decodeImportManifest`, `inspectArchive`, `readSkillEffect`. It fails on a bad
 manifest, a bad skill frontmatter, an unsafe path, a missing `INSTRUCTIONS.md`, or
-a skill whose slug does not match. Team ZIPs get two extra checks: every channel
-member must be an agent in the same archive, and the lead must be a member.
+a skill whose slug does not match. Every agent must also carry at least one memory
+under the 500-character cap. Team ZIPs get three extra checks: every channel member
+must be an agent in the same archive, the lead must be a member, and the channel
+instruction must carry the member boundaries.
 
 `npm test` also rebuilds every ZIP into a temp folder and compares it byte for byte
 with the committed ones. That check needs no bun and no OpenBot checkout, so CI
@@ -421,6 +429,7 @@ fails on a stale ZIP with `win-loss.zip is stale. Run npm run openbot-imports`.
 | `has no routines/<id>/routine.yaml` | `template.yaml` declares a routine with no source file | add the routine file, or remove the `routine` block |
 | `longer than the 2000-character limit` | agent description or team instruction exceeds OpenBot's cap | shorten the template text; the build will not drop it silently |
 | `longer than the 1024-character limit` | skill `when_to_use` exceeds OpenBot's skill description cap | shorten `when_to_use` |
+| `longer than the 500-character limit` | a generated memory exceeds OpenBot's per-memory cap | shorten `soul` or `sources` |
 | `lead ... is not in bots` | team lead is not in its own member list | add the lead to `bots` |
 | `more than max_bots` | `bots` is longer than `max_bots` | raise `max_bots`, or drop a member |
 | `handoffs point at bots with no template` | a `handoffs[].to` id is not a template | fix the id, or add the template |
@@ -438,6 +447,10 @@ Never edit a ZIP by hand. Edit the YAML and rebuild.
   rule is never dropped silently.
 - A skill description is capped at 1024 characters. The longest is 180. The build
   fails on overflow for the same reason.
+- An agent memory is capped at 500 characters. The longest generated memory is 312.
+  The build fails on overflow, so OpenBot never drops one with a warning.
+- Channel memories stay empty. The channel instruction already carries the team
+  why, lead, members, member boundaries, plugins, and size.
 - The long profile is not in the prompt unless you paste it. The description points
   the agent at `imported/INSTRUCTIONS.md`, and that pointer is a nudge, not a
   guarantee.

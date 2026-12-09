@@ -44,15 +44,15 @@ OpenBot channel with a lead, so it imports in one step.
 
 | ZIP | Team | Lead | Agents | Size |
 | --- | --- | --- | --- | --- |
-| `teams/eng.zip` | Eng | `pr-reviewer` | 3 | 12 KB |
+| `teams/eng.zip` | Eng | `pr-reviewer` | 3 | 13 KB |
 | `teams/loop.zip` | Loop | `evidence-packager` | 4 | 17 KB |
-| `teams/marketing.zip` | Marketing | `competitor-watch` | 3 | 13 KB |
-| `teams/meta.zip` | Meta | `installer` | 4 | 16 KB |
+| `teams/marketing.zip` | Marketing | `competitor-watch` | 3 | 14 KB |
+| `teams/meta.zip` | Meta | `installer` | 4 | 17 KB |
 | `teams/ops.zip` | Ops | `chief-of-staff` | 3 | 13 KB |
 | `teams/personal.zip` | Personal | `inbox-triage` | 3 | 13 KB |
 | `teams/product.zip` | Product | `product-performance` | 3 | 13 KB |
 | `teams/research.zip` | Research | `research-desk` | 3 | 12 KB |
-| `teams/sales.zip` | Sales | `sales-outbound` | 3 | 14 KB |
+| `teams/sales.zip` | Sales | `sales-outbound` | 3 | 15 KB |
 | `teams/success.zip` | Success | `account-health` | 3 | 13 KB |
 
 Import either the team ZIP or the member ZIPs, not both. Import does not
@@ -62,22 +62,22 @@ deduplicate agents by name, so doing both makes two copies of each agent.
 
 | ZIP | Agent | Category | Skills | Routine | Size |
 | --- | --- | --- | --- | --- | --- |
-| `social-queue.zip` | Social Queue | creator | 1 | none | 4 KB |
-| `thread-scout.zip` | Thread Scout | creator | 1 | none | 4 KB |
-| `bug-reproduction.zip` | Bug Reproduction | engineering | 1 | none | 4 KB |
+| `social-queue.zip` | Social Queue | creator | 1 | none | 5 KB |
+| `thread-scout.zip` | Thread Scout | creator | 1 | none | 5 KB |
+| `bug-reproduction.zip` | Bug Reproduction | engineering | 1 | none | 5 KB |
 | `changelog.zip` | Changelog | engineering | 1 | none | 4 KB |
 | `ci-sweeper.zip` | CI Sweeper | engineering | 1 | weekdays 09:00 | 5 KB |
 | `docs-drift.zip` | Docs Drift | engineering | 1 | none | 4 KB |
 | `issue-drafter.zip` | Issue Drafter | engineering | 1 | none | 4 KB |
 | `pr-reviewer.zip` | PR Reviewer | engineering | 1 | none | 4 KB |
 | `query-helper.zip` | Query Helper | engineering | 1 | none | 5 KB |
-| `repo-hardener.zip` | Repo Hardener | engineering | 1 | none | 4 KB |
+| `repo-hardener.zip` | Repo Hardener | engineering | 1 | none | 5 KB |
 | `saas-finance.zip` | SaaS Finance | finance | 1 | monday 10:00 | 5 KB |
 | `security-questionnaire.zip` | Security Questionnaire | legal | 1 | none | 4 KB |
 | `aeo-watch.zip` | AEO Watch | marketing | 1 | monday 09:00 | 5 KB |
 | `brand-watch.zip` | Brand Watch | marketing | 1 | weekdays 08:30 | 5 KB |
 | `competitor-watch.zip` | Competitor Watch | marketing | 1 | monday 09:00 | 5 KB |
-| `content-remix.zip` | Content Remix | marketing | 1 | none | 4 KB |
+| `content-remix.zip` | Content Remix | marketing | 1 | none | 5 KB |
 | `newsletter-desk.zip` | Newsletter Desk | marketing | 1 | thursday 10:00 | 5 KB |
 | `paid-media.zip` | Paid Media | marketing | 1 | weekdays 17:00 | 5 KB |
 | `foundry.zip` | Foundry | meta | 1 | none | 5 KB |
@@ -85,29 +85,29 @@ deduplicate agents by name, so doing both makes two copies of each agent.
 | `installer.zip` | Setup | meta | 1 | none | 4 KB |
 | `roster.zip` | Roster Coach | meta | 1 | none | 5 KB |
 | `router.zip` | Fleet Router | meta | 1 | none | 4 KB |
-| `sanitizer.zip` | Share Sanitizer | meta | 1 | none | 4 KB |
+| `sanitizer.zip` | Share Sanitizer | meta | 1 | none | 5 KB |
 | `chief-of-staff.zip` | Chief of Staff | ops | 1 | weekdays 08:00 | 5 KB |
 | `cloud-spend.zip` | Cloud Spend | ops | 1 | tuesday 09:00 | 5 KB |
 | `expense-manager.zip` | Expense Manager | ops | 1 | monday 09:00 | 5 KB |
 | `incident-desk.zip` | Incident Desk | ops | 1 | none | 5 KB |
 | `new-hire-ramp.zip` | New Hire Ramp | ops | 1 | none | 4 KB |
 | `vendor-inbox.zip` | Vendor Inbox | ops | 1 | monday 09:30 | 5 KB |
-| `calendar-defender.zip` | Calendar Defender | personal | 1 | none | 4 KB |
+| `calendar-defender.zip` | Calendar Defender | personal | 1 | none | 5 KB |
 | `inbox-triage.zip` | Inbox Triage | personal | 1 | weekdays 08:30 | 5 KB |
-| `subscription-audit.zip` | Subscription Audit | personal | 1 | none | 4 KB |
-| `travel-desk.zip` | Travel Desk | personal | 1 | none | 4 KB |
-| `evidence-packager.zip` | Evidence Packager | product | 1 | none | 4 KB |
+| `subscription-audit.zip` | Subscription Audit | personal | 1 | none | 5 KB |
+| `travel-desk.zip` | Travel Desk | personal | 1 | none | 5 KB |
+| `evidence-packager.zip` | Evidence Packager | product | 1 | none | 5 KB |
 | `feature-ask-collator.zip` | Feature Ask Collator | product | 1 | none | 4 KB |
 | `launch-coordinator.zip` | Launch Coordinator | product | 1 | none | 4 KB |
 | `product-performance.zip` | Product Performance | product | 1 | weekdays 09:00 | 5 KB |
 | `cited-brief.zip` | Cited Brief | research | 1 | none | 4 KB |
 | `research-desk.zip` | Research Desk | research | 1 | none | 4 KB |
 | `source-interrogator.zip` | Source Interrogator | research | 1 | none | 5 KB |
-| `call-followup.zip` | Call Follow-up | sales | 2 | none | 5 KB |
+| `call-followup.zip` | Call Follow-up | sales | 2 | none | 6 KB |
 | `meeting-prep.zip` | Meeting Prep | sales | 1 | weekdays 07:30 | 5 KB |
 | `sales-outbound.zip` | Outbound | sales | 1 | weekdays 18:00 | 5 KB |
 | `talent-scout.zip` | Talent Scout | sales | 1 | none | 5 KB |
 | `win-loss.zip` | Win Loss | sales | 1 | none | 5 KB |
 | `account-health.zip` | Account Health | support | 1 | monday 08:30 | 5 KB |
 | `promise-log.zip` | Promise Log | support | 1 | none | 4 KB |
-| `support-replies.zip` | Support Replies | support | 1 | none | 4 KB |
+| `support-replies.zip` | Support Replies | support | 1 | none | 5 KB |

@@ -25,6 +25,7 @@ const SKILL_DESCRIPTION_MAX = 1024;
 const AGENT_DESCRIPTION_MAX = 2000;
 const AGENT_NAME_MAX = 80;
 const AGENT_TITLE_MAX = 120;
+const AGENT_MEMORY_TEXT_MAX = 500;
 const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
 function readYaml(file) {
@@ -173,6 +174,19 @@ function routineEntry(routine, id, timezoneNote) {
     timezone: null,
     schedule: routineSchedule(routine.cadence, id),
   };
+}
+
+function agentMemories(template) {
+  const memories = [];
+  const soul = flatten(template.soul);
+  if (soul) memories.push(`Standing identity: ${soul}`);
+  const sources = (template.sources ?? []).map(flatten).filter(Boolean);
+  if (sources.length) memories.push(`Inputs and sources: ${sources.join("; ")}`);
+  for (const text of memories) {
+    if (text.length > AGENT_MEMORY_TEXT_MAX)
+      throw new Error(`${template.id}: memory text is longer than the ${AGENT_MEMORY_TEXT_MAX}-character limit`);
+  }
+  return memories;
 }
 
 function agentDescription(template, nameOf) {
@@ -484,7 +498,7 @@ function agentParts(template, dir) {
       skills,
       files: `agents/${id}/files`,
       routines,
-      memories: [],
+      memories: agentMemories(template),
     },
   };
 }
@@ -546,6 +560,14 @@ for (const file of walkYaml(path.join(ROOT, "teams"), "team.yaml").sort()) {
 
   const plugins = (team.plugins ?? []).map(flatten);
   const memberLine = memberIds.map((id) => `${nameOf(id)} (bot ${id})`).join("; ");
+  const boundaries = memberIds
+    .map((id) => {
+      const member = templatesById.get(id);
+      const never = (member?.approval_never ?? []).map(flatten);
+      return never.length ? `${member.name} (bot ${id}) never ${never.join(", ")}` : "";
+    })
+    .filter(Boolean)
+    .join("; ");
   const channelTitle = flatten(team.why);
   if (channelTitle.length > AGENT_TITLE_MAX)
     throw new Error(`${team.id}: why is longer than the ${AGENT_TITLE_MAX}-character channel title limit`);
@@ -558,6 +580,7 @@ for (const file of walkYaml(path.join(ROOT, "teams"), "team.yaml").sort()) {
         flatten(team.group_kickoff),
         `Autonomy ${team.autonomy ?? "L1"}. Draft only. The lead reports; members do not send, post, pay, merge, or publish.`,
         `Lead: ${nameOf(team.lead)} (bot ${team.lead}). Members: ${memberLine}.`,
+        boundaries ? `Member boundaries: ${boundaries}. Read a member's description before delegating.` : "",
         `Why this team: ${flatten(team.why)}`,
         plugins.length ? `Connect first: ${plugins.join(", ")}. The ZIP carries no plugin connections.` : "",
         `Size: ${memberIds.length} agents of ${team.max_bots ?? memberIds.length}. Do not add a bot beyond the cap without asking.`,
