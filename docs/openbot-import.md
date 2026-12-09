@@ -423,6 +423,8 @@ fails on a stale ZIP with `win-loss.zip is stale. Run npm run openbot-imports`.
 | `longer than the 1024-character limit` | skill `when_to_use` exceeds OpenBot's skill description cap | shorten `when_to_use` |
 | `lead ... is not in bots` | team lead is not in its own member list | add the lead to `bots` |
 | `more than max_bots` | `bots` is longer than `max_bots` | raise `max_bots`, or drop a member |
+| `handoffs point at bots with no template` | a `handoffs[].to` id is not a template | fix the id, or add the template |
+| `why is longer than the 120-character channel title limit` | `team.why` becomes the channel title and is too long | shorten `why`; the build will not slice it |
 
 A template that declares a routine with no matching `routine.yaml` stops the build.
 Add the routine file, or remove the `routine` block from `template.yaml`.

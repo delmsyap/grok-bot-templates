@@ -412,6 +412,10 @@ for (const file of templateFiles) {
   templatesById.set(template.id, template);
 }
 const nameOf = (id) => templatesById.get(id)?.name ?? id;
+for (const template of templatesById.values()) {
+  const missing = (template.handoffs ?? []).map((handoff) => handoff.to).filter((id) => !templatesById.has(id));
+  if (missing.length) throw new Error(`${template.id}: handoffs point at bots with no template: ${missing.join(", ")}`);
+}
 
 const routineSources = new Map();
 for (const file of walkYaml(path.join(ROOT, "routines"), "routine.yaml")) {
@@ -542,10 +546,13 @@ for (const file of walkYaml(path.join(ROOT, "teams"), "team.yaml").sort()) {
 
   const plugins = (team.plugins ?? []).map(flatten);
   const memberLine = memberIds.map((id) => `${nameOf(id)} (bot ${id})`).join("; ");
+  const channelTitle = flatten(team.why);
+  if (channelTitle.length > AGENT_TITLE_MAX)
+    throw new Error(`${team.id}: why is longer than the ${AGENT_TITLE_MAX}-character channel title limit`);
   const channel = {
     key: team.id,
     name: team.name,
-    title: flatten(team.why).slice(0, AGENT_TITLE_MAX),
+    title: channelTitle,
     instructions: fit(
       [
         flatten(team.group_kickoff),

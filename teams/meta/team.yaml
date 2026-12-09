@@ -8,7 +8,7 @@ bots:
   - foundry
 why: >
   Standing up a catalog team, cutting a bloated fleet, routing work,
-  and minting the next contract are four jobs, not one Setup dump.
+  and minting the next contract are four jobs, not one.
 group_kickoff: >
   @Setup install the named starter team from the catalog. @Roster Coach
   cut anything that is not earning its slot. @Fleet Router assign

@@ -7,7 +7,7 @@ bots:
   - changelog
   - evidence-packager
 why: >
-  Inner-loop coding agents still need an outer evidence/verdict loop
+  Inner-loop coding agents need an outer evidence/verdict loop
   before anyone merges, tags, or writes the ship rationale.
 group_kickoff: >
   @CI Sweeper list failing checks without rerunning until green.

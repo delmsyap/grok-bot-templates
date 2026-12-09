@@ -7,7 +7,7 @@ bots:
   - newsletter-desk
 why: >
   Competitor noise, channel variants, and the weekly issue get mixed
-  until someone diffs, remixes, and still does not publish.
+  until someone diffs, remixes, and does not publish.
 group_kickoff: >
   @Competitor Watch diff the named set since last snapshot and stay
   quiet on unchanged pages. @Content Remix turn the accepted brief
