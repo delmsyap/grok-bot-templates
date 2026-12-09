@@ -32,7 +32,6 @@ fresh import.
 Every routine imports with `active: false`. Turn one on only after two report-only
 runs look right. Check the agent timezone first.
 
-
 ## Skill names
 
 `SKILL.md` carries the display name (`Review PR Risk`). OpenBot derives the slug

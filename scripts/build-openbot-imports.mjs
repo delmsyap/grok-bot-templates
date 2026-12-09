@@ -48,18 +48,24 @@ function flatten(text) {
     .trim();
 }
 
-function fit(parts, limit) {
+function fit(parts, limit, label) {
   const kept = [];
   let length = 0;
   for (const part of parts) {
     const text = part.trim();
     if (!text) continue;
     const cost = length === 0 ? text.length : text.length + 2;
-    if (length + cost > limit) break;
+    if (length + cost > limit) {
+      // With a label, overflow is a build failure. Dropping a rule silently is
+      // how a template field stops reaching the agent without anyone noticing.
+      if (label) throw new Error(`${label}: the carried text is longer than the ${limit}-character limit`);
+      break;
+    }
     kept.push(text);
     length += cost;
   }
   if (kept.length) return kept.join("\n\n");
+  if (label) throw new Error(`${label}: the first carried part is longer than the ${limit}-character limit`);
   return parts[0].trim().slice(0, limit).replace(/\s+\S*$/u, "");
 }
 
@@ -72,7 +78,9 @@ function stripFrontmatter(text) {
 }
 
 function skillMarkdown(skill, id) {
-  const description = flatten(skill.when_to_use).slice(0, SKILL_DESCRIPTION_MAX);
+  const description = flatten(skill.when_to_use);
+  if (description.length > SKILL_DESCRIPTION_MAX)
+    throw new Error(`${id}: when_to_use is longer than the ${SKILL_DESCRIPTION_MAX}-character skill description limit`);
   const list = (values, marker) =>
     values.map((value) => `${marker}${flatten(value)}`).join("\n");
   const steps = (skill.sequence ?? []).map((step, index) => `${index + 1}. ${flatten(step)}`).join("\n");
@@ -139,8 +147,11 @@ const ROUTINE_CARRY = {
   ],
 };
 const ROUTINE_CARRIED_KEYS = new Set(Object.values(ROUTINE_CARRY).flat());
+// template.yaml holds a routine block too. Guard its nested keys the same way,
+// so a new key there cannot stop at the repo without a carrier.
+const TEMPLATE_ROUTINE_CARRIED_KEYS = ["id", "cadence", "skill", "timezone_note"];
 
-function routineEntry(routine, id) {
+function routineEntry(routine, id, timezoneNote) {
   const unknown = Object.keys(routine).filter((key) => !ROUTINE_CARRIED_KEYS.has(key));
   if (unknown.length) throw new Error(`${id}: routine.yaml fields the ZIP does not carry: ${unknown.join(", ")}`);
   const instruction = [
@@ -151,6 +162,7 @@ function routineEntry(routine, id) {
     routine.approval_boundary ? `Approval boundary: ${flatten(routine.approval_boundary)}` : "",
     routine.missing_source ? `If a source is missing: ${flatten(routine.missing_source)}` : "",
     routine.test_first ? "Before you enable it, run it once with Test run and read the output." : "",
+    timezoneNote ? `Timezone: ${flatten(timezoneNote)}` : "",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -181,7 +193,7 @@ function agentDescription(template, nameOf) {
   if (handoffs.length) parts.push(`Hand off: ${handoffs.join("; ")}.`);
   parts.push("Before the first task, read imported/INSTRUCTIONS.md in your workspace. It holds the full profile.");
   if (template.no_data) parts.push(`If data is missing: ${flatten(template.no_data)}`);
-  return fit(parts, AGENT_DESCRIPTION_MAX);
+  return fit(parts, AGENT_DESCRIPTION_MAX, template.id);
 }
 
 // Every key a template.yaml can hold, and where the ZIP carries it. The build
@@ -385,12 +397,18 @@ const exportedAt = process.env.SOURCE_DATE_EPOCH
 
 const templateFiles = walkYaml(path.join(ROOT, "templates"), "template.yaml").sort();
 const built = [];
-const skippedRoutines = [];
 const templatesById = new Map();
 for (const file of templateFiles) {
   const template = readYaml(file);
   const unknown = Object.keys(template).filter((key) => !CARRIED_KEYS.has(key));
   if (unknown.length) throw new Error(`${template.id}: template.yaml fields the ZIP does not carry: ${unknown.join(", ")}`);
+  if (template.routine) {
+    const routineUnknown = Object.keys(template.routine).filter(
+      (key) => !TEMPLATE_ROUTINE_CARRIED_KEYS.includes(key),
+    );
+    if (routineUnknown.length)
+      throw new Error(`${template.id}: template.routine fields the ZIP does not carry: ${routineUnknown.join(", ")}`);
+  }
   templatesById.set(template.id, template);
 }
 const nameOf = (id) => templatesById.get(id)?.name ?? id;
@@ -436,14 +454,11 @@ function agentParts(template, dir) {
   const routines = [];
   if (template.routine) {
     const source = routineForAgent(template);
-    if (source) routines.push(routineEntry(source.routine, source.id));
-    else
-      skippedRoutines.push({
-        id,
-        routine: template.routine.id,
-        cadence: template.routine.cadence,
-        skill: template.routine.skill,
-      });
+    if (!source)
+      throw new Error(
+        `${id}: routine ${template.routine.id} has no routines/${template.routine.id}/routine.yaml and no routine.yaml owns this bot`,
+      );
+    routines.push(routineEntry(source.routine, source.id, template.routine.timezone_note));
   }
 
   return {
@@ -541,6 +556,7 @@ for (const file of walkYaml(path.join(ROOT, "teams"), "team.yaml").sort()) {
         `Size: ${memberIds.length} agents of ${team.max_bots ?? memberIds.length}. Do not add a bot beyond the cap without asking.`,
       ],
       AGENT_DESCRIPTION_MAX,
+      team.id,
     ),
     members: memberIds,
     lead: team.lead,
@@ -570,9 +586,6 @@ const rows = built.map(
     `| \`${entry.id}.zip\` | ${entry.name} | ${entry.category} | ${entry.skills} | ${routineLabel(
       entry,
     )} | ${Math.round(entry.bytes / 1024)} KB |`,
-);
-const manual = skippedRoutines.map(
-  (entry) => `- \`${entry.id}\`: no \`routines/${entry.routine}/routine.yaml\`. Declared as \`${entry.cadence}\` running \`${entry.skill}\`. Build the routine by hand.`,
 );
 const readme = `# OpenBot import ZIPs
 
@@ -608,19 +621,6 @@ fresh import.
 Every routine imports with \`active: false\`. Turn one on only after two report-only
 runs look right. Check the agent timezone first.
 
-${
-  manual.length
-    ? `## Declared routine, no source file
-
-These templates name a routine in \`template.yaml\` but have no \`routines/<id>/routine.yaml\`,
-so the ZIP carries no routine. ${
-        skippedRoutines.length
-      } of ${built.length} templates are in this state.
-
-${manual.join("\n")}
-`
-    : ""
-}
 ## Skill names
 
 \`SKILL.md\` carries the display name (\`Review PR Risk\`). OpenBot derives the slug
@@ -655,5 +655,3 @@ fs.writeFileSync(path.join(OUT, "README.md"), readme);
 
 console.log(`built ${built.length} agent ZIPs in imports/openbot/`);
 console.log(`built ${teamsBuilt.length} team ZIPs in imports/openbot/teams/`);
-if (skippedRoutines.length)
-  console.log(`${skippedRoutines.length} templates declare a routine with no routine.yaml, so no routine was added.`);

@@ -29,7 +29,7 @@ the manifest.
 | Profile body | yes, as `imported/INSTRUCTIONS.md` | a file in the agent workspace |
 | Routine | yes, for 16 templates, `active: false` | paused routine |
 | Instructions editor | no field exists | empty until you paste the profile body |
-| Avatar image | no | generated default avatar |
+| Avatar image | no image in these ZIPs (the format accepts an `avatar` path) | generated default avatar |
 | Plugins and connectors | no | connect them yourself |
 | Teams and channels | yes, as `teams/<id>.zip` | a channel with a lead and members |
 
@@ -189,6 +189,7 @@ A routine file is not just a schedule. All 11 fields reach the routine instructi
 | `approval_boundary` | `Approval boundary: ...` |
 | `missing_source` | `If a source is missing: ...` |
 | `test_first` | `Before you enable it, run it once with Test run...` |
+| `routine.timezone_note` (from `template.yaml`) | `Timezone: ...` line in the instruction |
 
 The longest routine instruction is 994 characters, under OpenBot's 100,000 limit.
 
@@ -416,20 +417,25 @@ fails on a stale ZIP with `win-loss.zip is stale. Run npm run openbot-imports`.
 | `team.yaml fields the ZIP does not carry` | a team field has no carrier in the build | add it to `TEAM_CARRY` and write it into the channel |
 | `template.yaml fields the ZIP does not carry` | a template field has no carrier in the build | add it to `CARRY` and write it into the description or the appendix |
 | `routine.yaml fields the ZIP does not carry` | a routine field has no carrier in the build | add it to `ROUTINE_CARRY` and write it into the instruction |
+| `template.routine fields the ZIP does not carry` | a key inside the template's `routine` block has no carrier | add it to `TEMPLATE_ROUTINE_CARRIED_KEYS` and write it into the instruction |
+| `has no routines/<id>/routine.yaml` | `template.yaml` declares a routine with no source file | add the routine file, or remove the `routine` block |
+| `longer than the 2000-character limit` | agent description or team instruction exceeds OpenBot's cap | shorten the template text; the build will not drop it silently |
+| `longer than the 1024-character limit` | skill `when_to_use` exceeds OpenBot's skill description cap | shorten `when_to_use` |
 | `lead ... is not in bots` | team lead is not in its own member list | add the lead to `bots` |
 | `more than max_bots` | `bots` is longer than `max_bots` | raise `max_bots`, or drop a member |
 
-A template that declares a routine with no matching `routine.yaml` does not stop
-the build. The script skips that routine, counts it, and lists it in the generated
-`README.md`. The current count is 9.
+A template that declares a routine with no matching `routine.yaml` stops the build.
+Add the routine file, or remove the `routine` block from `template.yaml`.
 
 Never edit a ZIP by hand. Edit the YAML and rebuild.
 
 ## Known limits
 
 - An agent description is capped at 2000 characters. The generated descriptions run
-  from 1155 to 1666 characters, so no rule is cut today. The no-data line is dropped
-  first when a template outgrows the cap.
+  from 1155 to 1666 characters. The build fails if one grows past the cap, so a
+  rule is never dropped silently.
+- A skill description is capped at 1024 characters. The longest is 180. The build
+  fails on overflow for the same reason.
 - The long profile is not in the prompt unless you paste it. The description points
   the agent at `imported/INSTRUCTIONS.md`, and that pointer is a nudge, not a
   guarantee.
