@@ -445,4 +445,5 @@ Never edit a ZIP by hand. Edit the YAML and rebuild.
 - Import does not deduplicate agents by name. A team ZIP and the matching single
   ZIPs both import, which makes duplicates.
 - Team ZIPs carry no channel routines and no plugin connections.
-- Routines import paused, with no timezone, so the server clock decides.
+- Routines import paused and take the server timezone at import time. Recheck the
+  timezone after moving the server or changing the clock.
