@@ -155,6 +155,24 @@ Seven templates get their routine from the ZIP. The ZIP routine files live in
 `routines/`: `sales-outbound`, `ci-sweeper`, `chief-of-staff`, `inbox-triage`,
 `account-health`, `competitor-watch`, `expense-manager`. All arrive paused.
 
+A routine file is not just a schedule. All 11 fields reach the routine instruction:
+
+| `routine.yaml` field | Carrier |
+| --- | --- |
+| `id` | matching key between `template.yaml` and `routines/` |
+| `name` | routine name |
+| `owner` | decides which agent gets the routine when `id` does not match |
+| `cadence` | schedule (`weekdays HH:MM`, `<Day> HH:MM`) |
+| `prompt` | first paragraph of the instruction |
+| `skill` | `Skill: <id>.` in the instruction |
+| `input_source` | `Inputs: ...` |
+| `expected_result` | `Expected result: ...` |
+| `approval_boundary` | `Approval boundary: ...` |
+| `missing_source` | `If a source is missing: ...` |
+| `test_first` | `Before you enable it, run it once with Test run...` |
+
+The longest routine instruction is 994 characters, under OpenBot's 100,000 limit.
+
 One more routine file, `weekly-changelog`, is not used. The `changelog` template
 does not declare a routine.
 
@@ -334,7 +352,7 @@ team ZIPs, and `README.md`. Nothing outside `imports/openbot/` is touched.
 | `templates/<category>/<id>/template.yaml` | `name`, `title`, `description`, routine schedule |
 | `templates/<category>/<id>/PROFILE.md` | `agents/<id>/files/INSTRUCTIONS.md`: profile body, metadata block, example first run |
 | `skills/<skill-id>/skill.yaml` | `agents/<id>/skills/<skill-id>/SKILL.md` |
-| `routines/<routine-id>/routine.yaml` | `routines[]` in the manifest |
+| `routines/<routine-id>/routine.yaml` | `routines[]` in the manifest: name, schedule, and an instruction built from `prompt`, `skill`, inputs, expected result, approval boundary, missing source, and test-first |
 | `teams/<team-id>/team.yaml` | `teams/<id>.zip`: member agents plus one `channels[]` entry || nothing else | `openbot-import.json` |
 
 The ZIP `SKILL.md` is generated from `skill.yaml`, not copied from the repo's
@@ -360,9 +378,9 @@ A team change needs only `npm run openbot-imports` too. The team ZIP reads
 `team.yaml` and rebuilds its member agents from the current YAML, so a team always
 carries the latest agent profiles.
 
-The manifest `exportedAt` comes from the last commit, not the clock, so a rebuild
-with no YAML change leaves every ZIP byte-identical. Set `SOURCE_DATE_EPOCH` to
-override it.
+The manifest `exportedAt` is `null` unless `SOURCE_DATE_EPOCH` is set. A clock value
+would make every rebuild differ and would break the byte-for-byte drift check,
+because a ZIP is built before the commit that contains it.
 
 ### Verify the output
 
@@ -383,6 +401,10 @@ manifest, a bad skill frontmatter, an unsafe path, a missing `INSTRUCTIONS.md`, 
 a skill whose slug does not match. Team ZIPs get two extra checks: every channel
 member must be an agent in the same archive, and the lead must be a member.
 
+`npm test` also rebuilds every ZIP into a temp folder and compares it byte for byte
+with the committed ones. That check needs no bun and no OpenBot checkout, so CI
+fails on a stale ZIP with `win-loss.zip is stale. Run npm run openbot-imports`.
+
 ### When the build stops with an error
 
 | Error | Cause | Fix |
@@ -395,6 +417,7 @@ member must be an agent in the same archive, and the lead must be a member.
 | `bots with no template` | `team.yaml` names an agent that has no `template.yaml` | fix the id, or add the template |
 | `team.yaml fields the ZIP does not carry` | a team field has no carrier in the build | add it to `TEAM_CARRY` and write it into the channel |
 | `template.yaml fields the ZIP does not carry` | a template field has no carrier in the build | add it to `CARRY` and write it into the description or the appendix |
+| `routine.yaml fields the ZIP does not carry` | a routine field has no carrier in the build | add it to `ROUTINE_CARRY` and write it into the instruction |
 | `lead ... is not in bots` | team lead is not in its own member list | add the lead to `bots` |
 | `more than max_bots` | `bots` is longer than `max_bots` | raise `max_bots`, or drop a member |
 

@@ -9,14 +9,15 @@
 //
 // Run: npm run openbot-imports
 
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { parse as parseYaml } from "yaml";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const OUT = path.join(ROOT, "imports", "openbot");
+const OUT = process.env.OPENBOT_OUT
+  ? path.resolve(process.env.OPENBOT_OUT)
+  : path.join(ROOT, "imports", "openbot");
 const MANIFEST_NAME = "openbot-import.json";
 const EXPORT_FORMAT = "openbot-agent-import";
 const EXPORT_APP = "grok-bot-templates";
@@ -125,12 +126,31 @@ function routineSchedule(cadence, id) {
   return { kind: "weekly", weekday, time };
 }
 
+const ROUTINE_CARRY = {
+  entry: ["id", "name", "owner", "cadence"],
+  instruction: [
+    "prompt",
+    "skill",
+    "input_source",
+    "expected_result",
+    "approval_boundary",
+    "missing_source",
+    "test_first",
+  ],
+};
+const ROUTINE_CARRIED_KEYS = new Set(Object.values(ROUTINE_CARRY).flat());
+
 function routineEntry(routine, id) {
+  const unknown = Object.keys(routine).filter((key) => !ROUTINE_CARRIED_KEYS.has(key));
+  if (unknown.length) throw new Error(`${id}: routine.yaml fields the ZIP does not carry: ${unknown.join(", ")}`);
   const instruction = [
     flatten(routine.prompt),
-    `Expected result: ${flatten(routine.expected_result)}`,
-    `Approval boundary: ${flatten(routine.approval_boundary)}`,
-    `If a source is missing: ${flatten(routine.missing_source)}`,
+    routine.skill ? `Skill: ${flatten(routine.skill)}.` : "",
+    routine.input_source ? `Inputs: ${flatten(routine.input_source)}` : "",
+    routine.expected_result ? `Expected result: ${flatten(routine.expected_result)}` : "",
+    routine.approval_boundary ? `Approval boundary: ${flatten(routine.approval_boundary)}` : "",
+    routine.missing_source ? `If a source is missing: ${flatten(routine.missing_source)}` : "",
+    routine.test_first ? "Before you enable it, run it once with Test run and read the output." : "",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -356,22 +376,12 @@ function zipFiles(files) {
 
 // --- Build
 
-// A stable timestamp keeps rebuilds byte-identical, so a rebuild with no YAML
-// change leaves the ZIPs and their git status alone.
-function exportedTime() {
-  if (process.env.SOURCE_DATE_EPOCH) return new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000).toISOString();
-  const head = execFileSync("git", ["log", "-1", "--format=%cI"], { cwd: ROOT, encoding: "utf8" }).trim();
-  const parsed = Date.parse(head);
-  return Number.isNaN(parsed) ? null : new Date(parsed).toISOString();
-}
-
-const exportedAt = (() => {
-  try {
-    return exportedTime();
-  } catch {
-    return null;
-  }
-})();
+// exportedAt is null unless the caller sets SOURCE_DATE_EPOCH. A clock value here
+// would make every rebuild differ and would break the byte-for-byte drift test,
+// because the committed ZIPs are built before the commit that contains them.
+const exportedAt = process.env.SOURCE_DATE_EPOCH
+  ? new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000).toISOString()
+  : null;
 
 const templateFiles = walkYaml(path.join(ROOT, "templates"), "template.yaml").sort();
 const built = [];

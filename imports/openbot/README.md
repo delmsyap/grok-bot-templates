@@ -79,7 +79,7 @@ deduplicate agents by name, so doing both makes two copies of each agent.
 | --- | --- | --- | --- | --- | --- |
 | `social-queue.zip` | Social Queue | creator | 1 | none | 4 KB |
 | `thread-scout.zip` | Thread Scout | creator | 1 | none | 4 KB |
-| `bug-reproduction.zip` | Bug Reproduction | engineering | 1 | none | 5 KB |
+| `bug-reproduction.zip` | Bug Reproduction | engineering | 1 | none | 4 KB |
 | `changelog.zip` | Changelog | engineering | 1 | none | 4 KB |
 | `ci-sweeper.zip` | CI Sweeper | engineering | 1 | weekdays 09:00 | 5 KB |
 | `docs-drift.zip` | Docs Drift | engineering | 1 | none | 4 KB |
@@ -87,12 +87,12 @@ deduplicate agents by name, so doing both makes two copies of each agent.
 | `pr-reviewer.zip` | PR Reviewer | engineering | 1 | none | 4 KB |
 | `query-helper.zip` | Query Helper | engineering | 1 | none | 5 KB |
 | `repo-hardener.zip` | Repo Hardener | engineering | 1 | none | 4 KB |
-| `saas-finance.zip` | SaaS Finance | finance | 1 | manual | 5 KB |
+| `saas-finance.zip` | SaaS Finance | finance | 1 | manual | 4 KB |
 | `security-questionnaire.zip` | Security Questionnaire | legal | 1 | none | 4 KB |
 | `aeo-watch.zip` | AEO Watch | marketing | 1 | manual | 5 KB |
 | `brand-watch.zip` | Brand Watch | marketing | 1 | manual | 5 KB |
 | `competitor-watch.zip` | Competitor Watch | marketing | 1 | monday 09:00 | 5 KB |
-| `content-remix.zip` | Content Remix | marketing | 1 | none | 5 KB |
+| `content-remix.zip` | Content Remix | marketing | 1 | none | 4 KB |
 | `newsletter-desk.zip` | Newsletter Desk | marketing | 1 | manual | 5 KB |
 | `paid-media.zip` | Paid Media | marketing | 1 | manual | 5 KB |
 | `foundry.zip` | Foundry | meta | 1 | none | 5 KB |

@@ -69,6 +69,7 @@ npx --yes github:cobusgreyling/grok-bot-templates init --team eng --out ./eng-bo
 |---------|--------|
 | **I have Grok Bot open** | Paste [START.md](https://raw.githubusercontent.com/cobusgreyling/grok-bot-templates/main/START.md) |
 | **I want a team** | Tap Eng / Ops / Sales in Setup · [teams/](./teams/) |
+| **I want one in OpenBot** | [imports/openbot/](./imports/openbot/) · [import guide](./docs/openbot-import.md) |
 | **I want to write a Bot** | `npx --yes github:cobusgreyling/grok-bot-templates new my-job --category ops` · [authoring](./docs/authoring.md) |
 | **I want to convert one** | [convert/](./convert/) |
 | **I want to share one** | [sanitizer](./templates/meta/sanitizer/) · [sharing](./docs/sharing.md) |
