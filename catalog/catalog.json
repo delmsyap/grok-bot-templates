@@ -7,9 +7,9 @@
   "start_url": "https://raw.githubusercontent.com/cobusgreyling/grok-bot-templates/main/START.md",
   "pages_url": "https://cobusgreyling.github.io/grok-bot-templates/",
   "counts": {
-    "templates": 49,
+    "templates": 50,
     "teams": 10,
-    "skills": 47,
+    "skills": 48,
     "routines": 17,
     "patterns": 12
   },
@@ -872,6 +872,32 @@
       ]
     },
     {
+      "id": "job-seeker",
+      "name": "Job Seeker",
+      "title": "Job pipeline operator",
+      "category": "personal",
+      "autonomy": "L2",
+      "tagline": "Search, tailor, track — submit and send only after approval.",
+      "why": "Job hunting is repetitive form filling plus memory. A bot that applies blindly burns the owner's reputation with recruiters. This one keeps the pipeline honest and leaves every irreversible action to the human.\n",
+      "plugins": [],
+      "featured": false,
+      "official_use_case": false,
+      "path": "templates/personal/job-seeker",
+      "profile_url": "https://raw.githubusercontent.com/cobusgreyling/grok-bot-templates/main/templates/personal/job-seeker/PROFILE.md",
+      "tree_url": "https://github.com/cobusgreyling/grok-bot-templates/tree/main/templates/personal/job-seeker",
+      "share_url": null,
+      "score": 100,
+      "grade": "A",
+      "ready": true,
+      "tags": [
+        "personal",
+        "jobs",
+        "linkedin",
+        "native-tools",
+        "l2"
+      ]
+    },
+    {
       "id": "subscription-audit",
       "name": "Subscription Audit",
       "title": "Unused-subscription watch from mail",
@@ -1556,6 +1582,10 @@
     {
       "id": "investigate-perf",
       "name": "Investigate Perf"
+    },
+    {
+      "id": "job-seeker",
+      "name": "Job Seeker"
     },
     {
       "id": "log-promises",

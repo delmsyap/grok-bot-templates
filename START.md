@@ -43,7 +43,7 @@ Team files:
 
 ## Index
 
-49 templates. No profile text here — fetch PROFILE.md.
+50 templates. No profile text here — fetch PROFILE.md.
 
 | Name | Why | Category | Lvl | Plugins | Folder |
 | --- | --- | --- | --- | --- | --- |
@@ -79,6 +79,7 @@ Team files:
 | Vendor Inbox | A vendor work list, not a chase bot. | ops | L1 | Gmail, Google Drive | [templates/ops/vendor-inbox/](templates/ops/vendor-inbox/) |
 | Calendar Defender | Draft the decline. Never move the meeting yourself. | personal | L1 | Google Calendar, Slack | [templates/personal/calendar-defender/](templates/personal/calendar-defender/) |
 | Inbox Triage | Buckets and drafts — never send, never delete, never unsubscribe. | personal | L1 | Gmail | [templates/personal/inbox-triage/](templates/personal/inbox-triage/) |
+| Job Seeker | Search, tailor, track — submit and send only after approval. | personal | L2 | — | [templates/personal/job-seeker/](templates/personal/job-seeker/) |
 | Subscription Audit | Evidence of last use, then a list — you click cancel. | personal | L1 | Gmail | [templates/personal/subscription-audit/](templates/personal/subscription-audit/) |
 | Travel Desk | Sanity-check the trip. Never book. Never pay. | personal | L1 | Gmail, Google Calendar | [templates/personal/travel-desk/](templates/personal/travel-desk/) |
 | Evidence Packager | Package what was verified — never issue the ship or block. | product | L1 | GitHub | [templates/product/evidence-packager/](templates/product/evidence-packager/) |

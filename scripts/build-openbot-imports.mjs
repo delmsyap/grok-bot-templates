@@ -27,6 +27,12 @@ const AGENT_NAME_MAX = 80;
 const AGENT_TITLE_MAX = 120;
 const AGENT_MEMORY_TEXT_MAX = 500;
 const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const AUTONOMY_BOUNDARY = {
+  L0: "Autonomy L0. Observe and report. Do not produce sendable drafts.",
+  L1: "Autonomy L1. Draft only. Ask before any send, post, payment, merge, publish, or production change.",
+  L2: "Autonomy L2. You may take a named write only after the owner approves it in this chat. Ask before any other send, post, payment, merge, publish, or production change.",
+  L3: "Autonomy L3. A routine may run this job unattended. Writes still follow the never list unless the owner names an exception in the routine.",
+};
 
 function readYaml(file) {
   return parseYaml(fs.readFileSync(file, "utf8"));
@@ -182,6 +188,7 @@ function agentMemories(template) {
   if (soul) memories.push(`Standing identity: ${soul}`);
   const sources = (template.sources ?? []).map(flatten).filter(Boolean);
   if (sources.length) memories.push(`Inputs and sources: ${sources.join("; ")}`);
+  for (const text of (template.memories ?? []).map(flatten).filter(Boolean)) memories.push(text);
   for (const text of memories) {
     if (text.length > AGENT_MEMORY_TEXT_MAX)
       throw new Error(`${template.id}: memory text is longer than the ${AGENT_MEMORY_TEXT_MAX}-character limit`);
@@ -192,7 +199,7 @@ function agentMemories(template) {
 function agentDescription(template, nameOf) {
   const parts = [
     flatten(template.job),
-    "Autonomy L1. Draft only. Ask before any send, post, payment, merge, publish, or production change.",
+    AUTONOMY_BOUNDARY[template.autonomy] ?? AUTONOMY_BOUNDARY.L1,
   ];
   if (template.deliverable) parts.push(`Deliverable: ${flatten(template.deliverable)}`);
   const never = (template.approval_never ?? []).map(flatten);
@@ -232,6 +239,8 @@ const CARRY = {
     "tagline",
     "why",
     "sources",
+    "memories",
+    "bundle",
     "working_style",
     "deliverable",
     "approval_never",
@@ -263,6 +272,8 @@ const CARRY = {
     "routine",
     "docs",
     "handoffs",
+    "memories",
+    "bundle",
   ],
   example: ["example_first_run"],
 };
@@ -297,6 +308,8 @@ function metadataAppendix(template, nameOf) {
     ["Routine", routineLine(template.routine)],
     ["Docs", (template.docs ?? []).join("\n  ") || "none"],
   ];
+  if (template.bundle) rows.push(["Bundle", `\`${template.bundle.target}\``]);
+  if ((template.memories ?? []).length) rows.push(["Memories", String(template.memories.length)]);
   const handoffs = (template.handoffs ?? []).length
     ? (template.handoffs ?? [])
         .map((handoff) => `- **${nameOf(handoff.to)}** (\`${flatten(handoff.to)}\`) when: ${flatten(handoff.when)}`)
@@ -445,6 +458,22 @@ const routineForAgent = (template) => {
   return null;
 };
 
+function walkFiles(root) {
+  const out = [];
+  const skip = new Set([".git", "node_modules", ".browser-profile"]);
+  const walk = (relative) => {
+    const current = path.join(root, relative);
+    for (const entry of fs.readdirSync(current, { withFileTypes: true }).sort((left, right) => (left.name < right.name ? -1 : 1))) {
+      if (skip.has(entry.name) || entry.name === ".env" || entry.name.startsWith(".env.")) continue;
+      const next = path.join(relative, entry.name);
+      if (entry.isDirectory()) walk(next);
+      else if (entry.isFile()) out.push(next);
+    }
+  };
+  walk("");
+  return out;
+}
+
 function agentParts(template, dir) {
   const id = template.id;
   if (!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/u.test(id)) throw new Error(`${dir}: id is not an import key: ${id}`);
@@ -460,6 +489,18 @@ function agentParts(template, dir) {
     const folder = `agents/${id}/skills/${skillId}`;
     files.set(`${folder}/SKILL.md`, Buffer.from(skillMarkdown(skill, skillId), "utf8"));
     skills.push(folder);
+  }
+
+  if (template.bundle) {
+    const sourceDir = path.resolve(dir, template.bundle.source);
+    if (!fs.existsSync(sourceDir) || !fs.statSync(sourceDir).isDirectory())
+      throw new Error(`${id}: bundle source is not a directory: ${template.bundle.source}`);
+    const bundleFiles = walkFiles(sourceDir);
+    if (!bundleFiles.length) throw new Error(`${id}: bundle source is empty: ${template.bundle.source}`);
+    for (const relative of bundleFiles) {
+      const entry = `agents/${id}/files/${template.bundle.target}/${relative.split(path.sep).join("/")}`;
+      files.set(entry, fs.readFileSync(path.join(sourceDir, relative)));
+    }
   }
 
   const profileFile = path.join(dir, "PROFILE.md");

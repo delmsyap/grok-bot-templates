@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Templates for Grok Bot</title>
-  <meta name="description" content="Stop pasting vibes. Design the Bot. Get a score. 49 operating contracts for Grok Bot — paste START.md, tap a team, or copy a PROFILE." />
+  <meta name="description" content="Stop pasting vibes. Design the Bot. Get a score. 50 operating contracts for Grok Bot — paste START.md, tap a team, or copy a PROFILE." />
   <link rel="canonical" href="https://cobusgreyling.github.io/grok-bot-templates/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Templates for Grok Bot" />
@@ -342,9 +342,9 @@
     <h1>Paste a contract. Get a working Bot.</h1>
     <p class="lede">Stop pasting vibes. Every card is an L1 operating contract — job, never-list, first task, Bot Ready score. Copy the PROFILE into Edit Profile, or paste one URL into Setup and tap a team. v1.1.0.</p>
     <ul class="stats">
-      <li><strong>49</strong> templates</li>
+      <li><strong>50</strong> templates</li>
       <li><strong>10</strong> teams</li>
-      <li><strong>47</strong> skills</li>
+      <li><strong>48</strong> skills</li>
       <li><strong>17</strong> routines</li>
       <li><strong>100/100</strong> Bot Ready</li>
     </ul>
@@ -1800,6 +1800,40 @@ npx --yes github:cobusgreyling/grok-bot-templates score pr-reviewer --badge</pre
       </li>
     </ol>
     <p class="never"><strong>Never</strong> send email · delete or archive mail without explicit approval · unsubscribe</p>
+  </details>
+</article>
+<article class="card" id="bot-job-seeker" data-cat="personal" data-id="job-seeker" data-name="Job Seeker" data-plugins="browser" data-task="Read imported/job-seeker/TOOLS.md, then call openbot.tool_call with name openbot.list_tables and empty arguments. Check whether the job_seeker_ tables exist. If they do not, read imported/job-seeker/AGENTS.md and flows/onboarding.md, then run onboarding. If they do, load the profile and preferences, run the news flow for new recruiter messages, show the pipeline counts, and propose five matched roles. Do not submit an application. Do not send a message." data-featured="0" data-q="job-seeker job seeker job pipeline operator search, tailor, track — submit and send only after approval. own the owner's job-search pipeline end to end: run onboarding and profiling, search and shortlist roles, prepare applications in the owner's voice, record every application and recruiter message in openbot's shared tables, and report what needs the owner's decision.
+ job hunting is repetitive form filling plus memory. a bot that applies blindly burns the owner's reputation with recruiters. this one keeps the pipeline honest and leaves every irreversible action to the human.
+ browser personal jobs linkedin native-tools l2 read imported/job-seeker/tools.md, then call openbot.tool_call with name openbot.list_tables and empty arguments. check whether the job_seeker_ tables exist. if they do not, read imported/job-seeker/agents.md and flows/onboarding.md, then run onboarding. if they do, load the profile and preferences, run the news flow for new recruiter messages, show the pipeline counts, and propose five matched roles. do not submit an application. do not send a message.
+ ">
+  <div class="row">
+    <span class="cat">personal</span>
+    <span class="lvl">L2</span>
+    
+    <span class="score" title="Bot Ready score">100</span>
+  </div>
+  <h3>Job Seeker</h3>
+  <p>Search, tailor, track — submit and send only after approval.</p>
+  <div class="pills"><span class="pill plugin">browser</span></div>
+  <div class="actions">
+    <button type="button" class="copy primary" data-profile="job-seeker" data-copy="https://raw.githubusercontent.com/cobusgreyling/grok-bot-templates/main/templates/personal/job-seeker/PROFILE.md">Copy PROFILE</button>
+    <button type="button" class="copy" data-copy="https://raw.githubusercontent.com/cobusgreyling/grok-bot-templates/main/templates/personal/job-seeker/PROFILE.md">Copy URL</button>
+    <a href="https://raw.githubusercontent.com/cobusgreyling/grok-bot-templates/main/templates/personal/job-seeker/PROFILE.md">raw</a>
+    <a href="https://github.com/cobusgreyling/grok-bot-templates/tree/main/templates/personal/job-seeker">contract</a>
+    
+  </div>
+  <details class="how">
+    <summary>How to install this Bot</summary>
+    <ol>
+      <li>In Grok Bot: <strong>New → Create new agent</strong>. Name it <strong>Job Seeker</strong>.</li>
+      <li><strong>Bot actions → Edit Profile</strong>. Paste the PROFILE (button above copies it).</li>
+      <li>Connect plugins: <strong>none — browser is enough</strong>.</li>
+      <li>Stay at <strong>L1</strong>. Send the first task:
+        <blockquote>Read imported/job-seeker/TOOLS.md, then call openbot.tool_call with name openbot.list_tables and empty arguments. Check whether the job_seeker_ tables exist. If they do not, read imported/job-seeker/AGENTS.md and flows/onboarding.md, then run onboarding. If they do, load the profile and preferences, run the news flow for new recruiter messages, show the pipeline counts, and propose five matched roles. Do not submit an application. Do not send a message.</blockquote>
+        <button type="button" class="copy" data-copy="Read imported/job-seeker/TOOLS.md, then call openbot.tool_call with name openbot.list_tables and empty arguments. Check whether the job_seeker_ tables exist. If they do not, read imported/job-seeker/AGENTS.md and flows/onboarding.md, then run onboarding. If they do, load the profile and preferences, run the news flow for new recruiter messages, show the pipeline counts, and propose five matched roles. Do not submit an application. Do not send a message.">Copy first task</button>
+      </li>
+    </ol>
+    <p class="never"><strong>Never</strong> submit an application without named approval in this chat · send an email, LinkedIn message, or recruiter reply without named approval · register an account on a job platform or drop a job_seeker_ table without asking</p>
   </details>
 </article>
 <article class="card" id="bot-subscription-audit" data-cat="personal" data-id="subscription-audit" data-name="Subscription Audit" data-plugins="Gmail" data-task="Audit subscriptions in mail for the last 90 days. Cluster by vendor, quote last charge, look for last-use evidence, and return a keep or cancel list with unsent drafts. Do not unsubscribe. Do not send. If Gmail is not connected, ask to connect it and stop." data-featured="0" data-q="subscription-audit subscription audit unused-subscription watch from mail evidence of last use, then a list — you click cancel. own a keep-or-cancel list of subscriptions found in mail, with last charge and last-use evidence, and unsent cancel drafts. never unsubscribe in week one.

@@ -72,7 +72,9 @@ See `schema/template.schema.json`. Required:
 - `never` — extra anti-patterns
 - `share_safe: true`
 
-Optional: `soul`, `skills`, `routine`, `handoffs`, `example_first_run`, `official_use_case`, `featured`, `share_url` (`https://x.ai/bot/<id>` Add-to-Grok link, or set it in `catalog/share-links.json`).
+Optional: `soul`, `memories`, `bundle`, `skills`, `routine`, `handoffs`, `example_first_run`, `official_use_case`, `featured`, `share_url` (`https://x.ai/bot/<id>` Add-to-Grok link, or set it in `catalog/share-links.json`).
+
+`memories` are extra essential facts for the OpenBot import, one string each, at most 500 characters. `bundle` names a local folder and a target folder: the build copies every file under `source` into `imported/<target>/` in the OpenBot workspace, which is how a Bot can carry a working project rather than only a prompt.
 
 ## Skills
 

@@ -94,6 +94,7 @@ deduplicate agents by name, so doing both makes two copies of each agent.
 | `vendor-inbox.zip` | Vendor Inbox | ops | 1 | monday 09:30 | 5 KB |
 | `calendar-defender.zip` | Calendar Defender | personal | 1 | none | 5 KB |
 | `inbox-triage.zip` | Inbox Triage | personal | 1 | weekdays 08:30 | 5 KB |
+| `job-seeker.zip` | Job Seeker | personal | 1 | none | 42 KB |
 | `subscription-audit.zip` | Subscription Audit | personal | 1 | none | 5 KB |
 | `travel-desk.zip` | Travel Desk | personal | 1 | none | 5 KB |
 | `evidence-packager.zip` | Evidence Packager | product | 1 | none | 5 KB |

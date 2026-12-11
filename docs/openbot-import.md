@@ -31,13 +31,13 @@ the manifest.
 | Instructions editor | no field exists | empty until you paste the profile body |
 | Avatar image | no image in these ZIPs (the format accepts an `avatar` path) | generated default avatar |
 | Plugins and connectors | no | connect them yourself |
-| Memories | yes, from `soul` and `sources` | two agent memories, marked essential |
+| Memories | yes, from `soul`, `sources`, and `memories` | agent memories, marked essential |
 | Team member boundaries | yes, in the channel instruction | lead sees each member's never list |
 | Teams and channels | yes, as `teams/<id>.zip` | a channel with a lead and members |
 
 ### Every `template.yaml` field, and where it lands
 
-All 30 fields of `template.yaml` reach the ZIP. The build fails when a template adds
+All 32 fields of `template.yaml` reach the ZIP. The build fails when a template adds
 a field that no carrier covers, so a new field cannot silently stop at the repo.
 
 | `template.yaml` field | Carrier |
@@ -51,6 +51,8 @@ a field that no carrier covers, so a new field cannot silently stop at the repo.
 | `no_data` | `description` as `If data is missing:`, body `## No-data / stale-data` |
 | `soul` | `PROFILE.md` body, and a `Standing identity:` agent memory |
 | `sources` | `PROFILE.md` body, and an `Inputs and sources:` agent memory |
+| `memories` | one agent memory each, up to 500 characters |
+| `bundle` | every file under `source`, copied to `imported/<target>/` in the workspace |
 | `why`, `tagline`, `first_task`, `never` | `PROFILE.md` body |
 | `skills` | one `SKILL.md` each, plus metadata |
 | `routine` | `routines[]` when a routine file exists, plus metadata |
@@ -62,7 +64,7 @@ Three of these carriers are read automatically:
 1. `description` goes into the prompt on every turn. This is why the rules the agent
    needs before anything else are duplicated there: job, deliverable, never, ask
    first, how it works, handoffs, no-data.
-2. `memories` go into the prompt as essential context. Two per agent: its standing
+2. `memories` go into the prompt as essential context. By default two per agent: its standing
    identity from `soul`, and where its inputs live from `sources`.
 3. `imported/INSTRUCTIONS.md` is a plain file. The agent reads it because the
    description tells it to, not because OpenBot loads it.
